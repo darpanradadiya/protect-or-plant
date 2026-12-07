@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+
+# Raw and interim data (re-download with src/ scripts)
+data/raw/
+data/interim/
+
+# Keep the data log tracked
+!data/DATA_LOG.csv
+
+# Large binary files
+*.tif
+*.tiff
+*.zip
+*.gpkg
+*.shp
+*.dbf
+*.shx
+*.prj
+*.cpg
+*.parquet
+*.nc
+*.h5
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# OS and editor
+.DS_Store
+.claude/settings.local.json
+.claude/.cc-writes/

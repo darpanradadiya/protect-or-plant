@@ -30,6 +30,15 @@ LOG_COLUMNS = [
 USER_AGENT = "protect-or-plant-capstone/0.1 (research data download)"
 
 
+def pct_rank(s):
+    """Percentile rank from 0 to 1 across non-missing values.
+
+    Rank = share of valid values at or below this one (ties get the average rank).
+    Missing stays missing. The highest value gets 1.0.
+    """
+    return s.rank(method="average", pct=True)
+
+
 def session() -> requests.Session:
     s = requests.Session()
     s.headers["User-Agent"] = USER_AGENT

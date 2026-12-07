@@ -18,6 +18,9 @@
 - Open space and city-controlled land are different. Keep them separate.
 - Never edit files in data/raw. Write derived data to data/interim or data/processed.
 - Log every download in data/DATA_LOG.csv.
+- Use the hexagon files from the canopy zips (HEX19_Land_Tree_Metrics, HEX19_Heat, HEX24_Land_Tree_Metrics). The ArcGIS Hub copies are a check only.
+- Treat all hexagon area values as square feet, even though the data dictionary says acres. Add acre columns (divide by 43,560) for display.
+- Use each period's own change fields. Never compute canopy change across the two assessments (2014-2019 and 2019-2024).
 
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.

@@ -261,6 +261,14 @@ HUB_LAYERS = [
 ]
 
 
+PZ_INDICATORS = [
+    ("priority_zone_indicators_priority_ej_census_tracts.geojson", "priority zone indicator: environmental justice census tracts"),
+    ("priority_zone_indicators_priority_heat_event_hours_.geojson", "priority zone indicator: heat event hours"),
+    ("priority_zone_indicators_priority_holc_boundaries.geojson", "priority zone indicator: HOLC (redlining) boundaries"),
+    ("priority_zone_indicators_priority_low_canopy_census_tracts.geojson", "priority zone indicator: low canopy census tracts"),
+]
+
+
 def get_hub_hex_layers(force: bool) -> None:
     print("\n[1-2 cross-check] ArcGIS Hub copies of the 2014-2019 hexagon layers")
     for key, svc, layer, label in HUB_LAYERS:
@@ -388,11 +396,20 @@ def main() -> None:
                "urban forest plan", "boston-urban-forest-plan", "urban_forest_plan_datadictionary.xlsx", args.force,
                resource_filter=lambda rs: next((r for r in rs if url_name(r["url"]).lower() == "datadictionary.xlsx"), None),
                extra_note="Column definitions for the Urban Forest Plan layers.")
+    for fname, label in PZ_INDICATORS:
+        get_simple(f"pz_{Path(fname).stem}", f"[8] Urban Forest Plan {label}",
+                   "urban forest plan", "boston-urban-forest-plan", None, args.force,
+                   resource_filter=lambda rs, f=fname: next((r for r in rs if url_name(r["url"]) == f), None),
+                   extra_note="Indicator layer behind the Urban Forest Plan priority zones (added in Step 2).")
+    get_simple("city_land_audit", "[10] City Land Audit (Public)",
+               "city land audit", "city-land-audit-public1", None, args.force,
+               extra_note="City-controlled land. Context only (added in Step 2).")
     if not args.no_optional:
         latest_parcels(args.force)
         latest_assessment(args.force)
 
-    STATUS_FILE.write_text(json.dumps(STATUS, indent=2), encoding="utf-8")
+    previous = json.loads(STATUS_FILE.read_text()) if STATUS_FILE.exists() else {}
+    STATUS_FILE.write_text(json.dumps({**previous, **STATUS}, indent=2), encoding="utf-8")
     print("\nSummary")
     for k, v in STATUS.items():
         print(f"  {'OK     ' if v['found'] else 'MISSING'} {k}: {v.get('local_file') or v.get('note') or ''}")

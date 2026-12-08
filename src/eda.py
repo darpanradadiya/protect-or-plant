@@ -551,36 +551,54 @@ def quintile(s: pd.Series) -> tuple[pd.Series, list[str]]:
     return q.reindex(s.index), labels
 
 
+def quintile_boxes(a, q: pd.Series, qlab: list[str], name: str, panels: list[tuple[str, str, str]], path: Path,
+                   title: str | None = None, hline: dict | None = None) -> tuple[list[dict], int]:
+    """Side-by-side box plots of each panel column by quintile q of a share.
+
+    panels: (column, y label, BOX_FILL key). hline: {column: (value, label)} draws a dashed reference line,
+    named in the subtitle so the label never covers a box or whisker.
+    Returns one row per panel and quintile (n, median, mean) and the number of hexagons with a quintile.
+    """
+    fig, axes = plt.subplots(1, len(panels), figsize=(11, 4.8))
+    rows = []
+    for ax, (y, ylab, fill) in zip(axes, panels):
+        data = [a.loc[q == k, y].dropna() for k in range(1, 6)]
+        bp = ax.boxplot(data, patch_artist=True, widths=0.55, showfliers=True,
+                        medianprops={"color": ps.INK, "lw": 1.8},
+                        flierprops={"marker": "o", "markersize": 3, "markerfacecolor": ps.MUTED,
+                                    "markeredgecolor": "none", "alpha": 0.6},
+                        whiskerprops={"color": ps.MUTED}, capprops={"color": ps.MUTED})
+        for b in bp["boxes"]:
+            b.set(facecolor=ps.BOX_FILL[fill], edgecolor=ps.MUTED)
+        if hline and y in hline:
+            ax.axhline(hline[y][0], color=ps.INK, lw=1.2, ls="--", zorder=1)
+        ax.set_xticks(range(1, 6), qlab)
+        ax.set_ylabel(ylab)
+        ax.set_xlabel(f"Quintile of {name} (Q1 lowest)")
+        for k, dd in enumerate(data, start=1):
+            rows.append({"grouping": name, "quintile": f"Q{k}", "share range (%)": qlab[k - 1].split("\n")[1],
+                         "variable": y, "n": int(dd.size), "median": float(dd.median()), "mean": float(dd.mean())})
+    n_q = int(q.notna().sum())
+    fig.suptitle(title or f"Canopy and heat by {name}", x=0.01, y=0.985, ha="left", fontsize=14, fontweight="bold")
+    lines = "".join(f" Dashed line = {label}." for _, label in (hline or {}).values())
+    fig.text(0.01, 0.9, f"{n_q} analysis hexagons with residents, about {n_q // 5} per quintile. "
+             f"Boxes = middle 50%, line = median.{lines}", fontsize=10.5, color=ps.MUTED, ha="left")
+    fig.subplots_adjust(top=0.84, bottom=0.2, left=0.07, right=0.99, wspace=0.22)
+    ps.save(fig, path)
+    return rows, n_q
+
+
 def c7_equity(a, nb) -> dict:
     res = {}
     med_rows = []
     for col, name, short in [("svi_lowinc_share", "low income share", "lowinc"),
                              ("svi_poc_share", "people of color share", "poc")]:
         q, qlab = quintile(a[col])
-        fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
-        for ax, (y, ylab, fill) in zip(axes, [("canopy_pct_2024", "Canopy 2024, percent of land", "canopy"),
-                                              ("heat_rank_2019", "Heat rank 2019 (1 = hottest)", "heat")]):
-            data = [a.loc[q == k, y].dropna() for k in range(1, 6)]
-            bp = ax.boxplot(data, patch_artist=True, widths=0.55, showfliers=True,
-                            medianprops={"color": ps.INK, "lw": 1.8},
-                            flierprops={"marker": "o", "markersize": 3, "markerfacecolor": ps.MUTED,
-                                        "markeredgecolor": "none", "alpha": 0.6},
-                            whiskerprops={"color": ps.MUTED}, capprops={"color": ps.MUTED})
-            for b in bp["boxes"]:
-                b.set(facecolor=ps.BOX_FILL[fill], edgecolor=ps.MUTED)
-            ax.set_xticks(range(1, 6), qlab)
-            ax.set_ylabel(ylab)
-            ax.set_xlabel(f"Quintile of {name} (Q1 lowest)")
-            for k, dd in enumerate(data, start=1):
-                med_rows.append({"grouping": name, "quintile": f"Q{k}", "share range (%)": qlab[k - 1].split("\n")[1],
-                                 "variable": y, "n": int(dd.size), "median": float(dd.median()),
-                                 "mean": float(dd.mean())})
-        n_q = int(q.notna().sum())
-        fig.suptitle(f"Canopy and heat by {name}", x=0.01, y=0.985, ha="left", fontsize=14, fontweight="bold")
-        fig.text(0.01, 0.9, f"{n_q} analysis hexagons with residents, about {n_q // 5} per quintile. "
-                 f"Boxes = middle 50%, line = median.", fontsize=10.5, color=ps.MUTED, ha="left")
-        fig.subplots_adjust(top=0.84, bottom=0.2, left=0.07, right=0.99, wspace=0.22)
-        ps.save(fig, FIG / f"fig_c7_box_by_{short}_quintile.png")
+        rows, n_q = quintile_boxes(a, q, qlab, name,
+                                   [("canopy_pct_2024", "Canopy 2024, percent of land", "canopy"),
+                                    ("heat_rank_2019", "Heat rank 2019 (1 = hottest)", "heat")],
+                                   FIG / f"fig_c7_box_by_{short}_quintile.png")
+        med_rows += rows
         res[f"n_{short}"] = n_q
     med = pd.DataFrame(med_rows)
     write_table(med, "tab_c7_quintile_medians",

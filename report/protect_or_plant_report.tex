@@ -91,7 +91,7 @@ The tool splits Boston into 682 hexagons of about 62 acres each. After cleaning,
 
 The protect list flags leafy hexagons that lost tree cover from 2019 to 2024. It holds 35 hexagons. Most sit in Hyde Park, Mattapan and West Roxbury. Of these, 15 also lost cover from 2014 to 2019, so they rank first.
 
-The plant list flags hot hexagons with few trees, using July 2019 heat. It holds 66 hexagons. Most sit near the harbor, in South Boston, Charlestown and East Boston.
+The plant list flags hot hexagons with few trees, using July 2019 heat. It holds 66 hexagons. Most sit near the harbor. South Boston and the South Boston Waterfront have 12 each. Charlestown has 9 and East Boston has 8.
 
 I then checked the plant list against Landsat satellite heat from 2024 and 2025. Of the 66, 47 still look hot. Another 16 are mixed or sit on the shore, where the satellite blurs. Only 3 are not confirmed. All three are dense downtown blocks, so I flag them for a field check.
 
@@ -101,7 +101,7 @@ One finding matters for equity. The plant list follows heat, and Boston's heat i
 
 A dashboard shares all of this. It has seven pages, including a rules lab and a hexagon lookup. Every listed hexagon has a reason a planner can read in one sentence.
 
-My main advice is simple. Send crews first to the 47 Tier 1 plant hexagons. Check the 15 Tier A protect hexagons at the same time. Visit the three downtown hexagons to test the satellite gap. Add a plantable space layer before any planting plan.
+My main advice is simple. The tool flags places to look, not places to plant. So start site visits at the 47 Tier 1 plant hexagons. Check the 15 Tier A protect hexagons at the same time. Visit the three downtown hexagons to test the satellite gap. Add a plantable space layer before any planting plan.
 
 % ------------------------------------------------------------------
 \numsec{1. Introduction}
@@ -196,7 +196,7 @@ Heat layer copy & Second copy of the hexagon heat layer & Boston Maps (2021) & C
 \end{table}
 
 \subhead{Data quality}
-The data needed careful cleaning before any ranking. I logged 58 issues in a findings log. Appendix C gives a short version. Five issues shaped the results most.
+The data needed careful cleaning before any ranking. I logged 59 issues in a findings log. Appendix C gives a short version. Five issues shaped the results most.
 
 First, the data dictionary has the wrong area unit. It says acres, but the values are square feet. Read as square feet, the 2024 land adds up to 30,840 acres. That matches Boston's land area. A full hexagon is 2,690,977.6 square feet, or 25 hectares. So I treat all areas as square feet and add acre columns. The dictionary also mislabels two heat fields. Its ``average'' heat field is really the 3 pm reading.
 
@@ -319,12 +319,12 @@ Figure~\ref{fig:lisa} maps the local heat clusters, found with local Moran's I (
 \label{fig:lisa}
 \end{figure}
 
-Canopy and heat also follow income, but only weakly (Figure~\ref{fig:income}). I split the 482 hexagons with residents into five equal groups. Group 1 has the smallest low income share, and group 5 the largest. Median cover drops from 34.6 percent (group 1) to 21.2 percent (group 5). The median heat rank rises from 0.35 to 0.55. This chart uses the Step 3 heat index rank. The groups overlap a lot. The rank correlation of canopy with low income share is only $-0.24$.
+Canopy and heat also follow income, but the groups overlap a lot (Figure~\ref{fig:income}). I split the 482 hexagons with residents into five equal groups. Group 1 has the smallest low income share, and group 5 the largest. Median cover drops from 34.6 percent (group 1) to 21.2 percent (group 5). The median final heat rank rises from 0.24 to 0.66. The rank correlation of canopy with low income share is only $-0.24$. For heat it is 0.33.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth]{figures/fig_c7_box_by_lowinc_quintile.png}
-\caption{Canopy and heat by low income share. Cover falls and heat rises across the groups, but the boxes overlap.}
+\includegraphics[width=\textwidth]{figures/fig_s6_box_by_lowinc_quintile_final.png}
+\caption{Canopy and the final heat rank by low income share. Cover falls and heat rises across the groups, but the boxes overlap. The dashed line is the plant list heat cutoff of 0.80.}
 \label{fig:income}
 \end{figure}
 
@@ -482,7 +482,7 @@ The equity lens on the plant list sorts the table by low income share. It never 
 \subhead{Equity: the plant list follows heat to the harbor}
 The plant list follows heat, and Boston's heat is worst near the harbor. So the plant list does not lean toward lower income areas. Its median low income share is 17.8 percent, against 21.6 percent overall. Only 23 percent of plant hexagons sit in the five focus neighborhoods. Of the 66, 13 have no residents at all.
 
-This is not a flaw in the rules. It is what the 2019 heat data shows. But it matters for how planners use the list. Hoffman et al. (2020) studied 108 urban areas. Formerly redlined areas ran hotter in 94 percent of them. A list built on heat alone can miss such places. That is why I kept equity fields as context and added the equity lens. Planners should read the plant list next to the priority zones. The zones already weigh equity. The plant list adds where heat still holds today.
+This is not a flaw in the rules. It is what the 2019 heat data shows. But it matters for how planners use the list. Housing history shaped where heat falls in US cities (Hoffman et al., 2020). In Boston, lower income hexagons do run hotter than average (Figure~\ref{fig:income}). The highest low income group has a median heat rank of 0.66. The median for all hexagons is 0.50. Yet most of that group sits below the plant cutoff of 0.80. Of its 97 hexagons, 76 fall below it. Only 12 are on the plant list. So a strict heat cutoff can skip hot, lower income places. That is why I kept equity fields as context and added the equity lens. Planners should read the plant list next to the priority zones. The zones already weigh equity. The plant list adds where heat still holds today.
 
 \subhead{The protect list is less stable}
 The protect list depends more on its cutoffs. Many leafy hexagons lost close to one point. So a small change in either cutoff moves several hexagons. Still, 28 of 35 hexagons are core. Tier A also helps. Those 15 hexagons lost cover in both periods. A one-time measurement error is less likely for them.

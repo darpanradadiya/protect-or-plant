@@ -8,7 +8,7 @@ Left out: no heat,37,37,eda_results.json excluded_by_reason,True
 Left out: airport,34,34,eda_results.json excluded_by_reason,True
 Left out: water,5,5,eda_results.json excluded_by_reason,True
 Acres per full hexagon,62,62,"findings log F07 (2,690,977.6 sq ft)",True
-Findings log rows,58,58,reports/findings_log.md,True
+Findings log rows,59,59,reports/findings_log.md,True
 Protect list size,35,35,step4_results.json sizes,True
 Protect Tier A,15,15,step4_results.json sizes,True
 Protect Tier B,20,20,step4_results.json sizes,True
@@ -89,10 +89,19 @@ Final cool spots after FDR,127,127,step6_results.json lisa,True
 Hot spots in both versions,112,112,step6_results.json,True
 Plant hexagons in final hot spots,62,62,step6_results.json,True
 Hexagons with residents,482,482,eda_results.json c7,True
+"Hexagons with residents, income chart",482,482,step6_results.json income,True
 "Median canopy, group 1 (%)",34.6,34.6,eda_results.json c7,True
 "Median canopy, group 5 (%)",21.2,21.2,eda_results.json c7,True
-"Median heat rank, group 1",0.35,0.35,eda_results.json c7,True
-"Median heat rank, group 5",0.55,0.55,eda_results.json c7,True
+"Median canopy, group 1, income chart (%)",34.6,34.6,step6_results.json income,True
+"Median canopy, group 5, income chart (%)",21.2,21.2,step6_results.json income,True
+"Median final heat rank, group 1",0.24,0.24,step6_results.json income,True
+"Median final heat rank, group 5",0.66,0.66,step6_results.json income,True
+"Median final heat rank, all analysis hexagons",0.50,0.50,step6_results.json income,True
+Final heat rank vs low income share,0.33,0.33,step6_results.json income,True
+Plant list heat cutoff,0.80,0.80,step6_results.json income (rules.py),True
+Hexagons in group 5,97,97,step6_results.json income,True
+Group 5 below the plant heat cutoff,76,76,step6_results.json income,True
+Group 5 on the plant list,12,12,step6_results.json income,True
 Canopy vs low income share,-0.24,-0.24,eda_results.json c3,True
 Canopy vs surface temperature,-0.59,-0.59,eda_results.json c3,True
 Heat index rank vs satellite,0.59,0.59,eda_results.json c3,True

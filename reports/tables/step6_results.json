@@ -111,5 +111,64 @@
     "Roxbury": 6,
     "Dorchester": 6,
     "Mattapan": 3
+  },
+  "income": {
+    "n_with_residents": 482,
+    "plant_heat_cutoff": 0.8,
+    "median_final_heat_rank_all_analysis": 0.5009041591320073,
+    "spearman_canopy_lowinc": -0.24366004049597073,
+    "spearman_final_heat_lowinc": 0.33153253741685307,
+    "groups": [
+      {
+        "group": "Q1",
+        "low income share (%)": "0-11%",
+        "hexagons": 97,
+        "median canopy 2024 (%)": 34.6430849326,
+        "median final heat rank": 0.23688969258589512,
+        "at or above cutoff": 15,
+        "below cutoff": 82,
+        "on plant list": 11
+      },
+      {
+        "group": "Q2",
+        "low income share (%)": "11-17%",
+        "hexagons": 96,
+        "median canopy 2024 (%)": 24.64154259275,
+        "median final heat rank": 0.45433996383363473,
+        "at or above cutoff": 24,
+        "below cutoff": 72,
+        "on plant list": 15
+      },
+      {
+        "group": "Q3",
+        "low income share (%)": "17-26%",
+        "hexagons": 96,
+        "median canopy 2024 (%)": 27.395767999100002,
+        "median final heat rank": 0.4566003616636528,
+        "at or above cutoff": 22,
+        "below cutoff": 74,
+        "on plant list": 9
+      },
+      {
+        "group": "Q4",
+        "low income share (%)": "26-35%",
+        "hexagons": 96,
+        "median canopy 2024 (%)": 24.960332814349997,
+        "median final heat rank": 0.5786618444846293,
+        "at or above cutoff": 16,
+        "below cutoff": 80,
+        "on plant list": 6
+      },
+      {
+        "group": "Q5",
+        "low income share (%)": "35-68%",
+        "hexagons": 97,
+        "median canopy 2024 (%)": 21.1577207315,
+        "median final heat rank": 0.6555153707052441,
+        "at or above cutoff": 21,
+        "below cutoff": 76,
+        "on plant list": 12
+      }
+    ]
   }
 }

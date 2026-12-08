@@ -113,6 +113,10 @@ def style_checks(tex: str, gen: dict[str, str]) -> dict:
     raw = re.sub(r"\\begin\{(figure|table|tikzpicture)\}.*?\\end\{\1\}", "", body_tex, flags=re.S)
     raw = re.sub(r"\\(?:numsec|subhead)\{[^}]*\}", "", strip_comments(raw))
     res["bold_or_italic_in_body"] = re.findall(r"\\(?:textbf|emph|textit|underline|hl)\{[^}]*\}", raw)
+    # The Method section has its own Steps 1 to 6 (its headings). Pipeline step numbers never appear in the body,
+    # captions included.
+    steps = re.sub(r"\\subhead\{Step \d: [^}]*\}", "", strip_comments(body_tex))
+    res["pipeline_step_mentions"] = re.findall(r"\bSteps?[~\s]*\d", steps)
 
     labels = re.findall(r"\\label\{((?:fig|tab):[^}]*)\}", tex + "".join(gen.values()))
     refs = re.findall(r"\\ref\{([^}]*)\}", tex)
@@ -249,6 +253,8 @@ def claims() -> list[dict]:
     prof = s4["profile"]
     sat = s4["satellite"]
     lisa = {(r["measure"].split(" (")[0], r["cluster"].split(" (")[0]): r for r in s6["lisa"]}
+    inc = s6["income"]  # the income chart, rebuilt with the final heat rank
+    grp = {g["group"]: g for g in inc["groups"]}
     fin = "Final heat rank"
     excl = {k: 0 for k in ["tiny", "harbor_islands", "heat_missing", "airport", "water"]}
     for reasons, n in eda["excluded_by_reason"].items():
@@ -273,7 +279,7 @@ def claims() -> list[dict]:
         ("Left out: airport", "34", excl["airport"], "eda_results.json excluded_by_reason"),
         ("Left out: water", "5", excl["water"], "eda_results.json excluded_by_reason"),
         ("Acres per full hexagon", "62", round(2_690_977.6 / 43_560), "findings log F07 (2,690,977.6 sq ft)"),
-        ("Findings log rows", "58", len(re.findall(r"^\| F\d+ ", log, flags=re.M)), "reports/findings_log.md"),
+        ("Findings log rows", "59", len(re.findall(r"^\| F\d+ ", log, flags=re.M)), "reports/findings_log.md"),
         ("Protect list size", "35", s4["sizes"]["protect"], "step4_results.json sizes"),
         ("Protect Tier A", "15", s4["sizes"]["protect_by_tier"]["A"], "step4_results.json sizes"),
         ("Protect Tier B", "20", s4["sizes"]["protect_by_tier"]["B"], "step4_results.json sizes"),
@@ -378,10 +384,25 @@ def claims() -> list[dict]:
         ("Hot spots in both versions", "112", s6["hot_spots_both"], "step6_results.json"),
         ("Plant hexagons in final hot spots", "62", s6["plant_in_final_hot_spots"], "step6_results.json"),
         ("Hexagons with residents", "482", eda["c7"]["n_lowinc"], "eda_results.json c7"),
+        ("Hexagons with residents, income chart", "482", inc["n_with_residents"], "step6_results.json income"),
         ("Median canopy, group 1 (%)", "34.6", round(q[("canopy_pct_2024", "Q1")], 1), "eda_results.json c7"),
         ("Median canopy, group 5 (%)", "21.2", round(q[("canopy_pct_2024", "Q5")], 1), "eda_results.json c7"),
-        ("Median heat rank, group 1", "0.35", round(q[("heat_rank_2019", "Q1")], 2), "eda_results.json c7"),
-        ("Median heat rank, group 5", "0.55", round(q[("heat_rank_2019", "Q5")], 2), "eda_results.json c7"),
+        ("Median canopy, group 1, income chart (%)", "34.6", round(grp["Q1"]["median canopy 2024 (%)"], 1),
+         "step6_results.json income"),
+        ("Median canopy, group 5, income chart (%)", "21.2", round(grp["Q5"]["median canopy 2024 (%)"], 1),
+         "step6_results.json income"),
+        ("Median final heat rank, group 1", "0.24", f'{grp["Q1"]["median final heat rank"]:.2f}',
+         "step6_results.json income"),
+        ("Median final heat rank, group 5", "0.66", f'{grp["Q5"]["median final heat rank"]:.2f}',
+         "step6_results.json income"),
+        ("Median final heat rank, all analysis hexagons", "0.50", f'{inc["median_final_heat_rank_all_analysis"]:.2f}',
+         "step6_results.json income"),
+        ("Final heat rank vs low income share", "0.33", f'{inc["spearman_final_heat_lowinc"]:.2f}',
+         "step6_results.json income"),
+        ("Plant list heat cutoff", "0.80", f'{inc["plant_heat_cutoff"]:.2f}', "step6_results.json income (rules.py)"),
+        ("Hexagons in group 5", "97", grp["Q5"]["hexagons"], "step6_results.json income"),
+        ("Group 5 below the plant heat cutoff", "76", grp["Q5"]["below cutoff"], "step6_results.json income"),
+        ("Group 5 on the plant list", "12", grp["Q5"]["on plant list"], "step6_results.json income"),
         ("Canopy vs low income share", "-0.24",
          round(eda["c3"]["spearman"]["canopy_pct_2024|svi_lowinc_share"]["rho"], 2), "eda_results.json c3"),
         ("Canopy vs surface temperature", "-0.59", round(eda["c3"]["canopy24_vs_lst"]["rho"], 2),
@@ -419,6 +440,7 @@ def main() -> None:
         "dashes": res["em_dash_chars"] + res["triple_hyphens"] > 0,
         "long sentences": bool(res["long_sentences"]),
         "bold or italic in body": bool(res["bold_or_italic_in_body"]),
+        "pipeline step numbers in body": bool(res["pipeline_step_mentions"]),
         "labels": bool(res["unreferenced_labels"] or res["references_without_label"]),
         "citations": bool(res["citations"]["references_not_cited"] or res["citations"]["citations_without_reference"]),
         "claims": bool(res["claims"]["mismatches"]),

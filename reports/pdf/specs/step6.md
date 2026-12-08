@@ -7,7 +7,7 @@ output: reports/pdf/step6_review.pdf
 
 Step 6 writes the final report in LaTeX. It reuses the Draft 3 text where it fits and updates it with the real results. The satellite check is now a finished result, not a plan.
 
-**Update after approval (2026-12-08):** Step 6 is approved. Section 9 lists the changes made after approval. Its counts replace the ones below.
+**Update after approval (2026-12-08):** Step 6 is approved. Section 9 lists the changes made after approval, and Section 10 the review fixes. Their counts replace the ones below.
 
 - **Report:** `report/protect_or_plant_report.pdf`, 35 pages, 5.2 MB. Source: `report/protect_or_plant_report.tex`, compiled with XeLaTeX in Times New Roman, with the Draft 3 preamble.
 - **Length:** 4,420 body words from the executive summary to the conclusion (4,373 without citations). The executive summary has 372 words and fits on one page.
@@ -288,4 +288,77 @@ The year is the year of the version I downloaded: the modified date, or the rele
 | `src/check_report.py` | Group authors, "&" citations, new years, new counts |
 | `reports/tables/step6_report_checks.json`, `tab_s6_number_claims.csv` | Rerun |
 | `CLAUDE.md` | Approved sources and the "my proposal" wording |
+| `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This section |
+
+@pagebreak
+
+# 10. Review fixes (2026-12-08)
+
+Five fixes from the report review. Every style rule and check from Step 6 still applies and passes.
+
+| Fix | What changed |
+|---|---|
+| 1. Plant list areas | The executive summary names all four areas with the Section 6.2 counts: South Boston 12, South Boston Waterfront 12, Charlestown 9, East Boston 8. |
+| 2. Advice | The summary now says the tool flags places to look, not places to plant, so site visits start at the 47 Tier 1 plant hexagons. |
+| 3. Income chart | Rebuilt with the final heat rank (air temperature, analysis set). The Step 3 chart stays in `reports/figures` for reference. Section 6.1 has the new numbers. No pipeline step number is left in the body. |
+| 4. Equity paragraph | Section 8 now argues from our own data. Hoffman et al. (2020) is cited only for housing history shaping where heat falls. |
+| 5. Claims check | Nine new claims for the income numbers, plus checks that the rebuilt chart repeats the canopy medians and group size. A new check fails if a pipeline step number appears in the body. |
+
+@figure reports/figures/fig_s6_box_by_lowinc_quintile_final.png | The rebuilt income chart (Figure 5 in the report). The median final heat rank climbs from 0.24 in group 1 to 0.66 in group 5, but most of group 5 sits below the dashed plant cutoff of 0.80. | width=0.95
+
+## Final heat rank by low income group (`tab_s6_income_quintiles`)
+
+| Group | Low income share | Hexagons | Median canopy 2024 (%) | Median final heat rank | At or above 0.80 | Below 0.80 | On plant list |
+|---|---|---|---|---|---|---|---|
+| Q1 | 0-11% | 97 | 34.6 | 0.24 | 15 | 82 | 11 |
+| Q2 | 11-17% | 96 | 24.6 | 0.45 | 24 | 72 | 15 |
+| Q3 | 17-26% | 96 | 27.4 | 0.46 | 22 | 74 | 9 |
+| Q4 | 26-35% | 96 | 25.0 | 0.58 | 16 | 80 | 6 |
+| Q5 | 35-68% | 97 | 21.2 | 0.66 | 21 | 76 | 12 |
+
+The median final heat rank over all 553 analysis hexagons is 0.50. The rank correlation of the final heat rank with low income share is 0.33. With the Step 3 rank it was 0.25, and group 5's median was 0.55.
+
+## New Section 6.1 income sentences
+
+Canopy and heat also follow income, but the groups overlap a lot (Figure 5). I split the 482 hexagons with residents into five equal groups. Group 1 has the smallest low income share, and group 5 the largest. Median cover drops from 34.6 percent (group 1) to 21.2 percent (group 5). The median final heat rank rises from 0.24 to 0.66. The rank correlation of canopy with low income share is only -0.24. For heat it is 0.33.
+
+## New Section 8 equity paragraph (second paragraph)
+
+This is not a flaw in the rules. It is what the 2019 heat data shows. But it matters for how planners use the list. Housing history shaped where heat falls in US cities (Hoffman et al., 2020). In Boston, lower income hexagons do run hotter than average (Figure 5). The highest low income group has a median heat rank of 0.66. The median for all hexagons is 0.50. Yet most of that group sits below the plant cutoff of 0.80. Of its 97 hexagons, 76 fall below it. Only 12 are on the plant list. So a strict heat cutoff can skip hot, lower income places. That is why I kept equity fields as context and added the equity lens. Planners should read the plant list next to the priority zones. The zones already weigh equity. The plant list adds where heat still holds today.
+
+## New findings log row
+
+| ID | What | Evidence | How handled |
+|---|---|---|---|
+| F59 | The income chart uses the Step 3 heat index rank over all hexagons, not the final rank that the lists use | Group 5 median: 0.55 on the Step 3 rank, 0.66 on the final rank. Of its 97 hexagons, 76 sit below 0.80 and 12 are on the plant list | Rebuilt the chart with the final rank and marked the cutoff. The Step 3 chart stays for reference. The claims check covers the new numbers |
+
+## Checks after the fixes
+
+| Check | Result |
+|---|---|
+| Compile (XeLaTeX, two passes) | 0 errors, 0 warnings, 0 overfull or underfull boxes, 35 pages |
+| Body words | 4,503 (4,448 without citations); executive summary 394, still one page |
+| Sentences | 503, none over 14 words (15 with a citation) |
+| Dashes, bold or italic in paragraphs | none |
+| Pipeline step numbers in the body | none (new check) |
+| Figure and table labels | 25, all referenced |
+| References | 25, all cited; no citation without a reference |
+| Number scan | 441 numbers, 0 without a source |
+| Key claims | 113 of 113 match |
+| Old income figure | Redrawn from the refactored code, pixel for pixel the same as the Step 3 file |
+| Dashboard tests | 25 passed |
+
+## Files changed in the review fixes
+
+| File | Change |
+|---|---|
+| `report/protect_or_plant_report.tex` and `.pdf` | Summary areas and advice, Section 6.1 income text, Figure 5, Section 8 equity paragraph, 59 findings |
+| `report/figures/fig_s6_box_by_lowinc_quintile_final.png` | New report figure. The old copy in `report/figures` is removed |
+| `report/tables/appendix_findings.tex` | Rebuilt with 59 rows |
+| `src/eda.py` | Box plot helper `quintile_boxes` split out of `c7_equity`. Step 3 output unchanged |
+| `src/report_figures.py` | Income chart on the final heat rank, `tab_s6_income_quintiles`, `income` block in `step6_results.json` |
+| `src/check_report.py` | Income claims, findings count 59, pipeline step number check |
+| `reports/figures/fig_s6_box_by_lowinc_quintile_final.png` | New figure |
+| `reports/tables/tab_s6_income_quintiles.csv` (`.tex`), `step6_results.json`, `step6_report_checks.json`, `tab_s6_number_claims.csv` | New or rerun |
+| `reports/findings_log.md` | F59 |
 | `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This section |

@@ -1,4 +1,4 @@
-"""Step 6 report figures: the final heat rank and its spatial clusters.
+"""Step 6 report figures: the final heat rank, its spatial clusters and its link to income.
 
 The final heat rank is the measure the plant list uses: air temperature, ranked inside the 553 analysis
 hexagons for each time of day, averaged, then ranked again (heat_rank_air_a in hex_scored.csv). Step 3 mapped
@@ -9,8 +9,11 @@ Run after build_lists.py:  .venv/bin/python -I src/report_figures.py
 Writes:
 - reports/figures/fig_s6_map_heat_rank_final.png   map of the final heat rank
 - reports/figures/fig_s6_lisa_heat_rank_final.png  local Moran's I clusters of the final heat rank
+- reports/figures/fig_s6_box_by_lowinc_quintile_final.png  canopy and the final heat rank by low income group
+  (replaces fig_c7_box_by_lowinc_quintile.png in the report; that Step 3 figure stays for reference)
 - reports/tables/tab_s6_heat_moran.csv (.tex)      global Moran's I, final rank and the Step 3 rank
 - reports/tables/tab_s6_heat_lisa.csv (.tex)       cluster counts, final rank and the Step 3 rank
+- reports/tables/tab_s6_income_quintiles.csv (.tex) canopy, final heat rank and plant list counts by income group
 - reports/tables/step6_results.json                the numbers above plus list overlaps
 """
 
@@ -32,6 +35,7 @@ from esda import Moran, Moran_Local, fdr  # noqa: E402
 from src import eda  # noqa: E402
 from src import plot_style as ps  # noqa: E402
 from src.common import PROCESSED  # noqa: E402
+from src.rules import BASELINE  # noqa: E402
 
 FINAL = "heat_rank_final"
 OLD = "heat_rank_2019"
@@ -43,6 +47,42 @@ def lisa(aw, w, col: str) -> tuple[pd.Series, np.ndarray]:
     lm = Moran_Local(aw[col].to_numpy(dtype=float), w, permutations=eda.PERMUTATIONS, seed=eda.SEED)
     cat = pd.Series(np.where(lm.p_sim < eda.LISA_ALPHA, lm.q, 0), index=aw.index)
     return cat, lm.p_sim <= fdr(lm.p_sim, eda.LISA_ALPHA)
+
+
+def income(a: pd.DataFrame, scored: pd.DataFrame) -> dict:
+    """Canopy and the final heat rank by quintile of low income share, with the plant heat cutoff marked.
+
+    Same groups as the Step 3 chart: the analysis hexagons with residents, split into five equal groups.
+    """
+    cut = BASELINE.plant_heat_min
+    q, qlab = eda.quintile(a["svi_lowinc_share"])
+    rows, n_q = eda.quintile_boxes(
+        a, q, qlab, "low income share",
+        [("canopy_pct_2024", "Canopy 2024, percent of land", "canopy"), (FINAL, "Final heat rank (1 = hottest)", "heat")],
+        eda.FIG / "fig_s6_box_by_lowinc_quintile_final.png", title="Canopy and final heat rank by low income share",
+        hline={FINAL: (cut, f"plant list heat cutoff ({cut:.2f})")})
+    med = pd.DataFrame(rows).pivot(index="quintile", columns="variable", values="median")
+    on_plant = scored["list"].reindex(a.index).eq("plant")
+    table = []
+    for k in range(1, 6):
+        g = a.index[q == k]
+        table.append({"group": f"Q{k}", "low income share (%)": qlab[k - 1].split("\n")[1], "hexagons": int(len(g)),
+                      "median canopy 2024 (%)": float(med.loc[f"Q{k}", "canopy_pct_2024"]),
+                      "median final heat rank": float(med.loc[f"Q{k}", FINAL]),
+                      "at or above cutoff": int((a.loc[g, FINAL] >= cut).sum()),
+                      "below cutoff": int((a.loc[g, FINAL] < cut).sum()),
+                      "on plant list": int(on_plant.loc[g].sum())})
+    t = pd.DataFrame(table)
+    eda.write_table(t, "tab_s6_income_quintiles",
+                    f"Canopy and the final heat rank by quintile of low income share ({n_q} analysis hexagons with "
+                    f"residents). Cutoff = plant list heat cutoff of {cut:.2f}.",
+                    fmt={"median canopy 2024 (%)": "{:.1f}", "median final heat rank": "{:.2f}"})
+    r = a.loc[q.notna()]
+    return {"n_with_residents": n_q, "plant_heat_cutoff": cut,
+            "median_final_heat_rank_all_analysis": float(a[FINAL].median()),
+            "spearman_canopy_lowinc": float(r["canopy_pct_2024"].corr(r["svi_lowinc_share"], method="spearman")),
+            "spearman_final_heat_lowinc": float(r[FINAL].corr(r["svi_lowinc_share"], method="spearman")),
+            "groups": t.to_dict("records")}
 
 
 def main() -> None:
@@ -110,6 +150,7 @@ def main() -> None:
     res["n_plant"] = int(len(plant))
     res["hot_spots_final_by_neighborhood"] = aw.loc[hot_final, "neighborhood"].value_counts().head(8).to_dict()
     res["cool_spots_final_by_neighborhood"] = aw.loc[cats[FINAL] == 3, "neighborhood"].value_counts().head(8).to_dict()
+    res["income"] = income(a, scored)
     (eda.TAB / "step6_results.json").write_text(json.dumps(res, indent=2, default=str), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k not in ("lisa",)}, indent=1, default=str))
 

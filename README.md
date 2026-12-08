@@ -1,0 +1,80 @@
+# Protect or Plant
+
+A screening tool for Boston's tree canopy and summer heat. Boston is split into 682 hexagons. A hexagon is a 62-acre tile. The tool makes two lists:
+
+- **Protect list.** Leafy hexagons that recently lost tree cover.
+- **Plant list.** Hot hexagons with few trees, checked against satellite heat data from 2024 and 2025.
+
+Every listed hexagon comes with a one-sentence reason. This is a screening tool, not a final decision.
+
+ALY6980 capstone, Fall 2026. Author: Darpan Radadiya. Sponsor: Prof. Roy Wada.
+
+## Run the dashboard locally
+
+You need Python 3.11 or newer. From the project folder:
+
+```bash
+python3 -m venv .venv
+```
+
+```bash
+.venv/bin/pip install -r requirements.txt
+```
+
+```bash
+.venv/bin/streamlit run app/app.py
+```
+
+Streamlit prints a local address (usually http://localhost:8501). Open it in a browser. The app reads only small files that are tracked in git:
+
+- `data/processed/hex_scored.csv` and `data/processed/hex_master.csv` (hexagon values)
+- `data/app/*.geojson` (hexagon, neighborhood and priority zone outlines in EPSG:4326)
+- `data/DATA_LOG.csv` and `reports/findings_log.md` (shown on the About page)
+
+The maps use free CARTO tiles. No API key or token is needed.
+
+To run only the dashboard, the short list in `app/requirements.txt` is enough. Streamlit Community Cloud reads that file because it sits next to the entry file. The app is not deployed yet.
+
+### Pages
+
+1. **Overview.** Headline numbers, three findings and a map of both lists.
+2. **Map explorer.** One layer at a time, a neighborhood filter and the priority zone outline.
+3. **Protect list.** Table with tier, reason, stability and acres lost. Filters and CSV download.
+4. **Plant list.** The same, plus the satellite check, residents and field check flags, and an equity lens that only re-sorts the table.
+5. **Rules lab.** Sliders for the cutoffs. The lists are rebuilt with the same code as the official lists.
+6. **Hexagon lookup.** Pick a hexagon or click the map to see why it is or is not on each list.
+7. **About the data.** Sources, dates, licenses, the rules in plain words and the main data issues.
+
+### Tests
+
+```bash
+.venv/bin/python -m pytest tests
+```
+
+The tests load every page with Streamlit's AppTest, move a Rules lab slider and check that the list size changes.
+
+## Rebuild the data
+
+Raw data is not in git. The scripts download it again and log every download in `data/DATA_LOG.csv`. Run from the project folder, in this order:
+
+| Step | Script | What it does |
+|---|---|---|
+| 1 | `src/download_boston.py`, `src/download_landsat.py`, `src/inventory.py` | Download the city data and Landsat scenes. List every file. |
+| 2 and 3 | `src/build_master.py` | Build the master hexagon table in `data/processed`. |
+| 3 | `src/eda.py` | Exploratory figures and tables. |
+| 4 | `src/build_lists.py` | Protect list, plant list, satellite check and sensitivity test. |
+| 5 | `src/build_app_data.py` | Small map files for the dashboard. |
+
+All cutoffs live in `src/rules.py`. The list builder is `build_lists(df, rules)` in `src/scoring.py`.
+
+## Review PDFs
+
+Each step has a review PDF in `reports/pdf`, built from a short spec with reportlab (no LaTeX needed):
+
+```bash
+.venv/bin/python -I src/make_pdf_report.py reports/pdf/specs/step5.md
+```
+
+## Data and licenses
+
+City of Boston data from Analyze Boston (mostly the Open Data Commons PDDL). The tree canopy and Heat Watch hexagon files list no license on the portal. Their data dictionary says there are no restrictions on use and no warranty. Landsat Collection 2 data is public domain (USGS), read through Microsoft Planetary Computer. See `data/DATA_LOG.csv` for each file.

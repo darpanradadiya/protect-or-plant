@@ -111,3 +111,9 @@ Status: Steps 1 to 4, including the Step 4 lists and sensitivity test (as of 202
 | F53 | 4 | The plant list does not lean toward lower income areas or the five heat focus neighborhoods. | Median low income share 17.8 percent on the plant list against 21.6 percent for all analysis hexagons. 23 percent of plant hexagons are in the focus neighborhoods against 35 percent overall. 13 of 66 plant hexagons have no residents. | Equity fields stay context only, by rule. Reported in `tab_s4_validation`. |
 | F54 | 4 | No protect hexagon is in the Urban Forest Plan priority zone. | 0 of 35, against 18 percent of analysis hexagons. The zone targets low canopy areas and the protect list needs leafy ones. | Expected. Noted so the comparison is not read as a gap. |
 | F55 | 4 | The plant reasons are close to the 30 word limit. | The longest reason has 29 words (heat, canopy, satellite, "also hot at 3 pm" and "no residents"). | Short fixed phrases. `check_lists` fails loudly if a reason reaches 30 words. |
+
+## Dashboard (Step 5)
+
+| ID | Step | What | Evidence | How handled |
+|---|---|---|---|---|
+| F56 | 5 | The dashboard map files are simplified copies of the shapes. | Hexagons simplified by 10 ft, neighborhoods and the priority zone by 15 ft, coordinates rounded to about 1 m. All 682 IDs kept. For analysis hexagons the area changes by at most 0.99 percent (median 0.07 percent). The largest edge shift is 61 ft (W-6, a thin piece of the outline), median 1.9 ft. Files total about 400 KB. | Display only. No number in the app is computed from these shapes. All values come from `hex_scored.csv` and `hex_master.csv`. |

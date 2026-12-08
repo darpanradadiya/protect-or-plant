@@ -164,13 +164,23 @@ class Builder:
         n_cols = len(rows[0])
         pad = 7.0
         natural, minword = [0.0] * n_cols, [0.0] * n_cols
+        def width(text: str, font: str) -> float:
+            """Width of an inline-formatted cell; code spans are measured in the mono font at its own size."""
+            total = 0.0
+            for code, plain in re.findall(r'<font name="DejaVuMono" size="8">(.*?)</font>|([^<]+|<[^>]+>)', text):
+                if code:
+                    total += pdfmetrics.stringWidth(html.unescape(code), "DejaVuMono", 8)
+                elif not plain.startswith("<"):
+                    total += pdfmetrics.stringWidth(html.unescape(plain), font, 7.6)
+            return total
+
         for i, r in enumerate(rows):
             font = "DejaVu-Bold" if (header and i == 0) else "DejaVu"
             for c in range(n_cols):
-                text = html.unescape(re.sub(r"<[^>]+>", "", str(r[c])))
-                natural[c] = max(natural[c], min(pdfmetrics.stringWidth(text, font, 7.6) + pad, 3.4 * inch))
-                for word in text.split() or [""]:
-                    minword[c] = max(minword[c], pdfmetrics.stringWidth(word, font, 7.6) + pad)
+                cell = str(r[c])
+                natural[c] = max(natural[c], min(width(cell, font) + pad, 3.4 * inch))
+                for word in re.split(r"\s+(?![^<]*>)", cell) or [""]:
+                    minword[c] = max(minword[c], width(word, font) + pad)
         natural = [max(n, m) for n, m in zip(natural, minword)]
         if sum(natural) <= TEXT_W:
             return natural
@@ -287,7 +297,7 @@ class Builder:
         rest = TEXT_W - 0.42 * inch - 0.36 * inch
         widths = [0.42 * inch, 0.36 * inch, rest * 0.28, rest * 0.38, rest * 0.34]
         self.story += [self.table(rows, widths), Paragraph(
-            inline(f"{len(rows) - 1} rows from `reports/findings_log.md`."), self.S["note"])]
+            inline(f"{len(rows) - 1} row{'' if len(rows) == 2 else 's'} from `reports/findings_log.md`."), self.S["note"])]
 
     # include ---------------------------------------------------------
     def include(self, arg: str) -> None:

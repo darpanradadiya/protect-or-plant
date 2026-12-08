@@ -49,6 +49,14 @@
 - field_check = True for AA-10, Y-9 and Y-10 (FIELD_CHECK in src/rules.py). It is a flag, never a rule input. The street level versus rooftop explanation is a hypothesis, not a finding.
 - Every listed hexagon gets a plain-language reason under 30 words, in everyday words (for example "hotter than 9 in 10 hexagons"), never raw ranks.
 
+## Dashboard (Step 5)
+- app/app.py runs the pages in app/views/. Shared data, words and map helpers live in app/dash_common.py.
+- Colors come from src/plot_style.py and cutoffs from src/rules.py. The app never copies them. The Rules lab calls build_lists.
+- Maps use Plotly with the free CARTO basemap. No API keys or tokens.
+- The app reads only tracked files: data/processed/hex_scored.csv, hex_master.csv and data/app/*.geojson (simplified, display only, built by src/build_app_data.py).
+- app/requirements.txt is the lean list for Streamlit Community Cloud. Do not deploy until approved.
+- tests/test_app.py (Streamlit AppTest) must pass after any change to app/ or src/scoring.py.
+
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.

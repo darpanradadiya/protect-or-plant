@@ -94,9 +94,24 @@ def _cover(pct: float) -> str:
     return "under 1% tree cover" if pct < 1 else f"only {pct:.0f}% tree cover"
 
 
+def _k_in_10(share: float) -> int:
+    return min(int(math.floor(share * 10 + 1e-9)), 9)
+
+
 def heat_words(rank: float) -> str:
-    k = min(int(math.floor(rank * 10 + 1e-9)), 9)
-    return f"hotter than {k} in 10 hexagons in July 2019"
+    """Everyday words for a heat rank: 'hotter than 9 in 10 hexagons in July 2019'."""
+    if rank >= 0.5:
+        return f"hotter than {_k_in_10(rank)} in 10 hexagons in July 2019"
+    return f"cooler than {_k_in_10(1 - rank)} in 10 hexagons in July 2019"
+
+
+def _cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def _points(x: float) -> str:
+    x = abs(x)
+    return f"{x:g} point" + ("" if x == 1 else "s")
 
 
 SAT_WORDS = {
@@ -206,6 +221,63 @@ def build_lists(df: pd.DataFrame, rules: Rules = BASELINE) -> pd.DataFrame:
 
 def list_ids(out: pd.DataFrame, name: str) -> set:
     return set(out.index[out["list"] == name])
+
+
+# ---------------------------------------------------------------- lookup card
+EXCLUSION_WORDS = {"tiny": "it is a tiny sliver of land", "water": "it is mostly water",
+                   "airport": "it is mostly Logan Airport", "harbor_islands": "it is in the Harbor Islands",
+                   "heat_missing": "the 2019 heat campaign has no data here"}
+TIER_WORDS = {"A": "Tier A: it also lost cover from 2014 to 2019.",
+              "B": "Tier B: it did not lose a full point from 2014 to 2019.",
+              "1": "Tier 1: still hot in 2024-2025 satellite data.",
+              "2": "Tier 2: the satellite reading is middling or unclear at the shoreline.",
+              "3": "Tier 3: the satellite does not confirm the heat."}
+
+
+def sat_words(rank: float) -> str:
+    """Everyday words for a satellite rank."""
+    if rank >= 0.5:
+        return f"warmer from space than {_k_in_10(rank)} in 10 hexagons"
+    return f"cooler from space than {_k_in_10(1 - rank)} in 10 hexagons"
+
+
+def explain_hexagon(hex_id: str, df: pd.DataFrame, out: pd.DataFrame, cutoffs: dict,
+                    rules: Rules = BASELINE) -> dict:
+    """Plain sentences on why a hexagon is or is not on each list. Pure, for the dashboard lookup card.
+
+    out and cutoffs come from build_lists(df, rules) (cutoffs = out.attrs["cutoffs"]).
+    """
+    r, o = df.loc[hex_id], out.loc[hex_id]
+    if not bool(r["in_analysis"]):
+        why = [EXCLUSION_WORDS.get(x, x) for x in str(r["exclusion_reason"]).split(";") if x]
+        msg = "Not screened, because " + " and ".join(why) + "."
+        return {"screened": False, "protect_on": False, "plant_on": False, "protect": [msg], "plant": [msg]}
+
+    def yes(ok: bool) -> str:
+        return "Yes." if ok else "No."
+
+    c19, chg, c24 = r["canopy_pct_2019_1924"], r["canopy_chg_pts_1924"], r["canopy_pct_2024"]
+    leafy_cut, low_cut = cutoffs["leafy_canopy_2019_pct"], cutoffs["low_canopy_2024_pct"]
+    leafy, loss = c19 >= leafy_cut, chg <= rules.protect_loss_max
+    protect = [
+        f"Leafy? Tree cover in 2019 was {c19:.1f}%. Leafy means {leafy_cut:.1f}% or more "
+        f"(the leafiest {100 * (1 - rules.protect_leafy_pctile):.0f} percent of hexagons). {yes(leafy)}",
+        f"Losing trees? Tree cover changed by {chg:+.1f} points from 2019 to 2024. The list needs a loss of "
+        f"{_points(rules.protect_loss_max)} or more. {yes(loss)}",
+    ]
+    hot, low = o["heat_rank"] >= rules.plant_heat_min, c24 <= low_cut
+    plant = [
+        f"Hot? {_cap(heat_words(o['heat_rank']))}. Hot means hotter than "
+        f"{100 * rules.plant_heat_min:.0f} percent of hexagons. {yes(hot)}",
+        f"Few trees? Tree cover in 2024 was {c24:.1f}%. Few trees means {low_cut:.1f}% or less "
+        f"(the barest {100 * rules.plant_canopy_pctile:.0f} percent of hexagons). {yes(low)}",
+    ]
+    if o["list"] == "protect":
+        protect.append(TIER_WORDS[o["tier"]])
+    if o["list"] == "plant":
+        plant.append(TIER_WORDS[o["tier"]])
+    return {"screened": True, "protect_on": o["list"] == "protect", "plant_on": o["list"] == "plant",
+            "protect": protect, "plant": plant}
 
 
 # ---------------------------------------------------------------- checks

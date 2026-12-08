@@ -17,6 +17,9 @@ PROCESSED = DATA / "processed"
 REPORTS = ROOT / "reports"
 DATA_LOG = DATA / "DATA_LOG.csv"
 
+# The five heat focus neighborhoods named in the city heat plan (comparison only).
+FOCUS_NEIGHBORHOODS = ["Chinatown", "Dorchester", "East Boston", "Mattapan", "Roxbury"]
+
 LOG_COLUMNS = [
     "dataset",
     "source_url",

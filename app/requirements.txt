@@ -1,0 +1,8 @@
+# Lean list for the dashboard only (for Streamlit Community Cloud, which reads the requirements
+# file next to the entry file first). The full pipeline uses ../requirements.txt.
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.1.2
+numpy==2.5.5
+matplotlib==3.11.2
+requests==2.34.2

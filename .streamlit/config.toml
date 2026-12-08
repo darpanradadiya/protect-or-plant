@@ -1,0 +1,9 @@
+# Streamlit settings for the Protect or Plant dashboard (read when running from the project folder).
+[client]
+toolbarMode = "minimal"   # hide developer menus such as Deploy
+
+[browser]
+gatherUsageStats = false
+
+[server]
+headless = true

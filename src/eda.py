@@ -36,7 +36,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 from scipy.stats import spearmanr  # noqa: E402
 from statsmodels.nonparametric.smoothers_lowess import lowess  # noqa: E402
 
-from src.common import PROCESSED, RAW, REPORTS  # noqa: E402
+from src.common import FOCUS_NEIGHBORHOODS, PROCESSED, RAW, REPORTS  # noqa: E402
 
 FIG = REPORTS / "figures"
 TAB = REPORTS / "tables"
@@ -47,7 +47,7 @@ PERMUTATIONS = 999
 LISA_ALPHA = 0.05
 DEAD_ZONE = 0.5  # canopy change smaller than this (in points) counts as steady
 TOP_SHARE = 0.20
-FOCUS = ["Chinatown", "Dorchester", "East Boston", "Mattapan", "Roxbury"]
+FOCUS = FOCUS_NEIGHBORHOODS
 PCTS = [10, 20, 25, 33, 50, 67, 75, 80, 90]
 
 LABEL = {

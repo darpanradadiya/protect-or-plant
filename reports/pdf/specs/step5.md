@@ -1,0 +1,126 @@
+title: Protect or Plant: Step 5 review (Streamlit dashboard)
+subtitle: ALY6980 Capstone, Fall 2026. A Boston tree canopy and heat screening tool at the hexagon level.
+output: reports/pdf/step5_review.pdf
+---
+
+# 1. Summary
+
+Step 5 adds a Streamlit dashboard for a city planner in urban forestry and for community members. It shows the Step 4 lists, explains every hexagon in plain words and lets people test the cutoffs. A hexagon is a 62-acre tile. Boston has 682 of them. 553 are screened.
+
+- **Run it:** `.venv/bin/streamlit run app/app.py` from the project folder, then open the address it prints (usually http://localhost:8501).
+- **7 pages:** Overview, Map explorer, Protect list, Plant list, Rules lab, Hexagon lookup and About the data.
+- **Same numbers as Step 4:** 553 screened, protect 35 (Tier A 15, B 20), plant 66 (Tier 1 47, Tier 2 16, Tier 3 3). The Rules lab calls `build_lists` from `src/scoring.py` on every slider move.
+- **Tests:** 21 of 21 pass (Streamlit AppTest). Every page loads on its own and through the app menu. A Rules lab slider at 90 shrinks the plant list, and the reset button brings back 35 and 66.
+- **Screenshots:** all 7 pages were captured from the running app with Playwright (Section 4). A real click on the lookup map opened the right card.
+- **Small and tracked:** the app reads `hex_scored.csv` (388 KB), `hex_master.csv` (2.0 MB) and three map files in `data/app` (400 KB in all). No API keys or tokens. The basemap is free CARTO tiles.
+- **Not deployed.** `app/requirements.txt` holds the six packages the app needs for Streamlit Community Cloud.
+- **No rule changed.** `src/scoring.py` gained only explanation helpers. A rerun of `src/build_lists.py` left every Step 4 output unchanged.
+
+# 2. Decisions needed
+
+| # | Decision | Options | Recommendation | Evidence |
+|---|---|---|---|---|
+| 1 | When to deploy to Streamlit Community Cloud | (a) Now, from this repository. (b) After you review the app locally. | (b). Deploy once you have clicked through the pages. | Not deployed, as asked. The lean requirements were checked: all 7 pages load with the pipeline-only packages blocked (Section 3). |
+| 2 | Accent color of sliders, chips and tabs | (a) Keep the default Streamlit red. (b) Set a neutral accent in `.streamlit/config.toml`. | (b). The default red looks like the plant list red, so a red filter chip can read as a plant hexagon. | Figures 3 to 5: red chips next to red plant hexagons. |
+| 3 | Plant Tier 3 color on the app maps | (a) White with an orange edge, as in the report figures. (b) A pale orange fill. | (a), for one look across report and app. Captions explain it. | The legend swatch for Tier 3 is blank because the legend draws fill only (Figure 1). Only 3 hexagons are Tier 3. |
+| 4 | Equity lens default | (a) Off. (b) On. | (a) Off. The lens only re-sorts the plant table. | Equity is not part of any rule. The page says so when the lens is on (Figure 5). |
+
+@pagebreak
+
+# 3. Checks run and results
+
+## Dashboard tests (`tests/test_app.py`, 21 of 21 pass)
+
+| Test | What it checks | Result |
+|---|---|---|
+| All seven pages exist | The 7 page files are in `app/views` | Pass |
+| Page loads (7 tests) | Each page runs on its own with no error and has a title | Pass |
+| Page loads through the menu (7 tests) | Each page runs from `app/app.py` after a page switch | Pass |
+| Overview headline numbers | 553 screened, 35 protect, 66 plant | Pass |
+| Rules lab slider | Heat cutoff 90 gives fewer than 66 plant hexagons. Loss cutoff 2.0 gives fewer than 35 protect hexagons. Reset gives 66 and 35 again | Pass |
+| Equity lens | Same hexagons, re-sorted by low income share, with the "not part of the rule" note | Pass |
+| Hexagon lookup | AA-10 opens as Plant Tier 3 with "Field check suggested" | Pass |
+| Map explorer | All 6 layers draw. Picking Dorchester and the zone outline shows fewer than 553 hexagons | Pass |
+| List filters | Protect Tier A alone shows 15 rows. "Only places with residents" keeps only hexagons with residents | Pass |
+
+Run with `.venv/bin/python -m pytest tests` (about 11 seconds).
+
+## Other checks
+
+- **Lean requirements.** All 7 pages ran with geopandas, shapely, pyproj, rasterio, scipy, statsmodels, libpysal, esda and the other pipeline-only packages blocked. 0 errors. The app needs only streamlit, plotly, pandas, numpy, matplotlib and requests.
+- **Step 4 outputs unchanged.** `src/build_lists.py` rerun after the `src/scoring.py` additions: protect 35, plant 66, core 28 and 52. Git shows no changed file in `data/processed` or `reports`.
+- **Real browser.** The app ran locally (`streamlit run`) and Playwright opened all 7 pages in Chromium at 1440 px wide. Every page rendered, and every map loaded its tiles.
+- **Map click.** Three clicks on the lookup map opened T-26 (Mattapan), M-20 (Jamaica Plain) and Y-13 (South Boston). The clicked hexagon gets a black outline (Figure 7).
+- **Map files.** All 682 hexagon IDs are in `data/app/hexagons_4326.geojson`. For screened hexagons the simplified area is within 0.99 percent of the true area (F56).
+- **Plain words.** Reasons and cards use phrases such as "hotter than 9 in 10 hexagons". No raw ranks are shown. The lookup card gives one line per rule with its cutoff and a Yes or No.
+- **Note on the sandbox.** The local server could not open a port inside the coding sandbox, so it ran outside it for the screenshots. This does not affect the app.
+
+@pagebreak
+
+# 4. Figures
+
+All figures are screenshots of the running app at 1440 px wide.
+
+@figure reports/figures/step5_app_overview.png | Overview. Five headline numbers, three findings computed live from the data, and both lists on one map. Notice the plant cluster around the harbor and the protect cluster in the leafy south. | width=0.78
+@figure reports/figures/step5_app_map.png | Map explorer, tree cover 2024 layer. One layer at a time, with a neighborhood filter that zooms the map and an optional priority zone outline. | width=0.78
+@figure reports/figures/step5_app_protect.png | Protect list. Reasons wrap so they can be read in full. Filters for tier, stability and neighborhood, and a CSV download of the filtered table. | width=0.78
+@figure reports/figures/step5_app_plant.png | Plant list. Adds the satellite check, residents and field check columns. Note the red filter chips next to the red plant hexagons (Decision 2). | width=0.78
+@figure reports/figures/step5_app_rules.png | Rules lab at the baseline. Both lists show "same as baseline" and an overlap of 1.00. Moving a slider redraws the map with kept, added and dropped hexagons. | width=0.78
+@figure reports/figures/step5_app_lookup.png | Hexagon lookup for X-13, the top of the plant list. Each rule gets one line with its cutoff and a Yes or No, then the satellite result per year. | width=0.78
+@figure reports/figures/step5_app_lookup_click.png | The same page after a click on the map. Y-13 opened: hot, but tree cover of 15.9 percent is above the 13.0 percent cutoff, so it is not listed. | width=0.78
+@figure reports/figures/step5_app_about.png | About the data. Sources with data dates, download dates and licenses from the data log, the rules in plain words, and the main data issues with findings log IDs. | width=0.78
+
+@pagebreak
+
+# 5. Key tables
+
+## Pages and the user questions they answer
+
+| Page | Question it answers | Main parts |
+|---|---|---|
+| Overview | What did the tool find? | 5 numbers, 3 findings, map of both lists |
+| Map explorer | Where are canopy, heat and income high or low? | 6 layers, neighborhood filter, priority zone outline |
+| Protect list | Which leafy places are losing trees? | Table, filters, stability, CSV download, map |
+| Plant list | Which hot, bare places need trees first? | Table, satellite check, residents, field check, equity lens, CSV, map |
+| Rules lab | What if the cutoffs were different? | 4 sliders, heat measure switch, overlap with the baseline, change map, reset |
+| Hexagon lookup | Why is this place on a list or not? | Card with every rule check, satellite per year, key values, context |
+| About the data | Where does the data come from, and how far can I trust it? | Sources, dates, licenses, rules in plain words, main data issues |
+
+## Files the app reads
+
+| File | Size | What it holds |
+|---|---|---|
+| `data/processed/hex_scored.csv` | 388 KB | Every `build_lists` input, the lists, reasons, tiers and stability |
+| `data/processed/hex_master.csv` | 2.0 MB | A few extra context columns (temperatures by time of day, social shares) |
+| `data/app/hexagons_4326.geojson` | 224 KB | Hexagon outlines, simplified, display only |
+| `data/app/neighborhoods_4326.geojson` | 76 KB | 26 neighborhood outlines |
+| `data/app/priority_zone_4326.geojson` | 100 KB | Urban Forest Plan priority zone outline |
+| `data/DATA_LOG.csv`, `reports/findings_log.md` | small | Sources, licenses and data issues on the About page |
+
+## Rules lab controls (all from `src/rules.py`)
+
+| Control | Range | Baseline | Rule field |
+|---|---|---|---|
+| Plant: hot cutoff (percent of hexagons) | 60 to 95 | 80 | `plant_heat_min` |
+| Plant: few trees cutoff (barest percent) | 5 to 40 | 20 | `plant_canopy_pctile` |
+| Plant: heat measure | Air or heat index | Air | `heat_measure` |
+| Protect: leafy cutoff (percentile) | 50 to 90 | 67 | `protect_leafy_pctile` |
+| Protect: loss cutoff (points) | 0.25 to 3.0 | 1.0 | `protect_loss_max` |
+
+# 6. Findings log rows
+
+@findings 5
+
+# 7. Rule changes and CLAUDE.md changes
+
+No scoring rule changed. `src/rules.py` is untouched in Step 5. CLAUDE.md gained a short Dashboard section:
+
+@include CLAUDE.md#Dashboard (Step 5)
+
+@pagebreak
+
+# 8. Files created or changed
+
+Compared with commit d735c9b (the PDF builder and catch-up PDF). This PDF, `reports/pdf/step5_review.pdf`, is added in the same commit.
+
+@files d735c9b

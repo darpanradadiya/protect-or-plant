@@ -7,7 +7,7 @@ With --wait it tries once a minute until the redesigned app is served (after a p
 takes a few minutes to redeploy). It keeps no page open between tries (see wait_for_new). Then, at each size, it opens Explore, Rules lab and About
 through the top bar and checks: the page loads, the key numbers match the official lists, no page
 scroll, every panel inside the window, and no console errors from the app.
-Screenshots go to reports/figures/step8_live/, results to reports/tables/step8_live.json.
+Screenshots go to reports/figures/test_runs/live/ (not tracked), results to reports/tables/step8_live.json.
 """
 
 from __future__ import annotations
@@ -27,7 +27,7 @@ from playwright.sync_api import sync_playwright  # noqa: E402
 from tests.e2e.helpers import KNOWN_NOISE, TABLES, check_fit, metric, settle  # noqa: E402
 
 URL = "https://protect-or-plant.streamlit.app"
-SHOTS = ROOT / "reports" / "figures" / "step8_live"
+SHOTS = ROOT / "reports" / "figures" / "test_runs" / "live"  # not tracked: each run saves them again
 SIZES = [(1366, 768), (1920, 1080)]
 PLATFORM = ("/api/v1/", "/api/v2/")  # Streamlit Cloud's own calls on the app's host
 EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant hexagons shown": "66"}

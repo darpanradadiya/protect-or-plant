@@ -1,7 +1,7 @@
 """Shared fixtures for the browser tests: one local app server, one Chromium, and helpers.
 
 Run:  .venv/bin/python -m pytest tests/e2e        (needs: playwright install chromium)
-Results go to reports/tables/step8_*.json and screenshots to reports/figures/step8_after/.
+Results go to reports/tables/step8_*.json and screenshots to reports/figures/test_runs/e2e/ (not tracked).
 """
 
 from __future__ import annotations

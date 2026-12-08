@@ -186,6 +186,22 @@ def test_every_map_layer(layer: str):
         assert dc.NUMERIC[layer][2] in html_text(at), "the legend names the layer and its unit"
 
 
+def test_tree_cover_change_layer():
+    """The protect list's key input is on the map: brown to green, centered on 0, with a plain legend."""
+    at = app()
+    at.segmented_control(key="layer").set_value("Tree cover change").run()
+    check(at)
+    spec = json.loads(at.get("plotly_chart")[0].proto.spec)
+    trace = next(t for t in spec["data"] if t.get("name") == "Tree cover change")
+    assert (trace["zmin"], trace["zmax"]) == (-4, 4), "centered on no change"
+    scale = [c for _, c in trace["colorscale"]]
+    assert scale == [c for _, c in dc.colorscale("change")], "the plot_style brown to green colors"
+    df = dc.load_hexes()
+    screened = df.index[df["in_analysis"]]
+    assert len(trace["locations"]) == df.loc[screened, "canopy_chg_pts_1924"].notna().sum()
+    assert "brown = lost cover, green = gained" in html_text(at)
+
+
 def test_zone_outline_toggle():
     at = app()
     assert "Priority zone" not in traces(at)

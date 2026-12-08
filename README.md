@@ -39,7 +39,7 @@ To run only the dashboard, the short list in `app/requirements.txt` is enough.
 
 The app has three pages in the top bar. Each one fits the window with no page scroll on screens from 1280x720 to 2560x1440. Long lists scroll inside their own panel. Below 1024 px wide the layout stacks and the page scrolls down.
 
-1. **Explore.** Four key numbers, one filter bar (neighborhood, list, tier, Reset), a large map with five layers (Lists, Tree cover, Heat, Satellite heat, Low income) and a side panel with three tabs: Plant list, Protect list and Selected hexagon. Click a hexagon on the map to open its card. Click a list row to outline it on the map and read its full reason. Each list downloads as a CSV file. The equity lens re-sorts the plant list by low income share. It never changes who is listed.
+1. **Explore.** Four key numbers, one filter bar (neighborhood, list, tier, Reset), a large map with six layers (Lists, Tree cover, Tree cover change, Heat, Satellite heat, Low income) and a side panel with three tabs: Plant list, Protect list and Selected hexagon. Click a hexagon on the map to open its card. Click a list row to outline it on the map and read its full reason. Each list downloads as a CSV file. The equity lens re-sorts the plant list by low income share. It never changes who is listed.
 2. **Rules lab.** Sliders for the cutoffs and the heat measure switch, a map of kept, added and dropped hexagons, and tables of the changes. The lists are rebuilt with the same code as the official lists. The official lists never change here.
 3. **About.** How it works, the rules, sources and data dates, data issues and limits, one tab each.
 
@@ -53,7 +53,7 @@ Fast app tests (Streamlit AppTest, about 10 seconds). Every page loads, and ever
 .venv/bin/python -m pytest tests/test_app.py
 ```
 
-Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/step8_after` and results to `reports/tables/step8_*.json`. Install the browser once first:
+Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/test_runs/e2e` and results to `reports/tables/step8_*.json`. Git does not track `reports/figures/test_runs`, since each run saves the screenshots again. Copy a screenshot that the report or a review PDF needs into a tracked folder first. Install the browser once first:
 
 ```bash
 .venv/bin/python -m playwright install chromium
@@ -63,7 +63,7 @@ Browser tests (Playwright, a few minutes). They start the app on a local port an
 .venv/bin/python -m pytest tests/e2e
 ```
 
-Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. Screenshots go to `reports/figures/step8_live`:
+Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. Screenshots go to `reports/figures/test_runs/live`:
 
 ```bash
 .venv/bin/python -I tests/e2e/live_smoke.py --wait 900

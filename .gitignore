@@ -44,3 +44,36 @@ report/*.synctex.gz
 
 # Earlier course submissions used as report inputs (kept local, not published)
 report/source/
+
+# Browser test screenshots. Each run saves them again, so they stay local (not tracked).
+reports/figures/test_runs/
+# Step 8 test screenshots: track only the ones the Step 8 review PDF uses.
+reports/figures/step8_after/*
+!reports/figures/step8_after/about_1280x720.png
+!reports/figures/step8_after/about_1366x768.png
+!reports/figures/step8_after/about_1440x900.png
+!reports/figures/step8_after/about_1920x1080.png
+!reports/figures/step8_after/about_2560x1440.png
+!reports/figures/step8_after/about_issues_1366x768.png
+!reports/figures/step8_after/dialog_1366x768.png
+!reports/figures/step8_after/explore_1280x720.png
+!reports/figures/step8_after/explore_1366x768.png
+!reports/figures/step8_after/explore_1440x900.png
+!reports/figures/step8_after/explore_1920x1080.png
+!reports/figures/step8_after/explore_2560x1440.png
+!reports/figures/step8_after/explore_900x800_narrow.png
+!reports/figures/step8_after/explore_900x800_narrow_map.png
+!reports/figures/step8_after/explore_rowclick_1366x768.png
+!reports/figures/step8_after/explore_selected_1366x768.png
+!reports/figures/step8_after/rules_1280x720.png
+!reports/figures/step8_after/rules_1366x768.png
+!reports/figures/step8_after/rules_1440x900.png
+!reports/figures/step8_after/rules_1920x1080.png
+!reports/figures/step8_after/rules_2560x1440.png
+!reports/figures/step8_after/rules_600x900_narrow.png
+!reports/figures/step8_after/rules_changed_1366x768.png
+reports/figures/step8_live/*
+!reports/figures/step8_live/about_1366x768.png
+!reports/figures/step8_live/explore_1366x768.png
+!reports/figures/step8_live/explore_1920x1080.png
+!reports/figures/step8_live/rules_1920x1080.png

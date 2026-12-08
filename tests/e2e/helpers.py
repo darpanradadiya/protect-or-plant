@@ -9,7 +9,7 @@ from pathlib import Path
 from playwright.sync_api import Page
 
 ROOT = Path(__file__).resolve().parents[2]
-SHOTS = ROOT / "reports" / "figures" / "step8_after"
+SHOTS = ROOT / "reports" / "figures" / "test_runs" / "e2e"  # not tracked: each run saves them again
 TABLES = ROOT / "reports" / "tables"
 SIZES = [(1280, 720), (1366, 768), (1440, 900), (1920, 1080), (2560, 1440)]
 PANELS = [".st-key-pp_header", ".st-key-pp_filters", ".st-key-pp_map", ".st-key-pp_panel", ".st-key-lab_left",

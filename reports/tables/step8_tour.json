@@ -1,6 +1,6 @@
 {
  "1280x720": {
-  "states_checked": 21,
+  "states_checked": 22,
   "states": {
    "explore": {
     "doc": [
@@ -17,6 +17,13 @@
     "panels": 5
    },
    "layer Tree cover": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Tree cover change": {
     "doc": [
      1280,
      720
@@ -151,7 +158,7 @@
    }
   },
   "actions": [
-   "5 map layers",
+   "6 map layers",
    "zone toggle",
    "3 panel tabs",
    "equity lens",
@@ -168,7 +175,7 @@
   "console_errors": []
  },
  "1366x768": {
-  "states_checked": 21,
+  "states_checked": 22,
   "states": {
    "explore": {
     "doc": [
@@ -185,6 +192,13 @@
     "panels": 5
    },
    "layer Tree cover": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Tree cover change": {
     "doc": [
      1366,
      768
@@ -319,7 +333,7 @@
    }
   },
   "actions": [
-   "5 map layers",
+   "6 map layers",
    "zone toggle",
    "3 panel tabs",
    "equity lens",
@@ -336,7 +350,7 @@
   "console_errors": []
  },
  "1440x900": {
-  "states_checked": 21,
+  "states_checked": 22,
   "states": {
    "explore": {
     "doc": [
@@ -353,6 +367,13 @@
     "panels": 5
    },
    "layer Tree cover": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Tree cover change": {
     "doc": [
      1440,
      900
@@ -487,7 +508,7 @@
    }
   },
   "actions": [
-   "5 map layers",
+   "6 map layers",
    "zone toggle",
    "3 panel tabs",
    "equity lens",
@@ -504,7 +525,7 @@
   "console_errors": []
  },
  "1920x1080": {
-  "states_checked": 21,
+  "states_checked": 22,
   "states": {
    "explore": {
     "doc": [
@@ -521,6 +542,13 @@
     "panels": 5
    },
    "layer Tree cover": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Tree cover change": {
     "doc": [
      1920,
      1080
@@ -655,7 +683,7 @@
    }
   },
   "actions": [
-   "5 map layers",
+   "6 map layers",
    "zone toggle",
    "3 panel tabs",
    "equity lens",
@@ -672,7 +700,7 @@
   "console_errors": []
  },
  "2560x1440": {
-  "states_checked": 21,
+  "states_checked": 22,
   "states": {
    "explore": {
     "doc": [
@@ -689,6 +717,13 @@
     "panels": 5
    },
    "layer Tree cover": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Tree cover change": {
     "doc": [
      2560,
      1440
@@ -823,7 +858,7 @@
    }
   },
   "actions": [
-   "5 map layers",
+   "6 map layers",
    "zone toggle",
    "3 panel tabs",
    "equity lens",

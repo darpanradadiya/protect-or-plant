@@ -68,7 +68,7 @@ TEXT_COLS = ["list", "tier", "reason", "exclusion_reason", "special_area", "stab
 # ---------------------------------------------------------------- filters (shared by the map and the panel)
 ALL_NB = "All neighborhoods"
 LIST_OPTIONS = ["Both lists", "Plant list", "Protect list"]
-LAYERS = ["Lists", "Tree cover", "Heat", "Satellite heat", "Low income"]
+LAYERS = ["Lists", "Tree cover", "Tree cover change", "Heat", "Satellite heat", "Low income"]
 PANEL_TABS = ["Plant list", "Protect list", "Selected hexagon"]
 EXPLORE_DEFAULTS = {"f_nb": ALL_NB, "f_list": "Both lists", "f_tiers": TIER_CODES, "layer": "Lists", "zone": False,
                     "plant_lens": False, "sel_hex": None}
@@ -364,6 +364,10 @@ def discrete_scale(colors: list[str]) -> list:
 # ---------------------------------------------------------------- map
 NUMERIC = {  # layer -> (column, colormap, legend title, low label, high label, scale to percent)
     "Tree cover": ("canopy_pct_2024", "canopy", "Tree cover in 2024, percent of land", "0%", "70% or more", 1),
+    # The protect list's key input. Brown to green diverging colors, white = little change.
+    "Tree cover change": ("canopy_chg_pts_1924", "change",
+                          "Tree cover change 2019 to 2024, in percentage points: brown = lost cover, green = gained",
+                          "Lost 4 or more", "Gained 4 or more", 1),
     "Heat": ("heat_rank_air_a", "heat", "Air temperature, July 2019: hotter than this share of screened hexagons",
              "0% (coolest)", "100% (hottest)", 100),
     "Satellite heat": ("lst_rank_recent_a", "heat",
@@ -372,7 +376,9 @@ NUMERIC = {  # layer -> (column, colormap, legend title, low label, high label, 
     "Low income": ("svi_lowinc_share", "equity", "Share of residents with low income (context only, never a rule)",
                    "0%", "60% or more", 100),
 }
-ZMAX = {"Tree cover": 70, "Heat": 100, "Satellite heat": 100, "Low income": 60}
+ZMAX = {"Tree cover": 70, "Tree cover change": 4, "Heat": 100, "Satellite heat": 100, "Low income": 60}
+# Change is centered on 0. Plus or minus 4 points covers about 98 percent of screened hexagons.
+ZMIN = {"Tree cover change": -4}
 
 
 def _hex_trace(ids, z, scale, hover, *, zmin=0.0, zmax=1.0, line_color=ps.HEX_EDGE, line_width=0.4,
@@ -448,7 +454,7 @@ def map_figure(df: pd.DataFrame, out: pd.DataFrame, hover: pd.Series, layer: str
         if len(nodata):
             fig.add_trace(_flat(nodata, "#ffffff", hover, line_color="#9a9a9a", line_width=0.8, opacity=0.9,
                                 name="No value"))
-        fig.add_trace(_hex_trace(has, values.loc[has], colorscale(cmap), hover, zmin=0, zmax=ZMAX[layer],
+        fig.add_trace(_hex_trace(has, values.loc[has], colorscale(cmap), hover, zmin=ZMIN.get(layer, 0), zmax=ZMAX[layer],
                                  name=layer))
 
     lon, lat = outline_lines("neighborhoods")

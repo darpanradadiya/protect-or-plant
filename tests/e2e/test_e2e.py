@@ -16,7 +16,7 @@ from tests.e2e.server import app_server
 
 pytestmark = pytest.mark.e2e
 REPO_URL = "https://github.com/darpanradadiya/protect-or-plant"
-LAYERS = ["Lists", "Tree cover", "Heat", "Satellite heat", "Low income"]
+LAYERS = ["Lists", "Tree cover", "Tree cover change", "Heat", "Satellite heat", "Low income"]
 ABOUT_TABS = ["Rules", "Sources and dates", "Data issues", "Limits", "How it works"]
 
 
@@ -93,7 +93,9 @@ def test_tour(size, server, browser, results):
         press(page, ".st-key-layer", layer)
         assert ("Listed" if layer == "Lists" else layer) in names(page), layer
         fit(f"layer {layer}")
-    done.append("5 map layers")
+        if layer in ("Tree cover change", "Heat"):
+            page.screenshot(path=SHOTS / f"layer_{layer.lower().replace(' ', '_')}_{tag}.png")
+    done.append(f"{len(LAYERS)} map layers")
 
     toggle(page, "zone")
     assert "Priority zone" in names(page)
@@ -106,6 +108,8 @@ def test_tour(size, server, browser, results):
         tab(page, ".st-key-pp_panel", label)
         assert active_tab(page) == label
         fit(f"tab {label}")
+        if label == "Protect list":
+            page.screenshot(path=SHOTS / f"explore_protect_{tag}.png")
     done.append("3 panel tabs")
 
     toggle(page, "plant_lens")

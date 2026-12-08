@@ -161,8 +161,9 @@ with map_col.container(key="pp_map", gap="small"):
     with st.container(horizontal=True, vertical_alignment="bottom", gap="medium"):
         layer = st.segmented_control(
             "Map layer", dc.LAYERS, key="layer", required=True, persist_state="session",
-            help="Lists = the two lists by tier. Tree cover = 2024. Heat = July 2019 air temperature. Satellite heat "
-                 "= ground heat in summers 2024 and 2025. Low income = context only.")
+            help="Lists = the two lists by tier. Tree cover = 2024. Tree cover change = 2019 to 2024, the protect "
+                 "list's key input. Heat = July 2019 air temperature. Satellite heat = ground heat in summers 2024 "
+                 "and 2025. Low income = context only.")
         st.toggle("Priority zone outline", key="zone", persist_state="session",
                   help="Outline of the city's Urban Forest Plan priority zones, for comparison. Never a rule input.")
     counts = code[screened & in_nb].value_counts().to_dict()

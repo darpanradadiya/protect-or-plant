@@ -13,7 +13,7 @@ Step 8 rebuilds the dashboard into three pages that each fit one screen. No data
 - **Tests:** 30 AppTest tests and 21 browser tests pass (51 in all). The browser tests cover five screen sizes, every control, map and row clicks, console errors, axe-core accessibility, keyboard reach and speed.
 - **Accessibility:** 0 violations in 12 axe-core 4.14.1 runs (WCAG 2.0 and 2.1 rules, levels A and AA) on 3 pages and 3 extra states, at 1366x768 and 1920x1080. Two serious issues were found and fixed first: caption text at 3.1 to 1 contrast, and a text-only scroll panel with no keyboard access. The keyboard test reached every control, each with a visible focus ring.
 - **Speed (local, 1366x768):** A first load takes 2.5 seconds (2.6 on a fresh server). A filter change takes 0.2 seconds, a layer change 0.5, a page switch 1.7 and a Rules lab slider move 0.1.
-- **Live app:** __LIVE__
+- **Live app:** passed the smoke test at 1366x768 and 1920x1080 on 2026-12-08 ([protect-or-plant.streamlit.app](https://protect-or-plant.streamlit.app)). All three pages load, show 553, 35 and 66, and fit the window with no scroll. The app logged no console errors. A first load took 7.5 to 8.0 seconds. Two fixes after the first push were needed (Section 6).
 - **Research:** `reports/dashboard_research.md`, 14 sources, with the audit, design rules and wireframes. The research summary below sums it up.
 
 ## Research summary
@@ -121,6 +121,7 @@ Streamlit Cloud can hold old code in memory after a push (Section 6). The app no
 | Keyboard | Every control reached by Tab, every stop has a visible focus ring, no invisible stops |
 | Speed | All actions well under the limits (Section 5) |
 | Data and rules unchanged | `src/rules.py`, `src/scoring.py` and `data/` untouched. The only new file in `src/` builds this PDF's figures and tables. The app shows 553, 35 and 66, as before |
+| Live app (`tests/e2e/live_smoke.py`) | Pass at 1366x768 and 1920x1080: 3 pages each, numbers match, no page scroll, panels fit, no app console errors. Streamlit Cloud's own calls logged 3 to 4 errors (a 403 and 404s for a visitor who is not signed in, and its status widget). First load 7.5 to 8.0 seconds |
 | Report checks (`src/check_report.py`) | 2 of 113 claims now flagged, both about the old app (Decision 1). The report itself is unchanged |
 
 **Issues fixed during testing.** axe found two serious issues on the first run: Streamlit draws captions at 60 percent opacity (3.1 to 1 contrast), and the hexagon card was a scroll panel with no keyboard access. Both are fixed. The first narrow-window test passed while the layout overlapped, because it compared only two boxes. The test now checks every box, and the layout is fixed. Last, my screenshot review found the side panel cut off at 1280x720. After a row click, the Full card button sat below the panel edge. The tables now shrink to fit, and the tour fails if this happens again. After the push, the live app stopped with an error, then served old code for a while, and a platform badge covered the Source code link (Section 6). All three are fixed.
@@ -137,6 +138,15 @@ Streamlit Cloud can hold old code in memory after a push (Section 6). The app no
 @figure reports/figures/step8_compare/after_all_pages_1280x720.png | After, 1280x720: the three new pages. Each is the whole page. | width=0.95
 @figure reports/figures/step8_compare/before_all_pages_1920x1080.png | Before, 1920x1080: the first screen of each old page. | width=0.95
 @figure reports/figures/step8_compare/after_all_pages_1920x1080.png | After, 1920x1080: the three new pages. | width=0.95
+
+@pagebreak
+
+## Live app
+
+@figure reports/figures/step8_live/explore_1366x768.png | The live app on Streamlit Cloud at 1366x768, just after it loaded. Same page as the local one. For a few seconds the platform badge in the bottom right corner opens wide and covers the Source code link. | width=0.8
+@figure reports/figures/step8_live/explore_1920x1080.png | The live app at 1920x1080, also just after it loaded. | width=0.8
+@figure reports/figures/step8_live/rules_1920x1080.png | The live Rules lab at 1920x1080, a few seconds later. The badge has shrunk, and the footer keeps the Source code link clear of it. | width=0.8
+@figure reports/figures/step8_live/about_1366x768.png | The live About page at 1366x768. | width=0.8
 
 @pagebreak
 
@@ -213,7 +223,7 @@ None. Step 8 changed only the app, so it found no new data issues. Eight app iss
 | Streamlit gives a stretch table a 25rem minimum height | At 1280x720 the plant list hint was cut off. After a row click, the full reason and the Full card button were below the panel edge. The tests passed, because they checked panel boxes only. | CSS lets the two list tables shrink to fill what is left. The tour now fails if the side panel content is cut off, and checks that the Full card button is inside the panel. |
 | After the push, the live app stopped with `AttributeError` at `dc.inject_css()` | Streamlit Cloud ran the new `app.py` with the old `dash_common` module still in memory. The live smoke test caught it. | `app.py` reloads `dash_common` when the file is newer than the loaded copy. A new AppTest test loads a stale copy and checks the fix. Without the fix, the test hits the same error. |
 | After the fix, the live app still ran the first push's `app.py` | The error showed the new source line over the old code: the caret marked 13 characters, the length of `dc.inject_css`. Streamlit keeps compiled scripts until its file watcher sees a change or no session is connected. My live check kept a page open the whole time. | After two minutes with no page open, the live app served the new code. The live check now closes its browser between tries and waits 60 seconds. README and CLAUDE.md say what to do if this happens again. |
-| Streamlit Cloud's badge covered the Source code link | The fixed badge in the bottom right corner (about 120 px) sat over the link in the live screenshots. | The footer keeps that corner free. |
+| Streamlit Cloud's badge covered the Source code link | The fixed badge in the bottom right corner (about 120 px) sat over the link in the live screenshots. | The footer keeps that corner free. For a few seconds after the first load, the badge opens wider and still covers it. That is the platform's own behavior. |
 | Opening a page by its own URL logs two 404s | Streamlit first asks `/rules/_stcore/health`, then `/_stcore/health`. | Harmless. The browser tests ignore these two paths only. A normal visit through the top bar logs no error. |
 
 # 7. Rule changes and CLAUDE.md changes

@@ -29,6 +29,7 @@ from tests.e2e.helpers import KNOWN_NOISE, TABLES, check_fit, metric, settle  # 
 URL = "https://protect-or-plant.streamlit.app"
 SHOTS = ROOT / "reports" / "figures" / "step8_live"
 SIZES = [(1366, 768), (1920, 1080)]
+PLATFORM = ("/api/v1/", "/api/v2/")  # Streamlit Cloud's own calls on the app's host
 EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant hexagons shown": "66"}
 
 
@@ -129,10 +130,11 @@ def main() -> int:
                     slug = name.lower().split()[0]
                     page.screenshot(path=SHOTS / f"{slug}_{tag}.png")
                     res["pages"][name] = {"fits": True, "panels": len(fit["boxes"])}
-                # The app's own errors come from its host. Others (the platform's status widget) are counted apart.
+                # The app's own errors come from its host. The platform's calls (its status widget, and its
+                # /api/v1 and /api/v2 calls for visitors who are not signed in) are counted apart.
                 host = args.url.split("//", 1)[-1].split("/", 1)[0]
                 app_errors = [f"{u}: {t}" for u, t in errors if (not u or host in u)
-                              and not any(n in u for n in KNOWN_NOISE)]
+                              and not any(n in u for n in KNOWN_NOISE + PLATFORM)]
                 res["console_errors_app"] = app_errors
                 res["console_errors_other"] = len(errors) - len(app_errors)
                 assert not app_errors, app_errors

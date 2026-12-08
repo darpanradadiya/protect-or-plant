@@ -1,0 +1,645 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage{fontspec}
+\usepackage{polyglossia}
+\setmainlanguage{english}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,breaklinks=true}
+\usepackage{geometry}
+\usepackage{caption}
+\usepackage{setspace}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{fancyhdr}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning, arrows.meta, shapes.geometric}
+\setmainfont{Times New Roman}
+\geometry{margin=0.75in, headheight=15pt}
+\setstretch{1}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{ALY6980 Final Project Report}
+\fancyhead[R]{\thepage}
+\setlength{\parindent}{0.25in}
+
+\newcommand{\subhead}[1]{\medskip\noindent\textbf{#1}\par\nobreak\smallskip}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{B}[1]{>{\bfseries\raggedright\arraybackslash}p{#1}}
+
+\newenvironment{apareferences}
+  {\begin{list}{}{\setlength{\leftmargin}{0.5in}\setlength{\itemindent}{-0.5in}%
+   \setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}}}
+  {\end{list}}
+
+% Additions for the final report. They add to the Draft 3 preamble and change none of its styles.
+\usepackage{longtable}
+\usepackage{xurl}  % lets long reference URLs break at any character
+\captionsetup{font=bf}  % bold captions, as in Draft 3
+\newcommand{\numsec}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
+\tikzset{
+  stepbox/.style={rectangle, rounded corners=2pt, draw=blue!65!black, fill=blue!5, align=center,
+    minimum width=5.2cm, minimum height=1.0cm, inner sep=3pt},
+  inbox/.style={rectangle, draw=gray!70, fill=gray!10, align=center, minimum width=3.7cm,
+    minimum height=0.9cm, inner sep=3pt},
+  outbox/.style={rectangle, rounded corners=2pt, draw=green!45!black, fill=green!6, align=center,
+    minimum width=3.9cm, minimum height=0.9cm, inner sep=3pt},
+  flow/.style={-{Stealth[length=2.2mm]}, thick, draw=black!70},
+  feed/.style={-{Stealth[length=2.2mm]}, thick, draw=black!55}
+}
+
+\begin{document}
+
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    \includegraphics[width=7cm]{neu_logo.jpeg}
+    \vspace{1.0cm}\\
+    {\Large \textbf{Protect or Plant:\\
+    A Screening Tool for Boston's Tree Canopy and Heat}}\\
+    \vspace{1.0cm}
+    {\Large Final Project Report}\\
+    \vspace{1.0cm}
+    {\Large ALY6980 Capstone}\\
+    \vspace{1.0cm}
+    {\large Prepared by: Darpan Radadiya}\\
+    \vspace{1.0cm}
+    {\large Submitted to: Prof. Roy Wada}\\
+    \vspace{1.0cm}
+    {\large Northeastern University}\\
+    \vspace{1.0cm}
+    {\large December 2026}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ================================================================== BODY START
+\numsec{Executive Summary}
+
+Boston is getting hotter, and trees are one of its best defenses. But the city loses cover in some places while it plants in others. Planners need a short list of places to look first. I built Protect or Plant to give them one.
+
+The tool splits Boston into 682 hexagons of about 62 acres each. After cleaning, 553 hexagons have reliable data. Each one is checked against two plain rules.
+
+The protect list flags leafy hexagons that lost tree cover from 2019 to 2024. It holds 35 hexagons. Most sit in Hyde Park, Mattapan and West Roxbury. Of these, 15 also lost cover from 2014 to 2019, so they rank first.
+
+The plant list flags hot hexagons with few trees, using July 2019 heat. It holds 66 hexagons. Most sit near the harbor, in South Boston, Charlestown and East Boston.
+
+I then checked the plant list against Landsat satellite heat from 2024 and 2025. Of the 66, 47 still look hot. Another 16 are mixed or sit on the shore, where the satellite blurs. Only 3 are not confirmed. All three are dense downtown blocks, so I flag them for a field check.
+
+The lists hold up when the rules change. I changed one rule at a time across 10 scenarios. For the plant list, 52 of 66 hexagons stayed in all scenarios but one. For the protect list, 28 of 35 did. The protect list is more sensitive to its cutoffs.
+
+One finding matters for equity. The plant list follows heat, and Boston's heat is worst near the water. So the plant list does not lean toward lower income areas. Its median low income share is 17.8 percent, against 21.6 percent overall. It should sit next to the city's priority zones, not replace them.
+
+A dashboard shares all of this. It has seven pages, including a rules lab and a hexagon lookup. Every listed hexagon has a reason a planner can read in one sentence.
+
+My main advice is simple. Send crews first to the 47 Tier 1 plant hexagons. Check the 15 Tier A protect hexagons at the same time. Visit the three downtown hexagons to test the satellite gap. Add a plantable space layer before any planting plan.
+
+% ------------------------------------------------------------------
+\numsec{1. Introduction}
+
+Boston summers are getting hotter. The city has averaged about 10 days over 90°F a year. The heat plan expects up to 46 by the 2070s (City of Boston, 2022). Heat is also uneven across the city. The plan names five focus neighborhoods that carry the most heat. They are Chinatown, Dorchester, East Boston, Mattapan and Roxbury (City of Boston, 2022).
+
+Trees are one of the city's main tools against heat. The heat plan works alongside the Urban Forest Plan to protect and plant trees. But tree cover is hard to grow. From 2014 to 2019, Boston gained 909 acres of canopy and lost 920. That left a small net loss (City of Boston Parks and Recreation, 2026a). From 2019 to 2024, public land gained over 150 acres. Private land, home to over a third of the trees, lost cover.
+
+So the city has two different jobs. It must protect the trees it has, and plant where cover is thin. Crews, budgets and planting space are limited. Planners need to know where to look first. I built a screening tool for that choice. I call it Protect or Plant.
+
+This report describes the finished tool. Section 2 restates the question and checks each objective. Sections 3 to 5 cover the research, the data and the method. Section 6 gives the results, and Section 7 shows the dashboard. Sections 8 to 12 discuss what the results mean and what comes next.
+
+% ------------------------------------------------------------------
+\numsec{2. Business Question and Objectives}
+
+The business question has two parts. Which hexagons should city planners check first to protect or plant trees? And are those hexagons still hot today, not just in July 2019?
+
+The project had four objectives. The first was a protect list of leafy hexagons that recently lost tree cover. The second was a plant list of hot hexagons with low tree cover. The third was a check of the plant list against recent satellite heat. The fourth was a dashboard that each audience can use.
+
+Draft 3 also set success tests. Table~\ref{tab:objectives} lists each objective and test, and whether it was met. All four objectives were met. One test changed during the work. Draft 3 defined the stable core as holding in 8 of 10 rule versions. But each scenario changes the rules of only one list. So I now count each list's own scenarios. A hexagon is core if it stays in all of them but one. That is 5 of 6 plant scenarios, or 3 of 4 protect scenarios.
+
+\begin{table}[H]
+\centering
+\caption{Draft 3 objectives and success tests, and the final result.}
+\label{tab:objectives}
+\small
+\begin{tabularx}{\textwidth}{B{1.9in}LP{1.75in}}
+\toprule
+Objective or test & What I delivered & Met? \\
+\midrule
+1. Protect list & 35 hexagons in two tiers: 15 in Tier A and 20 in Tier B & Yes \\
+2. Plant list & 66 hexagons in three tiers: 47, 16 and 3 & Yes \\
+3. Satellite check & 47 of 66 plant hexagons still hot in 2024 and 2025 data & Yes \\
+4. Dashboard & Seven pages, 24 automated tests, public code on GitHub & Yes. The public link goes live at deployment \\
+One-sentence reason & Every listed hexagon has one, at most 29 words & Yes \\
+Lists hold up when rules change & Core: 52 of 66 plant and 28 of 35 protect hexagons & Mostly. The protect list is more sensitive \\
+Flags, not decisions & Every page calls the lists a screening step & Yes \\
+Handoff test (Draft 3 risks) & The README lists every script in run order & Not yet tested by an outside person \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------
+\numsec{3. Background Research}
+
+Four studies shaped the design of the tool. Each one answers a different design question.
+
+\subhead{Heat changes with the time of day}
+Alonzo et al. (2021) used over 70,000 car readings across Washington, DC. Tree canopy cooled the air before dawn, in the afternoon and in the evening. The cooling was largest in the afternoon, about 1.8°C. Large clumped patches cooled at all times. Spread-out street trees mattered most before dawn and in the evening. So one time of day would miss part of the picture. My heat rank combines all three of Boston's times of day.
+
+\subhead{How much canopy it takes}
+Ziter et al. (2019) measured air temperature by bicycle across a Midwest city. Cooling grew fastest once canopy cover passed about 40 percent. The effect was strongest at city block scale, about 60 to 90 meters. At night, pavement drove heat and canopy did little. This favors grouped planting over scattered single trees. It also shows a limit of my tool. A hexagon is about half a kilometer across, far larger than a block. So the tool flags areas, and site visits choose exact blocks.
+
+\subhead{Who carries the most heat}
+Hoffman et al. (2020) compared 1930s redlining maps with satellite surface temperature. Formerly redlined areas ran hotter in 94 percent of 108 urban areas. The national gap was about 2.6°C, linked partly to pavement and missing trees. This supported two choices in my design. Satellite surface heat can reveal neighborhood heat gaps, so it suits my recency check. And the plant list must look past the easiest land to plant.
+
+\subhead{Whether a ranking can be trusted}
+Saisana et al. (2005) showed how to test a ranking built from many choices. Their uncertainty analysis rebuilds the ranking under many reasonable choices. Their sensitivity analysis shows which choices move the results most. They tested both checks on the United Nations Technology Achievement Index. My rule test is a lighter version of this idea. It reports a stable core instead of one fixed ranking.
+
+\subhead{What the studies share}
+None of the four studies used Boston's data. Two measured air directly, and one used satellite surface heat. So they guide my rules but cannot confirm Boston's numbers. The rule test and the satellite check help close that gap.
+
+% ------------------------------------------------------------------
+\numsec{4. Data}
+
+\subhead{Unit of analysis}
+The unit of analysis is the hexagon. Boston is split into 682 hexagons of about 25 hectares each. That is about 62 acres per hexagon. Hexagons on the city edge and the shore are cut off and smaller. Only 370 of the 682 are full size. Every file links through one hexagon key.
+
+\subhead{Sources}
+Table~\ref{tab:sources} lists each source and its role in the tool. The canopy package is the core (City of Boston Parks and Recreation, 2026b). Its heat comes from the 2019 Heat Watch campaign (Museum of Science, Boston, 2019). A data log records every download with its date, license and size.
+
+\begin{table}[H]
+\centering
+\caption{Data sources and their roles in the tool.}
+\label{tab:sources}
+\small
+\begin{tabularx}{\textwidth}{B{1.55in}P{2.15in}LP{1.25in}}
+\toprule
+Data & What it gives & Source & Role in the tool \\
+\midrule
+Tree canopy & Canopy in 2014, 2019 and 2024, change in each period, land cover and land use & Canopy package (City of Boston Parks and Recreation, 2026b) & Both lists \\
+Heat & Air temperature and heat index at 6 am, 3 pm and 7 pm, July 2019 & Heat Watch, in the canopy package (Museum of Science, Boston, 2019; CAPA Strategies, 2022) & Heat rank for the plant list \\
+Satellite heat & Surface temperature from 6 clear summer scenes in 2024 and 2025 & Landsat Collection 2 (U.S. Geological Survey, n.d.) & Satellite check \\
+Social data & Residents, income and other shares, 2008 to 2012 & Climate Ready Boston (City of Boston, n.d.-c; U.S. Census Bureau, n.d.) & Context only \\
+Priority zones & Urban Forest Plan zones and their indicator layers & City of Boston (n.d.-e) & Comparison only \\
+City land & Land the city owns & City Land Audit (City of Boston, n.d.-b) & Context only \\
+Parcels and owners & Parcel shapes and owner names & Parcels 2025 and property assessment (City of Boston, n.d.-d; City of Boston Assessing Department, n.d.) & Logan Airport area only \\
+Neighborhoods & Neighborhood boundaries & City of Boston (n.d.-a) & Labels and filters \\
+Heat layer copy & Second copy of the hexagon heat layer & Boston Maps (2021) & Check only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subhead{Data quality}
+The data needed careful cleaning before any ranking. I logged 56 issues in a findings log. Appendix C gives a short version. Five issues shaped the results most.
+
+First, the data dictionary has the wrong area unit. It says acres, but the values are square feet. Read as square feet, the 2024 land adds up to 30,840 acres. That matches Boston's land area. A full hexagon is 2,690,977.6 square feet, or 25 hectares. So I treat all areas as square feet and add acre columns. The dictionary also mislabels two heat fields. Its ``average'' heat field is really the 3 pm reading.
+
+Second, a heat value of zero means missing. In all, 37 hexagons read zero in all six heat fields. Of these, 34 are on the Harbor Islands, which the campaign did not cover. I show them as no estimate, never as cool.
+
+Third, Boston has two different heat maps from July 2019. My heat values come from the volunteer car campaign. The heat plan uses a separate model. Its heat hours layer sits inside the priority zone data. I never mix the two. I use the heat hours layer only for comparison.
+
+Fourth, the two canopy assessments disagree on 2019 cover. Citywide they match closely, 8,221 against 8,223 acres. But for single hexagons the gap reaches 19.4 points. So I never compute change across the two assessments. Each period uses its own change field.
+
+Fifth, many hexagons are clipped pieces. I left out 129 hexagons for clear reasons. The reasons are tiny pieces, water, Logan Airport, the Harbor Islands and missing heat. A hexagon can have more than one reason. By reason, 65 are tiny and 51 are on the Harbor Islands. Also, 37 have no heat, 34 are airport and 5 are water. That leaves 553 hexagons in the analysis. Partial hexagons stay in but carry a flag.
+
+Two smaller sources need care too. The social data is old, from the 2008 to 2012 American Community Survey. I spread residents across hexagons by residential and mixed use land. That leaves 1,996 people unplaced in 4 tracts with no such land. The satellite data is thin as well. Only 6 summer scenes were clear enough, 3 in each year. They run from June 25 to August 31.
+
+% ------------------------------------------------------------------
+\numsec{5. Method}
+
+The tool ranks and flags hexagons. It is not a prediction model. The heat values already come from a model built on land cover (CAPA Strategies, 2022). Predicting them again from land cover would mostly copy that model. Figure~\ref{fig:flow} shows the full process.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=0.42cm]
+  \node[stepbox] (s1) {\textbf{1. Clean and join}\\{\small 553 of 682 hexagons kept}};
+  \node[stepbox, below=of s1] (s2) {\textbf{2. Rank heat}\\{\small air temperature, three times of day}};
+  \node[stepbox, below=of s2] (s3) {\textbf{3. Build two lists}\\{\small protect and plant rules}};
+  \node[stepbox, below=of s3] (s4) {\textbf{4. Check recent heat}\\{\small sets the plant list tiers}};
+  \node[stepbox, below=of s4] (s5) {\textbf{5. Test the rules}\\{\small 10 scenarios, stable core}};
+  \node[stepbox, below=of s5] (s6) {\textbf{6. Reasons and dashboard}\\{\small seven pages, same rule code}};
+  \node[inbox, left=1.1cm of s1] (i1) {Canopy package\\{\small heat, canopy, change}};
+  \node[inbox, left=1.1cm of s2] (i2) {Parcels and city layers\\{\small airport area, city land}};
+  \node[inbox, left=1.1cm of s4] (i3) {Landsat surface heat\\{\small 6 scenes, 2024 and 2025}};
+  \node[inbox, left=1.1cm of s6] (i4) {Social and priority layers\\{\small context only}};
+  \node[outbox, right=1.1cm of s5] (o1) {\textbf{Protect list}\\{\small 35 leafy hexagons losing trees}};
+  \node[outbox, right=1.1cm of s6] (o2) {\textbf{Plant list}\\{\small 66 hot hexagons with few trees}};
+  \draw[flow] (s1) -- (s2);
+  \draw[flow] (s2) -- (s3);
+  \draw[flow] (s3) -- (s4);
+  \draw[flow] (s4) -- (s5);
+  \draw[flow] (s5) -- (s6);
+  \draw[feed] (i1) -- (s1);
+  \draw[feed] (i2.east) -- ++(0.5,0) |- (s1.west);
+  \draw[feed] (i3) -- (s4);
+  \draw[feed, dashed] (i4) -- (s6);
+  \draw[flow] (s6.east) -- (o1.west);
+  \draw[flow] (s6.east) -- (o2.west);
+\end{tikzpicture}
+\caption{Method flow. Gray boxes are inputs. The dashed input is context only and never enters a rule.}
+\label{fig:flow}
+\end{figure}
+
+\subhead{Step 1: Clean and join}
+I joined the canopy, heat and context files on the hexagon key. Then I applied the data rules from Section 4. Automated checks stop the build if a rule breaks.
+
+\subhead{Step 2: Rank heat over the day}
+I ranked hexagons by air temperature at 6 am, 3 pm and 7 pm. Each rank runs from 0 to 1 inside the 553 hexagons. I averaged the three ranks and ranked that average again. A rank of 0.8 means hotter than 80 percent of hexagons. Draft 3 planned a simple 0 to 3 count of hot periods. A combined rank keeps more detail, so I used it instead. Air temperature is the main measure. The heat index is a sensitivity test only. Its rank agreed less with the satellite, 0.59 against 0.71 for air temperature.
+
+\subhead{Step 3: Build the two lists}
+Table~\ref{tab:rules} gives the final rules in plain words. All cutoffs live in one rules file. The same code builds the official lists and the dashboard's rules lab. As in Draft 3, changes under one point count as noise. Income, race and priority zones never enter a rule. They are shown as context only.
+
+\begin{table}[H]
+\centering
+\caption{The final rules in plain words.}
+\label{tab:rules}
+\small
+\begin{tabularx}{\textwidth}{B{1.35in}LP{2.25in}}
+\toprule
+Step & Rule in plain words & Cutoff \\
+\midrule
+Analysis set & Leave out tiny pieces, water, Logan Airport, the Harbor Islands and missing heat & 553 of 682 hexagons kept \\
+Heat rank & Rank air temperature at 6 am, 3 pm and 7 pm, average the ranks, then rank again & 0.80 means hotter than 80\% of hexagons \\
+Protect list & Leafy in 2019, and lost at least 1 point of cover by 2024 & 2019 cover at or above the 67th percentile (31.5\%) \\
+Protect Tier A & Also lost at least 1 point from 2014 to 2019 & The same 1 point in every scenario \\
+Plant list & Hot in July 2019, and few trees in 2024 & Heat rank 0.80 or more, and cover at or below the 20th percentile (13.0\%) \\
+Satellite check & Rank 2024 and 2025 surface heat the same way & Still hot 0.6 or more. Mixed 0.4 to under 0.6 \\
+Shoreline label & A low satellite rank on a partial hexagon or one with water & At least 1\% water. Called unclear instead of not confirmed \\
+Plant tiers & Tier 1 still hot. Tier 2 mixed or unclear at the shore. Tier 3 not confirmed & Set by the satellite check \\
+Order & Protect: Tier A, then most points lost. Plant: tier, residents, then need & Need blends heat and lack of trees \\
+Stability & Change one rule at a time. Core stays in all scenarios but one & 5 of 6 plant, 3 of 4 protect \\
+Never a rule & Income, race, priority zones and heat hours & Context only \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subhead{Step 4: Check recent heat}
+I ranked each Landsat scene the same way, inside the 553 hexagons. Then I took the median across the six scenes and ranked again. A satellite rank of 0.6 or more counts as still hot. A rank from 0.4 to under 0.6 counts as mixed. Below 0.4, I check the shore first. A partial hexagon or one with at least 1 percent water is unclear. Otherwise it is not confirmed. This label only stops me from wrongly calling a hot place cool.
+
+\subhead{Step 5: Test the rules}
+I changed one rule at a time, across 10 scenarios. Six change plant rules, and four change protect rules. Stability is the share of a list's scenarios that keep a hexagon. A core hexagon stays in all of its list's scenarios but one. The rest are borderline. I also measured overlap with the baseline list, using the Jaccard index. An overlap of 1 means the same hexagons.
+
+\subhead{Step 6: Write a reason and share it}
+Every listed hexagon gets a plain reason under 30 words. Reasons use everyday words like ``hotter than 9 in 10 hexagons.'' They never quote raw ranks. The dashboard then shares the lists, the reasons and the limits.
+
+% ------------------------------------------------------------------
+\numsec{6. Results}
+
+\subhead{6.1 Exploring the data}
+Tree cover is uneven across Boston (Figure~\ref{fig:canopy}). The southwest is leafy, and the harbor edge is bare. Median cover is 24.7 percent across the 553 hexagons.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.66\textwidth]{figures/fig_c2_map_canopy_pct_2024.png}
+\caption{Tree canopy in 2024. Cover is highest in the southwest and lowest near the harbor and downtown.}
+\label{fig:canopy}
+\end{figure}
+
+Heat follows almost the reverse pattern (Figure~\ref{fig:heat}). The final heat rank is highest near the harbor and downtown. It is lowest in the leafy southwest. The rank is also strongly clustered in space. Its Moran's I is 0.917. A value near 1 means neighbors are very alike.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{figures/fig_s6_map_heat_rank_final.png}
+\caption{Final heat rank, July 2019. This is the rank the plant list uses. Darker means hotter.}
+\label{fig:heat}
+\end{figure}
+
+Figure~\ref{fig:lisa} maps the local heat clusters. I found 141 hot spot hexagons and 166 cool spot hexagons. After a false discovery rate correction, 120 hot and 127 cool spots remain. Hot spots fill South Boston, East Boston, Charlestown and Dorchester. Cool spots fill West Roxbury, Hyde Park and Jamaica Plain. Of the 66 plant hexagons, 62 sit inside a hot spot. The older heat index rank shows the same picture. Its Moran's I is 0.869, and 112 hot spots appear in both versions.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{figures/fig_s6_lisa_heat_rank_final.png}
+\caption{Heat clusters for the final heat rank. Red hot spots run along the harbor. Blue cool spots fill the southwest.}
+\label{fig:lisa}
+\end{figure}
+
+Canopy and heat also follow income, but only weakly (Figure~\ref{fig:income}). I split the 482 hexagons with residents into five equal groups. Group 1 has the smallest low income share, and group 5 the largest. Median cover drops from 34.6 percent (group 1) to 21.2 percent (group 5). The median heat rank rises from 0.35 to 0.55. This chart uses the Step 3 heat index rank. The groups overlap a lot. The rank correlation of canopy with low income share is only $-0.24$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_c7_box_by_lowinc_quintile.png}
+\caption{Canopy and heat by low income share. Cover falls and heat rises across the groups, but the boxes overlap.}
+\label{fig:income}
+\end{figure}
+
+The satellite data tells the same story as the 2019 heat (Figure~\ref{fig:lst}). More canopy goes with cooler surfaces. The rank correlation is $-0.59$ across the 553 hexagons. The pattern breaks at very low cover. Some bare hexagons look cool from space, and many of them touch water.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_c3_scatter_canopy2024_vs_lst.png}
+\caption{Canopy in 2024 against surface temperature in 2024 and 2025. The cool points at low cover are mostly shoreline hexagons.}
+\label{fig:lst}
+\end{figure}
+
+Canopy change is noisy at the hexagon scale. With a 1 point dead zone, 87 hexagons lost cover from 2019 to 2024. Another 274 held steady and 192 gained. Change clusters only weakly, with a Moran's I of 0.27. No change cluster survived the false discovery rate correction. So the protect list needs a clear rule, not a cluster map.
+
+\subhead{6.2 The two lists}
+Figure~\ref{fig:lists} maps both lists. They share no hexagons. The protect list sits in the leafy south. The plant list sits along the harbor.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{figures/fig_s4_lists_map.png}
+\caption{The protect list (greens) and the plant list (reds and oranges). Tier 3 plant hexagons are white with an orange edge.}
+\label{fig:lists}
+\end{figure}
+
+The protect list holds 35 hexagons. Hyde Park has 17, Mattapan has 8 and West Roxbury has 5. Tier A holds 15 hexagons that also lost cover from 2014 to 2019. Tier A comes first, then the largest loss. Table~\ref{tab:top10protect} shows the first ten, and all are Tier A. The top hexagon is P-28 in Hyde Park. In 2019 it had 34 percent cover. By 2024 it lost 3.0 points, or 1.9 acres. It also lost cover from 2014 to 2019. The protect hexagons are home to 28,004 residents.
+
+\begin{table}[H]
+\centering
+\caption{The first ten hexagons on the protect list, in list order.}
+\label{tab:top10protect}
+\input{tables/top10_protect.tex}
+\end{table}
+
+The plant list holds 66 hexagons. South Boston and the South Boston Waterfront have 12 each. Charlestown has 9 and East Boston has 8. Tier 1 holds 47 hexagons that still look hot from space. Tier 2 holds 16, and Tier 3 holds 3. Within each tier, hexagons with residents come first. Then they sort by need, which blends heat and lack of trees.
+
+Table~\ref{tab:top10plant} shows the first ten. All ten are Tier 1 and core. The top hexagon is X-13 in South Boston. It is hotter than 99 percent of hexagons, with only 2.9 percent cover. The plant hexagons are home to 61,017 residents. Of the 66, 13 have no residents and sort last in their tier. Also, 50 of the 66 were among the hottest fifth at 3 pm.
+
+\begin{table}[H]
+\centering
+\caption{The first ten hexagons on the plant list, in list order.}
+\label{tab:top10plant}
+\input{tables/top10_plant.tex}
+\end{table}
+
+\subhead{6.3 The satellite check}
+Figure~\ref{fig:sat} compares the 2019 heat rank with the recent satellite rank. Most plant hexagons sit in the top right corner. They were hot in 2019 and still look hot now. Of the 66, 47 are still hot, and 45 of them in both years. Another 11 are mixed, and 5 are unclear at the shore. Only 3 are not confirmed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.62\textwidth]{figures/fig_s4_satellite_check.png}
+\caption{Satellite check of the plant list. Most plant hexagons stay hot in 2024 and 2025. Hollow circles are the three not confirmed.}
+\label{fig:sat}
+\end{figure}
+
+The check also holds for all hot hexagons, not just listed ones. Of the 111 hexagons hot in 2019, 78 still look hot. Only 3 are not confirmed. Across all 553 hexagons, 222 count as still hot. The two ranks agree well overall, with a rank correlation of 0.71.
+
+The three not confirmed hexagons are AA-10, Y-9 and Y-10. They sit in the South Boston Waterfront and Downtown. None of them is on the shore. Their satellite ranks run from 0.29 to 0.37. I flag them for a field check, as Section 8 explains.
+
+\subhead{6.4 The sensitivity test}
+Table~\ref{tab:sens} and Figure~\ref{fig:sens} show what happens when one rule changes. The plant list is steady. Its overlap with the baseline stays between 0.75 and 0.88. The biggest change comes from using the heat index instead of air temperature. That swap adds 9 hexagons and drops 10. Of the 9 added, 7 are in East Boston.
+
+\begin{table}[H]
+\centering
+\caption{The sensitivity test. Each row changes one rule. Overlap is the Jaccard index with the baseline list.}
+\label{tab:sens}
+\input{tables/sensitivity.tex}
+\end{table}
+
+The protect list moves more. Its overlap ranges from 0.54 to 0.81. A stricter loss cutoff of 1.5 points drops 16 hexagons. A stricter leafy cutoff, the 75th percentile, drops 13. This makes sense, because many protect hexagons sit just past a cutoff.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig_s4_sensitivity_jaccard.png}
+\caption{Overlap with the baseline list for each scenario. Plant bars stay high. Protect bars drop more under stricter cutoffs.}
+\label{fig:sens}
+\end{figure}
+
+Stability sums this up. For the plant list, 52 of 66 hexagons are core and 14 are borderline. For the protect list, 28 of 35 are core and 7 are borderline. The 7 borderline protect hexagons have 32 to 35 percent cover. They lost between 1.1 and 1.5 points.
+
+\subhead{6.5 Comparison with the priority zones}
+The Urban Forest Plan marks priority zones for trees. I did not use them in any rule. Instead, I compared the lists with them afterward (Table~\ref{tab:validation} and Figure~\ref{fig:pz}).
+
+The plant list overlaps the zones more than the city does as a whole. In all, 26 plant hexagons sit in a zone. That is 39 percent, against 18 percent of all hexagons. So 40 plant hexagons sit outside the zones. The heat hours layer agrees even more. It covers 71 percent of plant hexagons, against 27 percent overall. That layer comes from a separate heat model. So this is a useful outside check.
+
+\begin{table}[H]
+\centering
+\caption{Who the lists reach, compared with all analysis hexagons. None of these fields enters a rule.}
+\label{tab:validation}
+\input{tables/validation.tex}
+\end{table}
+
+No protect hexagon sits in a priority zone. That is expected. The zones target low canopy areas, and the protect list needs leafy ones. The five heat focus neighborhoods tell a different story. Only 23 percent of plant hexagons are in them, against 35 percent overall. Section 8 discusses why.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/fig_s4_priority_zone.png}
+\caption{Share of each list in the priority zone, the focus neighborhoods and the heat hours layer. The plant list leads on zones and heat hours.}
+\label{fig:pz}
+\end{figure}
+
+% ------------------------------------------------------------------
+\numsec{7. The Dashboard}
+
+I built the dashboard in Streamlit, a free Python web tool. The maps use Plotly with free CARTO base maps, so no keys are needed. The code is public on GitHub. The live link will be added after deployment.
+
+\begin{itemize}[leftmargin=0.4in, itemsep=1pt]
+\item Live app: link to be added after deployment.
+\item Code: \url{https://github.com/darpanradadiya/protect-or-plant}
+\end{itemize}
+
+The dashboard has seven pages. Each page answers one planner question.
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=1pt]
+\item Overview. Headline numbers, three findings and a map of both lists (Figure~\ref{fig:app_overview}).
+\item Map explorer. One layer at a time, a neighborhood filter and the priority zone outline.
+\item Protect list. The table with tier, reason, stability and acres lost. It has filters and a download.
+\item Plant list. The same, plus the satellite check and field check flags. An equity lens re-sorts it.
+\item Rules lab. Sliders for each cutoff rebuild both lists with the official code (Figure~\ref{fig:app_rules}).
+\item Hexagon lookup. Click a hexagon to see why it is listed or not (Figure~\ref{fig:app_lookup}).
+\item About the data. Sources, dates, licenses, the rules in plain words and the main data issues.
+\end{enumerate}
+
+The overview gives the big picture on one screen. It shows both lists on one map, with the key counts above.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_overview.png}
+\caption{The Overview page. Headline numbers sit above a map of both lists.}
+\label{fig:app_overview}
+\end{figure}
+
+The rules lab answers a common planner question. What if we used a different cutoff? Each slider rebuilds both lists at once. The page then shows which hexagons were added or dropped. The sliders never change the official lists on the other pages.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_rules.png}
+\caption{The Rules lab at the baseline cutoffs. Both lists match the official ones, so the overlap is 1.00.}
+\label{fig:app_rules}
+\end{figure}
+
+The lookup explains one hexagon at a time. It shows each rule, the hexagon's value and whether it passed. It also shows the signed net change in tree cover, in acres. A resident or planner can see why a hexagon is or is not listed.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_lookup.png}
+\caption{The Hexagon lookup. Each rule is shown with the hexagon's value and the result.}
+\label{fig:app_lookup}
+\end{figure}
+
+The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Automated tests check the app after every change. There are 24 of them. They load every page, move a rules lab slider and check the list size.
+
+% ------------------------------------------------------------------
+\numsec{8. Discussion}
+
+\subhead{Equity: the plant list follows heat to the harbor}
+The plant list follows heat, and Boston's heat is worst near the harbor. So the plant list does not lean toward lower income areas. Its median low income share is 17.8 percent, against 21.6 percent overall. Only 23 percent of plant hexagons sit in the five focus neighborhoods. Of the 66, 13 have no residents at all.
+
+This is not a flaw in the rules. It is what the 2019 heat data shows. But it matters for how planners use the list. Hoffman et al. (2020) studied 108 urban areas. Formerly redlined areas ran hotter in 94 percent of them. A list built on heat alone can miss such places. That is why I kept equity fields as context and added the equity lens. Planners should read the plant list next to the priority zones. The zones already weigh equity. The plant list adds where heat still holds today.
+
+\subhead{The protect list is less stable}
+The protect list depends more on its cutoffs. Many leafy hexagons lost close to one point. So a small change in either cutoff moves several hexagons. Still, 28 of 35 hexagons are core. Tier A also helps. Those 15 hexagons lost cover in both periods. A one-time measurement error is less likely for them.
+
+\subhead{Street level versus rooftop}
+Three plant hexagons were hot in 2019 but not confirmed from space. They are AA-10, Y-9 and Y-10, all dense downtown blocks. None of them is on the shore, so water does not explain the gap. I have one hypothesis, not a finding. Heat Watch measured air at street level from a car. Landsat sees roofs and ground from above. Tall downtown buildings can make the two disagree. A field visit could test this idea. Until then, these three stay on the list as Tier 3.
+
+% ------------------------------------------------------------------
+\numsec{9. Limitations}
+
+The tool has six main limits. Each one shapes how planners should read the lists.
+
+One 2019 campaign. The heat values come from one campaign in July 2019. Heat may have shifted since then. The satellite check helps, but it measures surfaces, not air.
+
+Old social data. The social data comes from the 2008 to 2012 survey on 2010 tracts. Many neighborhoods have changed since. This data is context only, so it never moves a list.
+
+Large tiles. Each hexagon covers 25 hectares. Ziter et al. (2019) found the most cooling at city block scale. A hexagon is far larger than a block. So the tool flags areas, and site visits pick the blocks.
+
+A coarse satellite band. The Landsat heat band is collected at 100 meters. A shore pixel mixes water and land, which cools it. That is why I added the shoreline label. In all, 101 analysis hexagons get it.
+
+Canopy noise near 1 point. The two assessments differ on 2019 cover in some hexagons. Inside the analysis set, the largest gap is 2.1 points. So a loss of 1 point sits close to the noise. Tier A and the stability score help, but they do not remove it.
+
+No plantable space or ownership layer. The tool does not know where a tree can fit. It also tracks city land only, not every owner. A plant hexagon may have little room for new trees.
+
+% ------------------------------------------------------------------
+\numsec{10. Recommendations and Next Steps}
+
+I recommend eight steps, in this order.
+
+\begin{enumerate}[leftmargin=0.4in, itemsep=2pt]
+\item Start with the strongest flags. Visit the 47 Tier 1 plant hexagons first. Check the 15 Tier A protect hexagons too.
+\item Run a field check in AA-10, Y-9 and Y-10. Street-level readings would test the satellite gap.
+\item Read the plant list with the priority zones. The 26 plant hexagons inside a zone have support from both.
+\item Add a plantable space layer. It would show where trees can actually go.
+\item Add an ownership layer. It would show which owner programs fit each private hexagon.
+\item Use the forest patch layer in the canopy package. Large patch losses could rank first on the protect list.
+\item Rerun the tool after each new canopy assessment or heat campaign. Add each new summer of satellite data.
+\item Run the handoff test. Someone outside the project should rerun everything from the README.
+\end{enumerate}
+
+After deployment, I would also gather planner feedback on the dashboard. Their questions should shape the next version.
+
+% ------------------------------------------------------------------
+\numsec{11. Data Governance, Ethics and Audiences}
+
+\subhead{Data governance}
+The data log records every file, download date, license and size. The findings log records each data issue, its evidence and how I handled it. Together they act as a short datasheet for the tool (Gebru et al., 2021). Raw files are never edited. Scripts rebuild all derived data. Most city data uses an open public domain license. The canopy files list no license on the portal. Their data dictionary says there are no restrictions on use. Landsat data is in the public domain.
+
+\subhead{Ethics}
+The heat values are model output, so the tool must not claim cause. Stand-in measures need care too. One health care algorithm used spending to predict need (Obermeyer et al., 2019). Less was spent on Black patients with equal needs, so they looked healthier. Modeled heat is also a stand-in, so the tool labels it clearly. Owner names never appear in the dashboard. Naming one family's yard as losing trees could feel like blame. Planners should also watch whether new trees push up local rents. The tool cannot measure that, so I name it as a risk.
+
+\subhead{Audiences and LEAP personas}
+The Analytical LEAP framework names five data personas (Roux Institute, n.d.). Table~\ref{tab:leap} maps each one to a Boston role and its dashboard pages. Residents sit outside the framework, but they may see public maps. For them, the lookup page explains any hexagon in plain words.
+
+\begin{table}[H]
+\centering
+\caption{Who the tool serves, and the dashboard pages each persona uses.}
+\label{tab:leap}
+\small
+\begin{tabularx}{\textwidth}{B{1.1in}P{1.75in}P{1.5in}L}
+\toprule
+Persona & Who in Boston & What they need & Pages and outputs \\
+\midrule
+Senior leadership & Parks commissioner and climate leaders & Budget choices they can defend & Overview, and this report's executive summary \\
+Consumers & Urban forestry planners & Where to send crews & Protect list, plant list, map explorer and hexagon lookup \\
+Curators & City data team behind Analyze Boston & Clean, documented data & About the data, the data log and the findings log \\
+Practitioners & Analysts who maintain the tool & Work they can rerun & Rules lab, plus the code, tests and README on GitHub \\
+Data citizens & City staff who read dashboards & Plain meaning & Overview and hexagon lookup, with stated limits \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ------------------------------------------------------------------
+\numsec{12. Conclusion}
+
+Boston has two tree jobs. It must protect what it has and plant where cover is thin. Protect or Plant turns open city data into a short list for each job. The protect list names 35 leafy hexagons that are losing trees. The plant list names 66 hot hexagons with few trees. Satellite data from 2024 and 2025 shows that 47 of them still look hot. Most hexagons hold up when the rules change. Every flag comes with a reason a planner can read in one sentence. The tool does not decide where trees go. It shows planners where to look first, and why.
+% ================================================================== BODY END
+
+% ------------------------------------------------------------------
+\newpage
+\numsec{References}
+
+\begin{apareferences}
+\item Alonzo, M., Baker, M. E., Gao, Y., \& Shandas, V. (2021). Spatial configuration and time of day impact the magnitude of urban tree canopy cooling. \textit{Environmental Research Letters, 16}(8), Article 084028. \url{https://doi.org/10.1088/1748-9326/ac12f2}
+\item Boston Maps. (2021). \textit{HEX mean heat index} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/hex-mean-heat-index}
+\item CAPA Strategies. (2022). \textit{Sensor data to heat maps: The analysis process}. \url{https://www.capastrategies.com/sensor-data-to-heat-maps-the-analysis-process}
+\item City of Boston. (n.d.-a). \textit{Boston neighborhood boundaries} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/bpda-neighborhood-boundaries}
+\item City of Boston. (n.d.-b). \textit{City land audit (public)} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/city-land-audit-public1}
+\item City of Boston. (n.d.-c). \textit{Climate Ready Boston social vulnerability} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/climate-ready-boston-social-vulnerability}
+\item City of Boston. (n.d.-d). \textit{Parcels 2025} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/parcels-2025}
+\item City of Boston. (n.d.-e). \textit{Urban Forest Plan} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/boston-urban-forest-plan}
+\item City of Boston. (2022). \textit{Heat resilience solutions for Boston}. \url{https://www.boston.gov/departments/climate-resilience/heat-resilience-solutions-boston}
+\item City of Boston Assessing Department. (n.d.). \textit{Property assessment} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/property-assessment}
+\item City of Boston Parks and Recreation. (2026a). \textit{Canopy change assessment}. \url{https://www.boston.gov/departments/parks-and-recreation/canopy-change-assessment}
+\item City of Boston Parks and Recreation. (2026b). \textit{Canopy change assessment} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/tree-canopy-change-assessment}
+\item Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., \& Crawford, K. (2021). Datasheets for datasets. \textit{Communications of the ACM, 64}(12), 86--92. \url{https://doi.org/10.1145/3458723}
+\item Hoffman, J. S., Shandas, V., \& Pendleton, N. (2020). The effects of historical housing policies on resident exposure to intra-urban heat: A study of 108 US urban areas. \textit{Climate, 8}(1), Article 12. \url{https://doi.org/10.3390/cli8010012}
+\item Museum of Science, Boston. (2019). \textit{Wicked Hot Boston}. \url{https://www.mos.org/case-study/wicked-hot-boston}
+\item Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \textit{Science, 366}(6464), 447--453. \url{https://doi.org/10.1126/science.aax2342}
+\item Roux Institute. (n.d.). \textit{Analytical LEAP framework}. Northeastern University. \url{https://roux.northeastern.edu/leap}
+\item Saisana, M., Saltelli, A., \& Tarantola, S. (2005). Uncertainty and sensitivity analysis techniques as tools for the quality assessment of composite indicators. \textit{Journal of the Royal Statistical Society: Series A (Statistics in Society), 168}(2), 307--323. \url{https://doi.org/10.1111/j.1467-985X.2005.00350.x}
+\item U.S. Census Bureau. (n.d.). \textit{American Community Survey (ACS)}. \url{https://www.census.gov/programs-surveys/acs}
+\item U.S. Geological Survey. (n.d.). \textit{Landsat Collection 2 surface temperature}. \url{https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature}
+\item Ziter, C. D., Pedersen, E. J., Kucharik, C. J., \& Turner, M. G. (2019). Scale-dependent interactions between tree canopy cover and impervious surfaces reduce daytime urban heat during summer. \textit{Proceedings of the National Academy of Sciences, 116}(15), 7575--7580. \url{https://doi.org/10.1073/pnas.1817561116}
+\end{apareferences}
+
+% ------------------------------------------------------------------
+\newpage
+\numsec{Appendix A. Full Protect List}
+
+Table~\ref{tab:appendix_protect} lists every protect hexagon in list order. Tier A comes first, then the largest loss. Satellite status is shown for context only. It does not set protect tiers.
+
+\input{tables/appendix_protect.tex}
+
+\newpage
+\numsec{Appendix B. Full Plant List}
+
+Table~\ref{tab:appendix_plant} lists every plant hexagon in list order. Tiers come from the satellite check. Within each tier, hexagons with residents come first, then the highest need.
+
+\input{tables/appendix_plant.tex}
+
+\newpage
+\numsec{Appendix C. Condensed Findings Log}
+
+Table~\ref{tab:appendix_findings} gives a short version of every data issue I found. Each row keeps the first line of the issue and of my fix.
+
+\input{tables/appendix_findings.tex}
+
+\newpage
+\numsec{Appendix D. Reproducibility}
+
+Everything in this report can be rebuilt from the code on GitHub. Raw data is not stored in git. The download scripts fetch it again and log each file. Run the scripts from the project folder, in the order of Table~\ref{tab:repro}. Random seeds are fixed, so the cluster tests give the same results each time.
+
+\begin{table}[H]
+\centering
+\caption{Scripts in run order.}
+\label{tab:repro}
+\small
+\begin{tabularx}{\textwidth}{B{0.5in}P{3.0in}L}
+\toprule
+Step & Script & What it does \\
+\midrule
+1 & \texttt{download\_boston.py}, \texttt{download\_landsat.py}, \texttt{inventory.py} & Download the city data and Landsat scenes, and list every file \\
+2 and 3 & \texttt{build\_master.py} & Build the master hexagon table \\
+3 & \texttt{eda.py} & Exploratory figures and tables \\
+4 & \texttt{build\_lists.py} & Protect list, plant list, satellite check and sensitivity test \\
+5 & \texttt{build\_app\_data.py} & Small map files for the dashboard \\
+6 & \texttt{report\_figures.py}, \texttt{report\_tables.py} & Final heat rank figures and the tables in this report \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+All scripts live in the \texttt{src} folder. All cutoffs live in \texttt{src/rules.py}. The list builder is one function, \texttt{build\_lists}, in \texttt{src/scoring.py}. The dashboard starts with \texttt{streamlit run app/app.py}. The tests run with \texttt{pytest}. The README gives each command and the deploy steps.
+
+\subhead{Tools used}
+I used Python 3.12. The analysis used pandas, GeoPandas, Shapely, rasterio, statsmodels and Matplotlib. Spatial tests used PySAL (libpysal and esda). The dashboard uses Streamlit and Plotly. Review files use ReportLab, and this report uses XeLaTeX.
+% AI-USE NOTE: check the next sentence against the course AI policy before submitting.
+Claude (Anthropic) assisted with code and drafting.
+
+\end{document}

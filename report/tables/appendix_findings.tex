@@ -1,0 +1,74 @@
+{\footnotesize
+\setlength{\LTcapwidth}{\textwidth}
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{B{0.4in}P{0.35in}P{3.1in}>{\raggedright\arraybackslash}p{2.6in}}
+\caption{Condensed findings log (56 rows). The full log, with its evidence, is in the project repository.}\label{tab:appendix_findings}\\
+\toprule
+ID & Step & What I found & How I handled it \\
+\midrule
+\endfirsthead
+\multicolumn{4}{l}{\textit{(continued)}}\\
+\toprule
+ID & Step & What I found & How I handled it \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+F01 & 1 & The hexagon layers are not their own CKAN packages. & Read the three hexagon files straight from the zips. \\
+F02 & 1 & ArcGIS Hub has copies of the two 2014-2019 hexagon layers. & Hub copies are a check only. The build stops if they ever differ. \\
+F03 & 1 & The canopy data dictionary is one Google Doc for both periods. & Saved as PDF and TXT in \texttt{data/raw/boston}. \\
+F04 & 1 & There is no hexagon-level land use file. & Residential weight is built from \texttt{ParcelsFY24\_\allowbreak{}LandUse} by overlay. \\
+F05 & 1 & The hexagon ID column has a different name in each period. & Both renamed to \texttt{hex\_\allowbreak{}id}. The build checks that the shapes match. \\
+F06 & 1 & \texttt{ParcelsFY24\_\allowbreak{}LandUse} is dissolved into one polygon per general class. & Classes are used directly. The codes they group are taken from the data dictionary. \\
+F07 & 2 & Area units are wrong. The dictionary says acres. & All areas treated as square feet. Acre twins added (divide by 43,560). \\
+F08 & 2 & \texttt{Mean\_\allowbreak{}p2\_\allowbreak{}T\_\allowbreak{}} and \texttt{Mean\_\allowbreak{}p2\_\allowbreak{}HI} are called the average of all three times. & Renamed \texttt{heat\_\allowbreak{}pm\_\allowbreak{}temp\_\allowbreak{}f\_\allowbreak{}2019} and \texttt{heat\_\allowbreak{}pm\_\allowbreak{}hi\_\allowbreak{}f\_\allowbreak{}2019}. \\
+F09 & 2 & \texttt{Mean\_\allowbreak{}ev\_\allowbreak{}T\_\allowbreak{}} and \texttt{Mean\_\allowbreak{}ev\_\allowbreak{}HI} are labeled ``morning (7 pm)''. & Renamed \texttt{heat\_\allowbreak{}ev\_\allowbreak{}*} (evening). \\
+F10 & 2 & Canopy percent (\texttt{CC\_\allowbreak{}XXXX}) is said to use total area. & Documented in the field map. Canopy percent is canopy share of land. \\
+F11 & 2 & \texttt{Change\_\allowbreak{}Area} is said to be the sum of gain, loss and no change. & Stored as \texttt{canopy\_\allowbreak{}chg\_\allowbreak{}sqft\_\allowbreak{}*} with the correct meaning. \\
+F12 & 2 & The 2019 canopy baseline differs between the two assessments. & Never compute change across assessments. Each period uses its own change field. 2019 is stored twice: \texttt{canopy\_\allowbreak{}pct\_\allowbreak{}2019} (2014-2019 file) and \texttt{canopy\_\allowbreak{}pct\_\allowbreak{}2019\_\allowbreak{}1924} (2019-2024 file). \\
+F13 & 2 & The source stores 0 where a ratio is undefined. & Set to missing. \\
+F14 & 2 & \texttt{LandArea} (2014-2019) does not match total minus water in 22 hexagons. & Documented. Canopy percent for 2014 and 2019 uses \texttt{LandArea}, so it stays internally consistent. \\
+F15 & 2 & The land cover total differs from the polygon area by more than 1 percent in a few hexagons. & Documented. Land cover shares use the land cover total, so they stay consistent. \\
+F16 & 2 & Raster land area can be a little larger than the polygon. & The build check allows \texttt{land\_\allowbreak{}share} up to 1.01. \\
+F17 & 2 & Many hexagons are clipped at the city edge or the shore. & Tiny hexagons are left out of the analysis. \\
+F18 & 2 & Most hexagons with no canopy are not water. & Airport now has its own label and is left out (F35 to F38). \\
+F19 & 2 & Heat value 0 means missing. & Zeros set to missing. \texttt{flag\_\allowbreak{}heat\_\allowbreak{}missing}. These hexagons are left out. \\
+F20 & 2 & The Heat Watch campaign did not cover the Harbor Islands. & Harbor Islands get \texttt{special\_\allowbreak{}area = harbor\_\allowbreak{}islands} and are left out. \\
+F21 & 2 & Heat index and air temperature ranks agree less than expected. & \texttt{heat\_\allowbreak{}rank\_\allowbreak{}2019} keeps the heat index. \texttt{heat\_\allowbreak{}rank\_\allowbreak{}2019\_\allowbreak{}air} added as a Step 4 sensitivity test. \\
+F22 & 2 & A second July 2019 heat product is inside the priority zone data. & \texttt{pz\_\allowbreak{}heat\_\allowbreak{}hours} is comparison only and never mixed with Heat Watch. \\
+F23 & 1 & Few clear summer scenes. Dates and satellites differ. & Ranks are computed within each scene and the median is taken. \\
+F24 & 2 & 33 hexagons have no valid Landsat value. & Missing. \texttt{lst\_\allowbreak{}rank\_\allowbreak{}recent} and \texttt{lst\_\allowbreak{}c\_\allowbreak{}recent} also need at least 3 valid scenes (Step 3 rule; no hexagon has 1 or 2). \\
+F25 & 2 & QA\_PIXEL bit meanings needed checking. & Mask drops bits 0 to 5 and 7. \\
+F26 & 2 & \texttt{TotChild} is labeled children under 5. It matches children under 18. & Stored as \texttt{children\_\allowbreak{}n\_\allowbreak{}u18} and \texttt{children\_\allowbreak{}share\_\allowbreak{}u18} with a note. \\
+F27 & 2 & \texttt{LEP} (limited English) looks too high. & Dropped from the master table in Step 3. \\
+F28 & 2 & The social vulnerability data is old. & Used as is. The report must say how old it is. \\
+F29 & 2 & Some people cannot be placed in a hexagon. & Left out on purpose. The count is reported (0.3 percent of 617,603). \\
+F30 & 2 & Many hexagons have no residential land. & \texttt{flag\_\allowbreak{}no\_\allowbreak{}residential}. Population 0 and missing shares. \\
+F31 & 2 & The priority zone layer and the environmental justice layer have invalid geometry. & Repaired with \texttt{make\_\allowbreak{}valid} before the overlay. \\
+F32 & 2 & City Land Audit has records with a city agency in care and custody but a non-city owner. & Dropped, because the owner is not the city. \\
+F33 & 2 & The open space layer includes water. & Capped at 1. Context only. Kept separate from city land. \\
+F34 & 2 & Small neighborhoods almost disappear at the hexagon scale. & Reported. See the Step 3 Chinatown check (F41). \\
+F35 & 3 & The Massport owner name is spelled with uneven spacing. & Spacing normalized before matching. \\
+F36 & 3 & One parcel ID can have several polygons in Parcels 2025. & The airport is the connected group of Massport parcels holding the large polygon, not a single ID. \\
+F37 & 3 & Massport also owns port and waterfront land that is not the airport. & Only East Boston parcels in the airfield group are used (57 parcels, 2,014 acres). \\
+F38 & 3 & Airport parcels reach over water at the shore. & Checked: using the full hexagon area as the denominator gives the same 34 airport hexagons. \\
+F39 & 3 & Ranks are computed over all hexagons with data, not just the analysis set. & Kept for Step 3. Step 4 re-ranks inside the analysis set (F49). \\
+F40 & 3 & Nearby hexagons are very alike, so simple p-values overstate significance. & Correlations are read as sizes of association. LISA uses permutation tests, and false discovery rate counts are reported. \\
+F41 & 3 & Chinatown is a separate area in the neighborhood file but covers only parts of a few hexagons. & The focus comparison uses the 2 assigned hexagons. \\
+F42 & 3 & Local canopy change clusters do not hold up. & No claim of change hot spots. The protect list needs its own rule. \\
+F43 & 3 & The heat index rank agrees less with the satellite than the air temperature rank does. & Step 4: air temperature is the main measure. \\
+F44 & 3 & Some hexagons are hot in 2019 but cool from space. & Kept. Step 4: a low satellite rank on a shoreline hexagon counts as \texttt{unclear\_\allowbreak{}shoreline} (F47). \\
+F45 & 3 & The afternoon heat index links weakly to canopy compared with morning and evening. & Noted. \texttt{heat\_\allowbreak{}rank\_\allowbreak{}2019} averages the three period ranks. Step 4 adds \texttt{hot\_\allowbreak{}at\_\allowbreak{}3pm} (top 20 percent of 3 pm air temperature) as a reason label only. \\
+F46 & 3 & Leaving out the airport splits East Boston in the neighbor network. & Moran's I and LISA run on all 553. \\
+F47 & 4 & The Landsat heat band is coarse and blurs shorelines. & A satellite rank under 0.4 on a partial hexagon or one with at least 1 percent water is \texttt{unclear\_\allowbreak{}shoreline} (plant Tier 2), not \texttt{not\_\allowbreak{}confirmed}. \\
+F48 & 4 & The spec says ``contains water'' without a size. & Set \texttt{shoreline\_\allowbreak{}water\_\allowbreak{}min = 0.01} in \texttt{src/rules.py}. Kept at 1 percent after review: the label only stops us from wrongly calling a hot place cool, so a low bar is safe. \\
+F49 & 4 & The old all-hexagon ranks keep the same order but shift the scale. & Ranks are now computed inside the analysis set. \\
+F50 & 4 & The heat index changes the plant list more than any cutoff does. & Air temperature is the main measure (Step 3 decision). \\
+F51 & 4 & Three plant hexagons are not confirmed by the satellite and are not on the shore. & Kept on the plant list as Tier 3 with \texttt{field\_\allowbreak{}check = True}. \\
+F52 & 4 & The protect list depends on its cutoffs more than the plant list does. & Core rule changed after review: core = kept in all of that list's scenarios but at most one. \\
+F53 & 4 & The plant list does not lean toward lower income areas or the five heat focus neighborhoods. & Equity fields stay context only, by rule. Reported in \texttt{tab\_\allowbreak{}s4\_\allowbreak{}validation}. \\
+F54 & 4 & No protect hexagon is in the Urban Forest Plan priority zone. & Expected. Noted so the comparison is not read as a gap. \\
+F55 & 4 & The plant reasons are close to the 30 word limit. & Short fixed phrases. \texttt{check\_\allowbreak{}lists} fails loudly if a reason reaches 30 words. \\
+F56 & 5 & The dashboard map files are simplified copies of the shapes. & Display only. No number in the app is computed from these shapes. \\
+\end{longtable}
+}

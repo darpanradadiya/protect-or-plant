@@ -3,8 +3,8 @@
 Run:  .venv/bin/python -I tests/e2e/live_smoke.py [--url URL] [--wait SECONDS]
 Not collected by pytest (the file name does not start with test_). Needs internet access.
 
-With --wait it reloads every 30 seconds until the redesigned app is served (after a push, Streamlit
-Cloud takes a few minutes to redeploy). Then, at each size, it opens Explore, Rules lab and About
+With --wait it tries once a minute until the redesigned app is served (after a push, Streamlit Cloud
+takes a few minutes to redeploy). It keeps no page open between tries (see wait_for_new). Then, at each size, it opens Explore, Rules lab and About
 through the top bar and checks: the page loads, the key numbers match the official lists, no page
 scroll, every panel inside the window, and no console errors from the app.
 Screenshots go to reports/figures/step8_live/, results to reports/tables/step8_live.json.
@@ -24,7 +24,7 @@ if str(ROOT) not in sys.path:
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-from tests.e2e.helpers import TABLES, check_fit, metric, settle  # noqa: E402
+from tests.e2e.helpers import KNOWN_NOISE, TABLES, check_fit, metric, settle  # noqa: E402
 
 URL = "https://protect-or-plant.streamlit.app"
 SHOTS = ROOT / "reports" / "figures" / "step8_live"
@@ -47,32 +47,44 @@ def wake(page) -> None:
         btn.first.click()
 
 
-def open_app(page, url: str, wait: float) -> tuple[object, float]:
-    """Load until the redesigned app (with its header container) is served. Returns the frame and seconds."""
-    start, seen = time.time(), "nothing yet"
+def look(page, url: str) -> str:
+    """Open the app and wait up to 2 minutes for it to settle. Returns new, old, error: ..., or loading."""
+    page.goto(url, wait_until="domcontentloaded", timeout=120_000)
+    deadline = time.time() + 120
+    while time.time() < deadline:
+        wake(page)
+        f = app_frame(page)
+        try:
+            if f.locator(".st-key-pp_header").count():
+                settle(f, timeout=120)
+                return "new"
+            if f.locator('[data-testid="stException"]').count():
+                return "error: " + " ".join(f.locator('[data-testid="stException"]').first.inner_text().split())[:300]
+            if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
+                return "old"
+        except Exception:  # noqa: BLE001  (frame replaced while loading)
+            pass
+        time.sleep(2)
+    return "loading"
+
+
+def wait_for_new(browser, url: str, wait: float) -> float:
+    """Try in a fresh browser context, close it, and stay away 60 seconds between tries. Streamlit drops its
+    cached compiled scripts only when no session is connected, so a check that keeps a page open can hold an
+    old version in place after a push."""
+    start = time.time()
     while True:
-        page.goto(url, wait_until="domcontentloaded", timeout=120_000)
-        deadline = time.time() + 120
-        while time.time() < deadline:
-            wake(page)
-            f = app_frame(page)
-            try:
-                if f.locator(".st-key-pp_header").count():
-                    settle(f, timeout=120)
-                    return f, time.time() - start
-                if f.locator('[data-testid="stException"]').count():
-                    seen = "app error: " + f.locator('[data-testid="stException"]').first.inner_text()[:300]
-                    print(seen, flush=True)
-                    break
-                if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
-                    seen = "the old app"
-                    break
-            except Exception:  # noqa: BLE001  (frame replaced while loading)
-                pass
-            time.sleep(2)
+        ctx = browser.new_context(viewport={"width": 1366, "height": 768})
+        try:
+            state = look(ctx.new_page(), url)
+        finally:
+            ctx.close()
+        print(f"{time.time() - start:5.0f} s: {state}", flush=True)
+        if state == "new":
+            return time.time() - start
         if time.time() - start > wait:
-            raise TimeoutError(f"redesigned app not served after {wait:.0f} s (last seen: {seen})")
-        time.sleep(30)
+            raise TimeoutError(f"redesigned app not served after {wait:.0f} s (last seen: {state})")
+        time.sleep(60)
 
 
 def outer_scroll(page) -> list[int]:
@@ -90,17 +102,22 @@ def main() -> int:
     ok = True
     with sync_playwright() as p:
         browser = p.chromium.launch()
+        if args.wait:
+            out["redeploy_wait_s"] = round(wait_for_new(browser, args.url, args.wait))
         for w, h in SIZES:
             tag = f"{w}x{h}"
             ctx = browser.new_context(viewport={"width": w, "height": h})
             page = ctx.new_page()
             errors: list[str] = []
-            page.on("console", lambda m: errors.append(f"{m.location.get('url', '')}: {m.text}")
+            page.on("console", lambda m: errors.append((m.location.get("url", ""), m.text))
                     if m.type == "error" else None)
             res: dict = {"pages": {}}
             try:
-                frame, secs = open_app(page, args.url, args.wait)
-                res["load_s"] = round(secs, 1)
+                t0 = time.time()
+                state = look(page, args.url)
+                assert state == "new", state
+                frame = app_frame(page)
+                res["load_s"] = round(time.time() - t0, 1)
                 res["numbers"] = {k: metric(frame, k) for k in EXPECTED}
                 assert res["numbers"] == EXPECTED, res["numbers"]
                 for name in ["Explore", "Rules lab", "About"]:
@@ -112,10 +129,12 @@ def main() -> int:
                     slug = name.lower().split()[0]
                     page.screenshot(path=SHOTS / f"{slug}_{tag}.png")
                     res["pages"][name] = {"fits": True, "panels": len(fit["boxes"])}
-                app_errors = [e for e in errors if "/~/+/" in e and "/_stcore/health" not in e
-                              and "/_stcore/host-config" not in e]
+                # The app's own errors come from its host. Others (the platform's status widget) are counted apart.
+                host = args.url.split("//", 1)[-1].split("/", 1)[0]
+                app_errors = [f"{u}: {t}" for u, t in errors if (not u or host in u)
+                              and not any(n in u for n in KNOWN_NOISE)]
                 res["console_errors_app"] = app_errors
-                res["console_errors_wrapper"] = len(errors) - len(app_errors)
+                res["console_errors_other"] = len(errors) - len(app_errors)
                 assert not app_errors, app_errors
                 res["result"] = "pass"
             except Exception as e:  # noqa: BLE001

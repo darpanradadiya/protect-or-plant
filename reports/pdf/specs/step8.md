@@ -10,9 +10,9 @@ Step 8 rebuilds the dashboard into three pages that each fit one screen. No data
 - **Pages:** seven pages became three, in a top bar: **Explore**, **Rules lab** and **About**. Explore holds the map, one filter bar, four key numbers and a side panel with the Plant list, Protect list and Selected hexagon tabs.
 - **Screen fit:** no page scrolls at 1280x720, 1366x768, 1440x900, 1920x1080 or 2560x1440. The old pages were 1.2 to 4.1 screens tall. Long lists scroll inside their own panel. Below 1024 px wide the layout stacks and says so.
 - **Same lists:** 553 hexagons screened, 35 on the protect list and 66 on the plant list, from the same `build_lists` call and `src/rules.py` cutoffs.
-- **Tests:** 29 AppTest tests and 21 browser tests pass (50 in all). The browser tests cover five screen sizes, every control, map and row clicks, console errors, axe-core accessibility, keyboard reach and speed.
+- **Tests:** 30 AppTest tests and 21 browser tests pass (51 in all). The browser tests cover five screen sizes, every control, map and row clicks, console errors, axe-core accessibility, keyboard reach and speed.
 - **Accessibility:** 0 violations in 12 axe-core 4.14.1 runs (WCAG 2.0 and 2.1 rules, levels A and AA) on 3 pages and 3 extra states, at 1366x768 and 1920x1080. Two serious issues were found and fixed first: caption text at 3.1 to 1 contrast, and a text-only scroll panel with no keyboard access. The keyboard test reached every control, each with a visible focus ring.
-- **Speed (local, 1366x768):** A first load takes 2.4 seconds (3.3 on a fresh server). A filter change takes 0.2 seconds, a layer change 0.2, a page switch 1.3 and a Rules lab slider move 0.1.
+- **Speed (local, 1366x768):** A first load takes 2.5 seconds (2.6 on a fresh server). A filter change takes 0.2 seconds, a layer change 0.5, a page switch 1.7 and a Rules lab slider move 0.1.
 - **Live app:** __LIVE__
 - **Research:** `reports/dashboard_research.md`, 14 sources, with the audit, design rules and wireframes. The research summary below sums it up.
 
@@ -60,7 +60,7 @@ The report still describes the old app in six places:
 - the LEAP persona table in Section 11, which names old pages such as Overview, map explorer and hexagon lookup
 - the resident sentence before that table ("the lookup page")
 
-The report check now flags 2 of 113 claims: "seven" pages (now 3) and 25 dashboard tests (now 29). You asked me not to change the report in this step, so I left it.
+The report check now flags 2 of 113 claims: "seven" pages (now 3) and 25 dashboard tests (now 30). You asked me not to change the report in this step, so I left it.
 
 - **Option A:** update all six places in the next step, with new screenshots and the test count. Then rerun the report checks.
 - **Option B:** keep the report on the old app and add a note that the app was redesigned after it was written.
@@ -89,10 +89,18 @@ Plotly cannot auto-fit a map that holds choropleth traces. The app runs a short 
 
 ## Decision 5. App issues and the findings log
 
-The five app issues in Section 6 are not in `reports/findings_log.md`. The log holds data issues, and the report checks its row count (59).
+The eight app issues in Section 6 are not in `reports/findings_log.md`. The log holds data issues, and the report checks its row count (59).
 
 - **Options:** keep the log for data issues only, or add the app issues when the report is next updated.
 - **Recommendation:** keep it for data issues only. This review PDF records the app issues.
+
+## Decision 6. What to do after a push
+
+Streamlit Cloud can hold old code in memory after a push (Section 6). The app now reloads its shared module. The page scripts update once no one has the app open.
+
+- **Option A:** after each push, close the app, wait a few minutes, then run the live check. If it still shows an error, choose Reboot app under Manage app on Streamlit Cloud.
+- **Option B:** reboot the app after every push, whether or not it shows an error.
+- **Recommendation:** Option A. Only you can reboot it, and most pushes will not need it.
 
 @pagebreak
 
@@ -100,7 +108,7 @@ The five app issues in Section 6 are not in `reports/findings_log.md`. The log h
 
 | Check | Result |
 |---|---|
-| AppTest (`tests/test_app.py`) | 29 of 29 pass in about 9 seconds. Every page loads through the top bar. Every filter, layer, tab, toggle, slider, download, the dialog and Reset are used, and their results checked |
+| AppTest (`tests/test_app.py`) | 30 of 30 pass in about 9 seconds. Every page loads through the top bar. Every filter, layer, tab, toggle, slider, download, the dialog and Reset are used, and their results checked |
 | Browser tour (`tests/e2e/test_e2e.py`) | 5 of 5 screen sizes pass. Each checks 21 page states for fit and runs 13 groups of actions (Section 5) |
 | No page scroll | 0 of 105 states scroll, up, down or sideways (21 states x 5 sizes) |
 | Panels inside the window, no overlap | 105 of 105 states pass |
@@ -115,7 +123,7 @@ The five app issues in Section 6 are not in `reports/findings_log.md`. The log h
 | Data and rules unchanged | `src/rules.py`, `src/scoring.py` and `data/` untouched. The only new file in `src/` builds this PDF's figures and tables. The app shows 553, 35 and 66, as before |
 | Report checks (`src/check_report.py`) | 2 of 113 claims now flagged, both about the old app (Decision 1). The report itself is unchanged |
 
-**Issues fixed during testing.** axe found two serious issues on the first run: Streamlit draws captions at 60 percent opacity (3.1 to 1 contrast), and the hexagon card was a scroll panel with no keyboard access. Both are fixed. The first narrow-window test passed while the layout overlapped, because it compared only two boxes. The test now checks every box, and the layout is fixed. Last, my screenshot review found the side panel cut off at 1280x720. After a row click, the Full card button sat below the panel edge. The tables now shrink to fit, and the tour fails if this happens again.
+**Issues fixed during testing.** axe found two serious issues on the first run: Streamlit draws captions at 60 percent opacity (3.1 to 1 contrast), and the hexagon card was a scroll panel with no keyboard access. Both are fixed. The first narrow-window test passed while the layout overlapped, because it compared only two boxes. The test now checks every box, and the layout is fixed. Last, my screenshot review found the side panel cut off at 1280x720. After a row click, the Full card button sat below the panel edge. The tables now shrink to fit, and the tour fails if this happens again. After the push, the live app stopped with an error, then served old code for a while, and a platform badge covered the Source code link (Section 6). All three are fixed.
 
 @pagebreak
 
@@ -195,7 +203,7 @@ axe-core 4.14.1 with the WCAG 2.0 and 2.1 A and AA rules.
 
 # 6. New findings log rows
 
-None. Step 8 changed only the app, so it found no new data issues. Five app issues came up while building. They are not added to `reports/findings_log.md` for two reasons. The log holds data issues. And `src/check_report.py` checks the report's count of 59 rows, so a new row would change the report, which must not change in this step.
+None. Step 8 changed only the app, so it found no new data issues. Eight app issues came up while building. They are not added to `reports/findings_log.md` for two reasons. The log holds data issues. And `src/check_report.py` checks the report's count of 59 rows, so a new row would change the report, which must not change in this step.
 
 | App issue | Evidence | How handled |
 |---|---|---|
@@ -203,6 +211,9 @@ None. Step 8 changed only the app, so it found no new data issues. Five app issu
 | Streamlit tables do not wrap text | Reasons were cut off at the column edge. | A row click shows the full reason under the table. The Selected hexagon tab shows it too. |
 | Streamlit draws a zero-size copy of each button with a tooltip | Two `button` elements per tooltip button in the page. | The copy is hidden (display none) on screens wider than a phone, so the keyboard never lands on it. Tests use the visible one. |
 | Streamlit gives a stretch table a 25rem minimum height | At 1280x720 the plant list hint was cut off. After a row click, the full reason and the Full card button were below the panel edge. The tests passed, because they checked panel boxes only. | CSS lets the two list tables shrink to fill what is left. The tour now fails if the side panel content is cut off, and checks that the Full card button is inside the panel. |
+| After the push, the live app stopped with `AttributeError` at `dc.inject_css()` | Streamlit Cloud ran the new `app.py` with the old `dash_common` module still in memory. The live smoke test caught it. | `app.py` reloads `dash_common` when the file is newer than the loaded copy. A new AppTest test loads a stale copy and checks the fix. Without the fix, the test hits the same error. |
+| After the fix, the live app still ran the first push's `app.py` | The error showed the new source line over the old code: the caret marked 13 characters, the length of `dc.inject_css`. Streamlit keeps compiled scripts until its file watcher sees a change or no session is connected. My live check kept a page open the whole time. | After two minutes with no page open, the live app served the new code. The live check now closes its browser between tries and waits 60 seconds. README and CLAUDE.md say what to do if this happens again. |
+| Streamlit Cloud's badge covered the Source code link | The fixed badge in the bottom right corner (about 120 px) sat over the link in the live screenshots. | The footer keeps that corner free. |
 | Opening a page by its own URL logs two 404s | Streamlit first asks `/rules/_stcore/health`, then `/_stcore/health`. | Harmless. The browser tests ignore these two paths only. A normal visit through the top bar logs no error. |
 
 # 7. Rule changes and CLAUDE.md changes

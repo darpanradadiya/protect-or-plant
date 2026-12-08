@@ -69,6 +69,8 @@ Live check after a push (needs internet). It waits up to 15 minutes for Streamli
 .venv/bin/python -I tests/e2e/live_smoke.py --wait 900
 ```
 
+If the live app shows an error right after a push, Streamlit Cloud may still hold the old code in memory. Close every tab of the app and wait a few minutes. If the error stays, choose Reboot app under Manage app on Streamlit Cloud.
+
 Run everything with `.venv/bin/python -m pytest tests`.
 
 ## Deploy on Streamlit Community Cloud

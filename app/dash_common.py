@@ -564,7 +564,8 @@ html { font-size: clamp(14px, calc(6px + 1.1vmin), 22px) !important; }
 [data-testid="stMetricLabel"] p { font-size: 0.75rem !important; color: #3d3d3d; }
 [data-testid="stMetricValue"] { font-size: 1.35rem !important; line-height: 1.2; }
 .pp-foot { font-size: 0.75rem; color: #4a4a4a; margin: 0; }
-.st-key-pp_footer { min-height: 0; }
+/* Streamlit Cloud draws a fixed badge (about 120 px) in the bottom right corner. Keep the Source code link clear of it. */
+.st-key-pp_footer { min-height: 0; padding-right: max(8rem, 125px); }
 .st-key-pp_footer [data-testid="stLinkButton"] a { font-size: 0.75rem; min-height: 0; padding: 0 0.3rem; }
 .st-key-pp_titlebox { flex: 1 1 auto; min-width: 16rem; }
 .st-key-pp_filters .st-key-f_nb { flex: 0 0 15rem !important; width: 15rem !important; }

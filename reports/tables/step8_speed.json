@@ -1,8 +1,8 @@
 {
- "first_load_cold_s": 2.64,
- "first_load_warm_s": 2.48,
- "filter_change_s": 0.19,
- "layer_change_s": 0.48,
- "page_switch_s": 1.74,
+ "first_load_cold_s": 3.22,
+ "first_load_warm_s": 2.46,
+ "filter_change_s": 0.5,
+ "layer_change_s": 0.25,
+ "page_switch_s": 1.27,
  "rules_lab_slider_s": 0.13
 }

@@ -12,7 +12,7 @@ Step 8 rebuilds the dashboard into three pages that each fit one screen. No data
 - **Same lists:** 553 hexagons screened, 35 on the protect list and 66 on the plant list, from the same `build_lists` call and `src/rules.py` cutoffs.
 - **Tests:** 30 AppTest tests and 21 browser tests pass (51 in all). The browser tests cover five screen sizes, every control, map and row clicks, console errors, axe-core accessibility, keyboard reach and speed.
 - **Accessibility:** 0 violations in 12 axe-core 4.14.1 runs (WCAG 2.0 and 2.1 rules, levels A and AA) on 3 pages and 3 extra states, at 1366x768 and 1920x1080. Two serious issues were found and fixed first: caption text at 3.1 to 1 contrast, and a text-only scroll panel with no keyboard access. The keyboard test reached every control, each with a visible focus ring.
-- **Speed (local, 1366x768):** A first load takes 2.5 seconds (2.6 on a fresh server). A filter change takes 0.2 seconds, a layer change 0.5, a page switch 1.7 and a Rules lab slider move 0.1.
+- **Speed (local, 1366x768):** A first load takes 2.5 seconds (3.2 on a fresh server). A filter change takes 0.5 seconds, a layer change 0.2, a page switch 1.3 and a Rules lab slider move 0.1.
 - **Live app:** passed the smoke test at 1366x768 and 1920x1080 on 2026-12-08 ([protect-or-plant.streamlit.app](https://protect-or-plant.streamlit.app)). All three pages load, show 553, 35 and 66, and fit the window with no scroll. The app logged no console errors. A first load took 7.5 to 8.0 seconds. Two fixes after the first push were needed (Section 6).
 - **Research:** `reports/dashboard_research.md`, 14 sources, with the audit, design rules and wireframes. The research summary below sums it up.
 
@@ -239,3 +239,46 @@ CLAUDE.md now has a "Dashboard (Step 5, redesigned in Step 8)" section with the 
 Compared with the last Step 6 commit (dc3b9d3). The list includes every screenshot.
 
 @files dc3b9d3
+
+@pagebreak
+
+# 9. Report update after review (2026-12-08)
+
+You chose Option A for Decision 1: update the report now. This section lists what changed. The data, rules, lists and every other section stay the same.
+
+| Place in the report | Before | After |
+|---|---|---|
+| Executive summary | "It has seven pages, including a rules lab and a hexagon lookup." | "It has three pages: Explore, Rules lab and About." |
+| Table 1, objective 4 | "Seven pages, 25 automated tests, public code on GitHub". "The public link goes live at deployment" | "Three pages that each fit one screen, 30 app tests and 21 browser tests, a live link and public code" |
+| Method flowchart, box 6 | "seven pages, same rule code" | "three pages, same rule code" |
+| Section 7 | Seven pages, a link placeholder, three old screenshots, 25 tests | Rewritten: the live link, three pages, Explore and its layers and filters, the hexagon card, the Rules lab, 30 app and 21 browser tests. Three new screenshots (Figures 11 to 13) |
+| Section 10 | "After deployment, I would also gather planner feedback" | "The dashboard is now live. Next, I would gather planner feedback on it." |
+| Section 11, residents | "the lookup page explains any hexagon" | "the Selected hexagon tab explains any hexagon" |
+| Table 8 (LEAP personas) | Overview, map explorer, hexagon lookup, About the data | Explore key numbers and map, Explore lists and hexagon cards, the About page |
+| Appendix D | "The tests run with pytest." | The app and browser tests run with pytest. The tools list adds Playwright and axe-core |
+
+"Every page calls the lists a screening step" in Table 1 stays. The footer on every page still says so.
+
+## New report figures
+
+The screenshots are 1440x900. That size suits a report page: large text and a taller shape. The Rules lab one is new: the browser tour now saves it right after the heat slider moves to 90 percent.
+
+@figure report/figures/step8_app_explore.png | Report Figure 11: the Explore page. | width=0.8
+@figure report/figures/step8_app_card.png | Report Figure 12: the Selected hexagon tab for X-13. | width=0.8
+@figure report/figures/step8_app_rules.png | Report Figure 13: the Rules lab with the heat cutoff at 90 percent. 26 plant hexagons drop out, each white with a dark edge. | width=0.8
+
+## Checks
+
+| Check | Result |
+|---|---|
+| `src/check_report.py` | Pass. 114 claims, 0 mismatches. 0 long sentences, 0 dashes, 0 bold terms in paragraphs, every figure and table referenced, citations match. Number scan: 445 numbers, 0 unmatched |
+| Report claims changed in `check_report.py` | "Dashboard pages" now expects three. "Dashboard tests" became "Dashboard app tests" (30). New: "Dashboard browser tests" (21, from `pytest --collect-only tests/e2e`) |
+| XeLaTeX | Compiles twice with no warnings. 34 pages (was 35) |
+| Browser tests | 21 of 21 pass after the new screenshot step |
+| AppTest | No app change, so not rerun. 30 of 30 passed last |
+
+## Files
+
+- changed: `report/protect_or_plant_report.tex`, `report/protect_or_plant_report.pdf`, `src/check_report.py`, `tests/e2e/test_e2e.py`, `reports/tables/step6_report_checks.json`, `reports/tables/tab_s6_number_claims.csv`, the browser test screenshots and results
+- added: `report/figures/step8_app_explore.png`, `report/figures/step8_app_card.png`, `report/figures/step8_app_rules.png`, `reports/figures/step8_after/rules_slider_*.png`
+- removed from `report/figures` (still in `reports/figures`): `step5_app_overview.png`, `step5_app_rules.png`, `step5_app_lookup.png`

@@ -268,6 +268,9 @@ def claims() -> list[dict]:
     collect = subprocess.run([sys.executable, "-m", "pytest", "tests/test_app.py", "--collect-only", "-q"],
                              cwd=ROOT, capture_output=True, text=True).stdout
     tests = int(re.search(r"(\d+) tests? collected", collect).group(1))
+    collect = subprocess.run([sys.executable, "-m", "pytest", "tests/e2e", "--collect-only", "-q"],
+                             cwd=ROOT, capture_output=True, text=True).stdout
+    browser_tests = int(re.search(r"(\d+) tests? collected", collect).group(1))
 
     rows = [
         ("Hexagons, all", "682", s4["n_total"], "step4_results.json n_total"),
@@ -416,8 +419,9 @@ def claims() -> list[dict]:
         ("Gained 2019 to 2024", "192", int(c6["gained"]), "eda_results.json c6"),
         ("Canopy change Moran's I", "0.27", round(moran.loc["Canopy change 2019-2024 (points)", "moran_i"], 2),
          "tab_c4_morans_i.csv"),
-        ("Dashboard pages", "seven", {7: "seven"}.get(pages, str(pages)), "app/views"),
-        ("Dashboard tests", "25", tests, "pytest --collect-only tests/test_app.py"),
+        ("Dashboard pages", "three", {3: "three", 7: "seven"}.get(pages, str(pages)), "app/views"),
+        ("Dashboard app tests", "30", tests, "pytest --collect-only tests/test_app.py"),
+        ("Dashboard browser tests", "21", browser_tests, "pytest --collect-only tests/e2e"),
     ]
     out = []
     for claim, report, value, source in rows:

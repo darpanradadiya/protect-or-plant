@@ -99,7 +99,7 @@ The lists hold up when the rules change. I changed one rule at a time across 10 
 
 One finding matters for equity. The plant list follows heat, and Boston's heat is worst near the water. So the plant list does not lean toward lower income areas. Its median low income share is 17.8 percent, against 21.6 percent overall. It should sit next to the city's priority zones, not replace them.
 
-A dashboard shares all of this. It has seven pages, including a rules lab and a hexagon lookup. Every listed hexagon has a reason a planner can read in one sentence.
+A public dashboard shares all of this. It has three pages: Explore, Rules lab and About. Every listed hexagon has a reason a planner can read in one sentence.
 
 My main advice is simple. The tool flags places to look, not places to plant. So start site visits at the 47 Tier 1 plant hexagons. Check the 15 Tier A protect hexagons at the same time. Visit the three downtown hexagons to test the satellite gap. Add a plantable space layer before any planting plan.
 
@@ -135,7 +135,7 @@ Objective or test & What I delivered & Met? \\
 1. Protect list & 35 hexagons in two tiers: 15 in Tier A and 20 in Tier B & Yes \\
 2. Plant list & 66 hexagons in three tiers: 47, 16 and 3 & Yes \\
 3. Satellite check & 47 of 66 plant hexagons still hot in 2024 and 2025 data & Yes \\
-4. Dashboard & Seven pages, 25 automated tests, public code on GitHub & Yes. The public link goes live at deployment \\
+4. Dashboard & Three pages that each fit one screen, 30 app tests and 21 browser tests, a live link and public code & Yes \\
 One-sentence reason & Every listed hexagon has one, at most 29 words & Yes \\
 Lists hold up when rules change & Core: 52 of 66 plant and 28 of 35 protect hexagons & Mostly. The protect list is more sensitive \\
 Flags, not decisions & Every page calls the lists a screening step & Yes \\
@@ -223,7 +223,7 @@ The tool ranks and flags hexagons. It is not a prediction model. The heat values
   \node[stepbox, below=of s2] (s3) {\textbf{3. Build two lists}\\{\small protect and plant rules}};
   \node[stepbox, below=of s3] (s4) {\textbf{4. Check recent heat}\\{\small sets the plant list tiers}};
   \node[stepbox, below=of s4] (s5) {\textbf{5. Test the rules}\\{\small 10 scenarios, stable core}};
-  \node[stepbox, below=of s5] (s6) {\textbf{6. Reasons and dashboard}\\{\small seven pages, same rule code}};
+  \node[stepbox, below=of s5] (s6) {\textbf{6. Reasons and dashboard}\\{\small three pages, same rule code}};
   \node[inbox, left=1.1cm of s1] (i1) {Canopy package\\{\small heat, canopy, change}};
   \node[inbox, left=1.1cm of s2] (i2) {Parcels and city layers\\{\small airport area, city land}};
   \node[inbox, left=1.1cm of s4] (i3) {Landsat surface heat\\{\small 6 scenes, 2024 and 2025}};
@@ -431,50 +431,46 @@ No protect hexagon sits in a priority zone. That is expected. The zones target l
 I built the dashboard in Streamlit, a free Python web tool. The maps use Plotly with free CARTO base maps, so no keys are needed. The code, outputs and this report are public in my repository.
 
 \begin{itemize}[leftmargin=0.4in, itemsep=1pt]
-\item Live app: link to be added after deployment.
+\item Live app: \url{https://protect-or-plant.streamlit.app}
 \item Code: \url{https://github.com/darpanradadiya/protect-or-plant}
 \end{itemize}
 
-The dashboard has seven pages. Each page answers one planner question.
+The dashboard has three pages in a top bar. Each page fits one screen without scrolling.
 
 \begin{enumerate}[leftmargin=0.4in, itemsep=1pt]
-\item Overview. Headline numbers, three findings and a map of both lists (Figure~\ref{fig:app_overview}).
-\item Map explorer. One layer at a time, a neighborhood filter and the priority zone outline.
-\item Protect list. The table with tier, reason, stability and acres lost. It has filters and a download.
-\item Plant list. The same, plus the satellite check and field check flags. An equity lens re-sorts it.
+\item Explore. A large map, four key numbers and one filter bar (Figure~\ref{fig:app_explore}). A side panel holds both lists and one selected hexagon.
 \item Rules lab. Sliders for each cutoff rebuild both lists with the official code (Figure~\ref{fig:app_rules}).
-\item Hexagon lookup. Click a hexagon to see why it is listed or not (Figure~\ref{fig:app_lookup}).
-\item About the data. Sources, dates, licenses, the rules in plain words and the main data issues.
+\item About. How the lists are made, the rules, sources and dates, data issues and limits.
 \end{enumerate}
 
-The overview gives the big picture on one screen. It shows both lists on one map, with the key counts above.
+Explore is the main page. The map shows one layer at a time. Layers are the lists, tree cover, heat, satellite heat and low income. Filters pick a neighborhood, a list and its tiers. They stay set across tabs and pages. Each tier has a text label on the map, not just a color.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_overview.png}
-\caption{The Overview page. Headline numbers sit above a map of both lists.}
-\label{fig:app_overview}
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step8_app_explore.png}
+\caption{The Explore page. The map shows both lists by tier, next to the plant list and its reasons.}
+\label{fig:app_explore}
 \end{figure}
 
-The rules lab answers a common planner question. What if we used a different cutoff? Each slider rebuilds both lists at once. The page then shows which hexagons were added or dropped. The sliders never change the official lists on the other pages.
+A click on a hexagon opens its card in the side panel (Figure~\ref{fig:app_card}). The card shows each rule, the hexagon's value and whether it passed. It also shows the signed net change in tree cover, in acres. A click on a list row outlines that hexagon on the map. A resident or planner can see why a hexagon is or is not listed.
 
 \begin{figure}[H]
 \centering
-\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_rules.png}
-\caption{The Rules lab at the baseline cutoffs. Both lists match the official ones, so the overlap is 1.00.}
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step8_app_card.png}
+\caption{The Selected hexagon tab for X-13 in South Boston. Each rule is shown with the hexagon's value and the result.}
+\label{fig:app_card}
+\end{figure}
+
+The rules lab answers a common planner question. What if we used a different cutoff? Each slider rebuilds both lists at once. The map and two tables then show which hexagons were added or dropped. The sliders never change the official lists on the Explore page.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step8_app_rules.png}
+\caption{The Rules lab with the heat cutoff raised from 80 to 90 percent. Dropped plant hexagons are white with a dark edge.}
 \label{fig:app_rules}
 \end{figure}
 
-The lookup explains one hexagon at a time. It shows each rule, the hexagon's value and whether it passed. It also shows the signed net change in tree cover, in acres. A resident or planner can see why a hexagon is or is not listed.
-
-\begin{figure}[H]
-\centering
-\includegraphics[width=\textwidth,height=0.6\textheight,keepaspectratio]{figures/step5_app_lookup.png}
-\caption{The Hexagon lookup. Each rule is shown with the hexagon's value and the result.}
-\label{fig:app_lookup}
-\end{figure}
-
-The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Automated tests check the app after every change. There are 25 of them. They load every page, move a rules lab slider and check the list size.
+The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Each list can be downloaded as a CSV file. Automated tests check the app after every change. There are 30 app tests and 21 browser tests. The browser tests open the app at five screen sizes. They click every control and check that no page scrolls. They also check color contrast and keyboard use.
 
 % ------------------------------------------------------------------
 \numsec{8. Discussion}
@@ -523,7 +519,7 @@ I recommend eight steps, in this order.
 \item Run the handoff test. Someone outside the project should rerun everything from the README.
 \end{enumerate}
 
-After deployment, I would also gather planner feedback on the dashboard. Their questions should shape the next version.
+The dashboard is now live. Next, I would gather planner feedback on it. Their questions should shape the next version.
 
 % ------------------------------------------------------------------
 \numsec{11. Data Governance, Ethics and Audiences}
@@ -535,7 +531,7 @@ The data log records every file, download date, license and size. The findings l
 The heat values are model output, so the tool must not claim cause. Stand-in measures need care too. One health care algorithm used spending to predict need (Obermeyer et al., 2019). Less was spent on Black patients with equal needs, so they looked healthier. Modeled heat is also a stand-in, so the tool labels it clearly. Owner names never appear in the dashboard. Naming one family's yard as losing trees could feel like blame. Planners should also watch whether new trees push up local rents. The tool cannot measure that, so I name it as a risk.
 
 \subhead{Audiences and LEAP personas}
-The Analytical LEAP framework names five data personas (Roux Institute, n.d.). Table~\ref{tab:leap} maps each one to a Boston role and its dashboard pages. Residents sit outside the framework, but they may see public maps. For them, the lookup page explains any hexagon in plain words.
+The Analytical LEAP framework names five data personas (Roux Institute, n.d.). Table~\ref{tab:leap} maps each one to a Boston role and its dashboard pages. Residents sit outside the framework, but they may see public maps. For them, the Selected hexagon tab explains any hexagon in plain words.
 
 \begin{table}[H]
 \centering
@@ -546,11 +542,11 @@ The Analytical LEAP framework names five data personas (Roux Institute, n.d.). T
 \toprule
 Persona & Who in Boston & What they need & Pages and outputs \\
 \midrule
-Senior leadership & Parks commissioner and climate leaders & Budget choices they can defend & Overview, and this report's executive summary \\
-Consumers & Urban forestry planners & Where to send crews & Protect list, plant list, map explorer and hexagon lookup \\
-Curators & City data team behind Analyze Boston & Clean, documented data & About the data, the data log and the findings log \\
+Senior leadership & Parks commissioner and climate leaders & Budget choices they can defend & Explore key numbers and map, and this report's executive summary \\
+Consumers & Urban forestry planners & Where to send crews & Explore: both lists, map layers, hexagon cards and CSV downloads \\
+Curators & City data team behind Analyze Boston & Clean, documented data & The About page, the data log and the findings log \\
 Practitioners & Analysts who maintain the tool & Work they can rerun & Rules lab, plus the code, tests and README on GitHub \\
-Data citizens & City staff who read dashboards & Plain meaning & Overview and hexagon lookup, with stated limits \\
+Data citizens & City staff who read dashboards & Plain meaning & Explore hexagon cards, with the limits on the About page \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -639,10 +635,10 @@ Step & Script & What it does \\
 \end{tabularx}
 \end{table}
 
-All scripts live in the \texttt{src} folder. All cutoffs live in \texttt{src/rules.py}. The list builder is one function, \texttt{build\_lists}, in \texttt{src/scoring.py}. The dashboard starts with \texttt{streamlit run app/app.py}. The tests run with \texttt{pytest}. The README gives each command and the deploy steps.
+All scripts live in the \texttt{src} folder. All cutoffs live in \texttt{src/rules.py}. The list builder is one function, \texttt{build\_lists}, in \texttt{src/scoring.py}. The dashboard starts with \texttt{streamlit run app/app.py}. The app and browser tests run with \texttt{pytest}. The README gives each command and the deploy steps.
 
 \subhead{Tools used}
-I used Python 3.12. The analysis used pandas, GeoPandas, Shapely, rasterio, statsmodels and Matplotlib. Spatial tests used PySAL (libpysal and esda). The dashboard uses Streamlit and Plotly. Review files use ReportLab, and this report uses XeLaTeX.
+I used Python 3.12. The analysis used pandas, GeoPandas, Shapely, rasterio, statsmodels and Matplotlib. Spatial tests used PySAL (libpysal and esda). The dashboard uses Streamlit and Plotly. Browser tests use Playwright and axe-core. Review files use ReportLab, and this report uses XeLaTeX.
 % AI-USE NOTE: check the next sentence against the course AI policy before submitting.
 Claude (Anthropic) assisted with code and drafting.
 

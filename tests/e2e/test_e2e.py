@@ -210,6 +210,8 @@ def test_tour(size, server, browser, results):
     wait_for(page, lambda p: metric(p, "Plant list, hexagons") not in (None, "66"))
     settle(page)
     assert int(metric(page, "Plant list, hexagons")) < 66
+    page.mouse.move(2, 2)  # no hover tooltip in the screenshot (the report uses it)
+    page.screenshot(path=SHOTS / f"rules_slider_{tag}.png")
     press(page, ".st-key-lab_measure", "Heat index")
     press(page, ".st-key-lab_which", "Protect list")
     assert "Kept on the protect list" in page.locator(".st-key-lab_mid").inner_text()

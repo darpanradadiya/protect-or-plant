@@ -1,11 +1,11 @@
 {
   "em_dash_chars": 0,
   "triple_hyphens": 0,
-  "body_words": 4503,
-  "body_words_without_citations": 4448,
-  "executive_summary_words": 394,
-  "appendix_prose_words": 222,
-  "sentences": 503,
+  "body_words": 4531,
+  "body_words_without_citations": 4476,
+  "executive_summary_words": 392,
+  "appendix_prose_words": 231,
+  "sentences": 504,
   "mean_words_per_sentence": 9.3,
   "long_sentences": [],
   "bold_or_italic_in_body": [],
@@ -21,7 +21,7 @@
     "citations_without_reference": []
   },
   "number_scan": {
-    "numbers": 441,
+    "numbers": 445,
     "unmatched": [],
     "allowed_non_output_numbers": {
       "project proposal or bibliography (cited facts)": [
@@ -86,26 +86,9 @@
     }
   },
   "claims": {
-    "checked": 113,
-    "mismatches": [
-      {
-        "claim": "Dashboard pages",
-        "report": "seven",
-        "output": "3",
-        "source": "app/views",
-        "match": false
-      },
-      {
-        "claim": "Dashboard tests",
-        "report": "25",
-        "output": "29",
-        "source": "pytest --collect-only tests/test_app.py",
-        "match": false
-      }
-    ],
+    "checked": 114,
+    "mismatches": [],
     "report_value_not_found_in_text": []
   },
-  "failed": [
-    "claims"
-  ]
+  "failed": []
 }

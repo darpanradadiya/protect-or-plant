@@ -1,0 +1,11 @@
+variable,cluster,hexagons,hexagons_fdr
+Heat rank 2019 (heat index),"Hot spot (hot, hot neighbors)",128,104
+Heat rank 2019 (heat index),"Cool outlier (cool, hot neighbors)",0,0
+Heat rank 2019 (heat index),"Cool spot (cool, cool neighbors)",133,99
+Heat rank 2019 (heat index),"Hot outlier (hot, cool neighbors)",1,0
+Heat rank 2019 (heat index),Not significant,291,350
+Canopy change 2019-2024 (points),"Gain cluster (gain, gaining neighbors)",44,0
+Canopy change 2019-2024 (points),"Loss outlier (loss, gaining neighbors)",10,0
+Canopy change 2019-2024 (points),"Loss cluster (loss, losing neighbors)",73,0
+Canopy change 2019-2024 (points),"Gain outlier (gain, losing neighbors)",9,0
+Canopy change 2019-2024 (points),Not significant,417,553

@@ -1,13 +1,18 @@
-"""Context layers per hexagon: neighborhood, Urban Forest Plan priority zones, city land, open space.
+"""Context layers per hexagon: neighborhood, Urban Forest Plan priority zones, city land, open space,
+the Logan Airport area, special_area labels and the analysis set (exclusion_reason, in_analysis).
 
 Priority zone columns are for comparison only. They must never be a score input.
 The pz_heat_hours indicator comes from the 2022 Heat Resilience Plan model (Klimaat),
 which is a different heat product from the Heat Watch data in heat_rank_2019.
+
+Parcels 2025 and the FY2026 Property Assessment are used for one thing only: building the
+Logan Airport area from parcels owned by the Massachusetts Port Authority (Massport).
 """
 
 from __future__ import annotations
 
 import geopandas as gpd
+import numpy as np
 import pandas as pd
 
 from src.clean_hex import Z24
@@ -16,7 +21,17 @@ from src.meta import describe
 
 B = RAW / "boston"
 CRS = 2249
-SLIVER = 0.01  # overlaps under 1 percent of the hexagon are treated as boundary noise
+PZ_CUTOFF = 0.5  # a hexagon counts as inside a priority layer when at least half of it is covered
+
+PARCELS_ZIP = B / "parcels_2025_geojson.zip"
+PARCELS_MEMBER = "Parcels_2025.geojson"
+ASSESSMENT_CSV = B / "fy2026-property-assessment-data_rev.csv"
+MASSPORT = "MASSACHUSETTS PORT AUTHORITY"
+AIRPORT_CITY = "EAST BOSTON"
+AIRPORT_ANCHOR_PARCEL = "0104126000"  # the large airfield parcel (about 1,992 acres)
+AIRPORT_JOIN_FT = 5  # parcels closer than this are treated as touching
+AIRPORT_MIN_SHARE = 0.5
+EXCLUSION_ORDER = ["tiny", "water", "airport", "harbor_islands", "heat_missing"]
 
 PZ_LAYERS = {
     "ej": ("priority_zone_indicators_priority_ej_census_tracts.geojson",
@@ -86,16 +101,15 @@ def priority_zones(base: gpd.GeoDataFrame) -> tuple[pd.DataFrame, dict]:
         geom = _union(B / fname)
         share = _share(base, geom, own).clip(upper=1)
         out[f"pz_{key}_share"] = share
-        out[f"pz_{key}"] = share >= SLIVER
+        out[f"pz_{key}"] = share >= PZ_CUTOFF
         describe(f"pz_{key}_share", f"Share of the hexagon covered by: {meaning}. Comparison only", "0 to 1",
                  f"{src}, indicator layer {fname}", "Overlap area / hex_area_sqft")
-        describe(f"pz_{key}", f"Hexagon overlaps: {meaning}. Comparison only", "yes/no",
-                 f"{src}, indicator layer {fname}",
-                 "pz_" + key + "_share >= 0.01 (overlaps under 1 percent are boundary slivers)")
+        describe(f"pz_{key}", f"At least half of the hexagon is covered by: {meaning}. Comparison only", "yes/no",
+                 f"{src}, indicator layer {fname}", "pz_" + key + "_share >= 0.5")
         diag["layers"][key] = {
             "acres": float(geom.area / 43_560),
-            "n_any": int((share > 0).sum()), "n_ge_1pct": int((share >= SLIVER).sum()),
-            "n_ge_50pct": int((share >= 0.5).sum()),
+            "n_any": int((share > 0).sum()), "n_ge_1pct": int((share >= 0.01).sum()),
+            "n_ge_50pct": int((share >= PZ_CUTOFF).sum()),
         }
     diag["n_in_zone"] = int(out["in_priority_zone"].sum())
     diag["n_any_zone"] = int((out["pz_share"] > 0).sum())
@@ -136,4 +150,111 @@ def land_context(base: gpd.GeoDataFrame) -> tuple[pd.DataFrame, dict]:
              "OS2024_Land_Tree_Metrics (2019-2024 zip)",
              "Open space overlap area / land_sqft_2024; capped at 1 (the open space layer includes some water); "
              "missing if no land")
+    return out, diag
+
+
+# ---------------------------------------------------------------- Logan Airport
+def _norm_owner(s: pd.Series) -> pd.Series:
+    return s.fillna("").str.upper().str.replace(r"\s+", " ", regex=True).str.strip()
+
+
+def airport_area() -> tuple[object, dict]:
+    """Logan Airport as one geometry, built from Massport-owned parcels.
+
+    1. FY2026 assessment rows with owner Massachusetts Port Authority (spacing normalized) in East Boston.
+    2. Join to Parcels 2025 polygons on GIS_ID = MAP_PAR_ID.
+    3. Merge touching parcels (5 ft tolerance) into connected groups.
+    4. Keep the group that holds the large airfield parcel. Other Massport land (Marginal St waterfront,
+       Conley Terminal and other South Boston or Charlestown port land) is left out.
+    """
+    a = pd.read_csv(ASSESSMENT_CSV, low_memory=False, dtype={"GIS_ID": str, "PID": str},
+                    usecols=["PID", "GIS_ID", "CITY", "OWNER", "ST_NAME", "LU_DESC"])
+    mp = a[_norm_owner(a["OWNER"]).eq(MASSPORT)]
+    mp_eb = mp[mp["CITY"].fillna("").str.upper().eq(AIRPORT_CITY)]
+    p = gpd.read_file(f"zip://{PARCELS_ZIP}!{PARCELS_MEMBER}", columns=["MAP_PAR_ID"]).to_crs(CRS)
+    g = p[p["MAP_PAR_ID"].isin(set(mp_eb["GIS_ID"]))].copy()
+    g["geometry"] = g.geometry.make_valid()
+    if AIRPORT_ANCHOR_PARCEL not in set(g["MAP_PAR_ID"]):
+        raise RuntimeError(f"airfield parcel {AIRPORT_ANCHOR_PARCEL} not found among Massport parcels")
+    groups = list(gpd.GeoSeries([g.geometry.buffer(AIRPORT_JOIN_FT).union_all()], crs=CRS).explode().geometry)
+    anchor = g.loc[g["MAP_PAR_ID"] == AIRPORT_ANCHOR_PARCEL].geometry
+    anchor = anchor.iloc[int(anchor.area.argmax())]
+    keep = next(c for c in groups if c.intersects(anchor.representative_point()))
+    members = g[g.geometry.representative_point().within(keep)]
+    airport = members.geometry.union_all()
+    left_out = g[~g.index.isin(members.index)]
+    lo = left_out.assign(acres=left_out.area / 43_560).merge(
+        mp_eb.drop_duplicates("GIS_ID")[["GIS_ID", "ST_NAME", "LU_DESC"]],
+        left_on="MAP_PAR_ID", right_on="GIS_ID", how="left")
+    diag = {
+        "massport_rows_all": int(len(mp)), "massport_rows_by_city": mp["CITY"].value_counts().to_dict(),
+        "massport_rows_east_boston": int(len(mp_eb)),
+        "east_boston_parcel_polygons": int(len(g)),
+        "n_groups": len(groups),
+        "airport_parcel_polygons": int(len(members)), "airport_parcel_ids": int(members["MAP_PAR_ID"].nunique()),
+        "airport_acres": float(airport.area / 43_560),
+        "left_out_acres": float(left_out.area.sum() / 43_560),
+        "left_out_by_street": lo.groupby("ST_NAME")["acres"].sum().round(2).sort_values(ascending=False).to_dict(),
+    }
+    return airport, diag
+
+
+def special_area(base: gpd.GeoDataFrame, nb: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """special_area = airport, harbor_islands or blank, plus the airport share of each hexagon's land."""
+    airport, diag = airport_area()
+    land = base["land_sqft_2024"].where(base["land_sqft_2024"] > 0)
+    raw = base.geometry.intersection(airport).area
+    out = pd.DataFrame(index=base.index)
+    out["airport_share"] = (raw / land).clip(upper=1).fillna(0.0)
+    is_air = out["airport_share"] >= AIRPORT_MIN_SHARE
+    is_hi = nb["neighborhood"].eq("Harbor Islands")
+    out["special_area"] = np.select([is_air, is_hi], ["airport", "harbor_islands"], default="")
+    src = "Parcels 2025 + FY2026 Property Assessment (owner Massachusetts Port Authority, East Boston)"
+    describe("airport_share", "Share of the hexagon's 2024 land inside Logan Airport", "0 to 1", src,
+             "Area of hexagon inside the airport (connected Massport parcels holding the airfield parcel "
+             f"{AIRPORT_ANCHOR_PARCEL}) / land_sqft_2024; capped at 1; 0 if no land")
+    describe("special_area", "Label for areas that are not ordinary city blocks: airport, harbor_islands or blank",
+             "text", f"{src}; Boston Neighborhood Boundaries",
+             "airport if airport_share >= 0.5; else harbor_islands if neighborhood is Harbor Islands; else blank")
+    diag.update({
+        "n_airport": int(is_air.sum()), "n_harbor_islands": int((out["special_area"] == "harbor_islands").sum()),
+        "airport_hexes": sorted(base.index[is_air]),
+        "airport_hexes_detail": out.loc[is_air, ["airport_share"]].join(
+            base[["land_sqft_2024", "canopy_pct_2024"]]).join(nb["neighborhood"]).round(3)
+            .reset_index().to_dict("records"),
+        "near_airport_hexes": out.loc[(out["airport_share"] > 0.1) & ~is_air, "airport_share"].round(3).to_dict(),
+        "share_over_hex_area": int((raw / base["hex_area_sqft"] >= AIRPORT_MIN_SHARE).sum()),
+        "n_airport_and_harbor_islands": int((is_air & is_hi).sum()),
+    })
+    return out, diag
+
+
+# ---------------------------------------------------------------- analysis set
+def analysis_set(master: pd.DataFrame) -> tuple[pd.DataFrame, dict]:
+    """exclusion_reason lists every reason a hexagon is left out of the analysis (semicolon separated).
+
+    tiny = flag_tiny, water = flag_water, airport / harbor_islands = special_area, heat_missing = flag_heat_missing.
+    flag_partial hexagons stay in the analysis.
+    """
+    tests = {
+        "tiny": master["flag_tiny"], "water": master["flag_water"],
+        "airport": master["special_area"].eq("airport"),
+        "harbor_islands": master["special_area"].eq("harbor_islands"),
+        "heat_missing": master["flag_heat_missing"],
+    }
+    flags = pd.DataFrame(tests)[EXCLUSION_ORDER]
+    reason = flags.apply(lambda r: ";".join(k for k in EXCLUSION_ORDER if r[k]), axis=1)
+    out = pd.DataFrame({"exclusion_reason": reason, "in_analysis": reason.eq("")}, index=master.index)
+    describe("exclusion_reason", "Why the hexagon is left out of the analysis; blank if it is in", "text",
+             "Derived from flag_tiny, flag_water, special_area, flag_heat_missing",
+             "Reasons in order tiny; water; airport; harbor_islands; heat_missing, joined by semicolons. "
+             "flag_partial hexagons are kept")
+    describe("in_analysis", "Hexagon is in the analysis set", "yes/no", "Derived", "exclusion_reason is blank")
+    diag = {
+        "n_in_analysis": int(out["in_analysis"].sum()), "n_excluded": int((~out["in_analysis"]).sum()),
+        "by_reason_any": {k: int(v.sum()) for k, v in flags.items()},
+        "by_reason_only": {k: int((flags[k] & (flags.sum(axis=1) == 1)).sum()) for k in EXCLUSION_ORDER},
+        "combinations": reason[reason != ""].value_counts().to_dict(),
+        "partial_in_analysis": int((master["flag_partial"] & out["in_analysis"]).sum()),
+    }
     return out, diag

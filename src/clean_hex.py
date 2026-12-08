@@ -337,10 +337,18 @@ def add_heat(base: gpd.GeoDataFrame) -> dict:
     describe("heat_rank_2019", "Combined July 2019 heat rank (Heat Watch heat index), 1 = hottest", "0 to 1",
              "HEX19_Heat (2014-2019 zip)", "Mean of the available period ranks; missing if fewer than 2 periods are valid")
 
-    # Sensitivity: the same rank built from air temperature instead of heat index
-    t_rank = pd.concat([pct_rank(base[f"heat_{p}_temp_f_2019"]) for p in HEAT_PERIODS], axis=1).mean(axis=1)
-    both = pd.concat([base["heat_rank_2019"], t_rank], axis=1).dropna()
+    # Sensitivity for Step 4: the same rank built from air temperature instead of heat index
+    t_ranks = pd.concat([pct_rank(base[f"heat_{p}_temp_f_2019"]) for p in HEAT_PERIODS], axis=1)
+    n_air = t_ranks.notna().sum(axis=1)
+    base["heat_rank_2019_air"] = t_ranks.mean(axis=1).where(n_air >= 2)
+    describe("heat_rank_2019_air", "Combined July 2019 heat rank built from air temperature instead of heat index "
+             "(sensitivity test only), 1 = hottest", "0 to 1", "HEX19_Heat (2014-2019 zip)",
+             "Rank each period's air temperature (heat_*_temp_f_2019), then mean of the available period ranks; "
+             "missing if fewer than 2 periods are valid")
+    both = base[["heat_rank_2019", "heat_rank_2019_air"]].dropna()
     rho = both.rank().corr().iloc[0, 1] if len(both) > 2 else np.nan
+    if not (base["heat_rank_2019"].isna() == base["heat_rank_2019_air"].isna()).all():
+        raise RuntimeError("heat_rank_2019 and heat_rank_2019_air are missing for different hexagons")
     return {"zeros": zeros, "spearman_hi_vs_temp": float(rho), "n_valid": int(base["heat_rank_2019"].notna().sum()),
             "period_valid": {p: int(base[f"heat_rank_{p}"].notna().sum()) for p in HEAT_PERIODS},
             "n_periods_counts": base["n_heat_periods"].value_counts().sort_index().to_dict()}

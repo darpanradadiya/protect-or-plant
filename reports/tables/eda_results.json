@@ -1,0 +1,1554 @@
+{
+  "n_analysis": 553,
+  "n_total": 682,
+  "excluded_by_reason": {
+    "tiny": 39,
+    "airport": 30,
+    "harbor_islands;heat_missing": 22,
+    "harbor_islands": 11,
+    "tiny;harbor_islands;heat_missing": 10,
+    "tiny;harbor_islands": 5,
+    "tiny;airport": 4,
+    "tiny;heat_missing": 2,
+    "tiny;water": 2,
+    "tiny;water;harbor_islands;heat_missing": 2,
+    "heat_missing": 1,
+    "tiny;water;harbor_islands": 1
+  },
+  "c1": {
+    "canopy_pct_2019": {
+      "n": 553,
+      "mean": 26.911555642720202,
+      "min": 0.0,
+      "q25": 14.4384659028,
+      "median": 24.690982794,
+      "q75": 35.850460673,
+      "max": 95.4202721268
+    },
+    "canopy_pct_2019_1924": {
+      "n": 553,
+      "mean": 26.919735463092614,
+      "min": 0.0,
+      "q25": 14.5330594593,
+      "median": 24.6654701699,
+      "q75": 35.8531548064,
+      "max": 95.4079700943
+    },
+    "canopy_pct_2024": {
+      "n": 553,
+      "mean": 27.37981243999771,
+      "min": 0.0,
+      "q25": 15.4799211701,
+      "median": 24.7413131473,
+      "q75": 35.9975170282,
+      "max": 96.4330495308
+    },
+    "canopy_chg_pts_1924": {
+      "n": 553,
+      "mean": 0.46007697690343075,
+      "min": -15.8963362215,
+      "q25": -0.423002910332,
+      "median": 0.460907033675,
+      "q75": 1.37285433162,
+      "max": 7.23751091766
+    },
+    "heat_am_hi_f_2019": {
+      "n": 553,
+      "mean": 76.13928905973435,
+      "min": 73.3933447855,
+      "q25": 75.1949598958,
+      "median": 75.9246031481,
+      "q75": 77.1827943916,
+      "max": 80.1542132664
+    },
+    "heat_pm_hi_f_2019": {
+      "n": 553,
+      "mean": 96.31600986494483,
+      "min": 91.8350830661,
+      "q25": 95.697598186,
+      "median": 96.35263493,
+      "q75": 96.9084014524,
+      "max": 100.556626564
+    },
+    "heat_ev_hi_f_2019": {
+      "n": 553,
+      "mean": 89.46911192864683,
+      "min": 81.3205980569,
+      "q25": 88.7609387625,
+      "median": 89.6985552125,
+      "q75": 90.5890689696,
+      "max": 93.7005988322
+    },
+    "heat_am_temp_f_2019": {
+      "n": 553,
+      "mean": 74.85956858973381,
+      "min": 72.0792829408,
+      "q25": 73.8700964852,
+      "median": 74.6738486063,
+      "q75": 75.9942525477,
+      "max": 78.2154915369
+    },
+    "heat_pm_temp_f_2019": {
+      "n": 553,
+      "mean": 91.02269838380994,
+      "min": 87.7526455951,
+      "q25": 90.3282984017,
+      "median": 91.2648022639,
+      "q75": 91.779857579,
+      "max": 94.4758442284
+    },
+    "heat_ev_temp_f_2019": {
+      "n": 553,
+      "mean": 84.38532965981952,
+      "min": 79.6812262787,
+      "q25": 83.4514778497,
+      "median": 84.5772434678,
+      "q75": 85.3499853097,
+      "max": 88.2581159275
+    },
+    "lst_c_recent": {
+      "n": 553,
+      "mean": 36.610348182289684,
+      "min": 25.686818214547586,
+      "q25": 34.432351993716246,
+      "median": 37.176564626350384,
+      "q75": 39.2611701160584,
+      "max": 44.060745717419564
+    },
+    "svi_lowinc_share": {
+      "n": 482,
+      "mean": 23.751358930900185,
+      "min": 0.0,
+      "q25": 13.423019866085133,
+      "median": 21.57902442757823,
+      "q75": 33.01661914749257,
+      "max": 68.14749000444247
+    },
+    "svi_poc_share": {
+      "n": 482,
+      "mean": 49.25286411068041,
+      "min": 1.9196892242135377,
+      "q25": 24.28168896956634,
+      "median": 45.71326213597493,
+      "q75": 70.83849265150747,
+      "max": 98.96545411483069
+    },
+    "svi_older_share": {
+      "n": 482,
+      "mean": 11.84075809013404,
+      "min": 0.0,
+      "q25": 8.388530121693854,
+      "median": 11.324470704086657,
+      "q75": 14.583445617178217,
+      "max": 51.31119276822874
+    },
+    "children_share_u18": {
+      "n": 482,
+      "mean": 17.58356400805335,
+      "min": 0.0,
+      "q25": 11.532939925151297,
+      "median": 18.61563251257762,
+      "q75": 23.21039040562648,
+      "max": 40.70737269826998
+    },
+    "svi_disab_share": {
+      "n": 482,
+      "mean": 11.51523798316326,
+      "min": 0.0,
+      "q25": 8.245361942418231,
+      "median": 11.137862820054728,
+      "q75": 14.312664006642583,
+      "max": 50.29874393976031
+    }
+  },
+  "c2_figures": {
+    "canopy_pct_2024": "reports/figures/fig_c2_map_canopy_pct_2024.png",
+    "canopy_chg_pts_1924": "reports/figures/fig_c2_map_canopy_change_1924.png",
+    "heat_pm_hi_f_2019": "reports/figures/fig_c2_map_heat_pm_2019.png",
+    "lst_c_recent": "reports/figures/fig_c2_map_lst_recent.png",
+    "svi_lowinc_share": "reports/figures/fig_c2_map_lowinc_share.png",
+    "priority_zone": "reports/figures/fig_c2_map_priority_zone_over_canopy.png"
+  },
+  "c3": {
+    "canopy19_vs_heat_pm": {
+      "rho": -0.45967900849289756,
+      "p_naive": 2.912824402683214e-30,
+      "n": 553,
+      "figure": "reports/figures/fig_c3_scatter_canopy2019_vs_heat_pm.png"
+    },
+    "canopy24_vs_lst": {
+      "rho": -0.5885696278350349,
+      "p_naive": 7.512202507897176e-53,
+      "n": 553,
+      "figure": "reports/figures/fig_c3_scatter_canopy2024_vs_lst.png"
+    },
+    "heat_rank_vs_lst_rank": {
+      "rho": 0.5883881023791971,
+      "p_naive": 8.222516170134869e-53,
+      "n": 553,
+      "figure": "reports/figures/fig_c3_scatter_heat_rank_vs_lst_rank.png"
+    },
+    "canopy_vs_heat_by_time": [
+      {
+        "heat measure": "Heat index, morning 6 am (F)",
+        "canopy 2019 (2014-2019 file)": -0.7939404854177291,
+        "canopy 2024": -0.7873057488774605
+      },
+      {
+        "heat measure": "Heat index, afternoon 3 pm (F)",
+        "canopy 2019 (2014-2019 file)": -0.45967900849289756,
+        "canopy 2024": -0.4530446977065701
+      },
+      {
+        "heat measure": "Heat index, evening 7 pm (F)",
+        "canopy 2019 (2014-2019 file)": -0.7355112918105912,
+        "canopy 2024": -0.7276134142862335
+      },
+      {
+        "heat measure": "Air temperature, morning 6 am (F)",
+        "canopy 2019 (2014-2019 file)": -0.7988914360801564,
+        "canopy 2024": -0.7921848180828416
+      },
+      {
+        "heat measure": "Air temperature, afternoon 3 pm (F)",
+        "canopy 2019 (2014-2019 file)": -0.6624719969215569,
+        "canopy 2024": -0.6653035444654641
+      },
+      {
+        "heat measure": "Air temperature, evening 7 pm (F)",
+        "canopy 2019 (2014-2019 file)": -0.7574663581654086,
+        "canopy 2024": -0.7491491839681121
+      },
+      {
+        "heat measure": "Heat rank 2019 (heat index)",
+        "canopy 2019 (2014-2019 file)": -0.7451318693105231,
+        "canopy 2024": -0.7380477394318243
+      },
+      {
+        "heat measure": "Heat rank 2019 (air temperature)",
+        "canopy 2019 (2014-2019 file)": -0.7858718046696992,
+        "canopy 2024": -0.7811266310382237
+      },
+      {
+        "heat measure": "Surface temperature rank 2024-25",
+        "canopy 2019 (2014-2019 file)": -0.578438954725859,
+        "canopy 2024": -0.5968261320957325
+      }
+    ],
+    "hot_2019_cool_lst": {
+      "n": 23,
+      "neighborhoods": {
+        "East Boston": 7,
+        "Dorchester": 5,
+        "South Boston Waterfront": 4,
+        "Charlestown": 2,
+        "Downtown": 2,
+        "Back Bay": 1,
+        "Beacon Hill": 1,
+        "South Boston": 1
+      },
+      "median_land_share": 0.4130292642463354,
+      "median_land_share_all": 0.9999068724014291,
+      "n_partial": 15
+    },
+    "air_rank_vs_lst_rank": 0.7064315486667941,
+    "spearman": {
+      "canopy_pct_2024|heat_rank_2019": {
+        "rho": -0.7380477394318243,
+        "p_naive": 3.3084911017837353e-96,
+        "n": 553
+      },
+      "canopy_pct_2024|heat_rank_2019_air": {
+        "rho": -0.7811266310382237,
+        "p_naive": 8.462764888879742e-115,
+        "n": 553
+      },
+      "canopy_pct_2024|lst_rank_recent": {
+        "rho": -0.5968261320957325,
+        "p_naive": 1.1602139432443587e-54,
+        "n": 553
+      },
+      "canopy_pct_2024|lc_impervious_pct_2024": {
+        "rho": -0.7926637203075265,
+        "p_naive": 1.6390340088191707e-120,
+        "n": 553
+      },
+      "canopy_pct_2024|svi_lowinc_share": {
+        "rho": -0.2436600404959707,
+        "p_naive": 6.047021139376973e-08,
+        "n": 482
+      },
+      "canopy_pct_2024|svi_poc_share": {
+        "rho": 0.06617400090304981,
+        "p_naive": 0.146881466677179,
+        "n": 482
+      },
+      "canopy_pct_2024|svi_older_share": {
+        "rho": 0.32253439021125674,
+        "p_naive": 3.9417557297164985e-13,
+        "n": 482
+      },
+      "canopy_pct_2024|children_share_u18": {
+        "rho": 0.2701382749914699,
+        "p_naive": 1.6623086680637576e-09,
+        "n": 482
+      },
+      "canopy_chg_pts_1924|canopy_pct_2024": {
+        "rho": 0.008856607582879065,
+        "p_naive": 0.8353817220382754,
+        "n": 553
+      },
+      "canopy_chg_pts_1924|heat_rank_2019": {
+        "rho": 0.06911312560820292,
+        "p_naive": 0.1044771963547607,
+        "n": 553
+      },
+      "canopy_chg_pts_1924|heat_rank_2019_air": {
+        "rho": 0.058766511727586936,
+        "p_naive": 0.16758162173181199,
+        "n": 553
+      },
+      "canopy_chg_pts_1924|lst_rank_recent": {
+        "rho": -0.1838792953516939,
+        "p_naive": 1.3522786476712611e-05,
+        "n": 553
+      },
+      "canopy_chg_pts_1924|lc_impervious_pct_2024": {
+        "rho": -0.052363690086046036,
+        "p_naive": 0.2189071500799346,
+        "n": 553
+      },
+      "canopy_chg_pts_1924|svi_lowinc_share": {
+        "rho": -0.13258229906631033,
+        "p_naive": 0.003544328124614043,
+        "n": 482
+      },
+      "canopy_chg_pts_1924|svi_poc_share": {
+        "rho": -0.2678955386074857,
+        "p_naive": 2.2894550392378733e-09,
+        "n": 482
+      },
+      "canopy_chg_pts_1924|svi_older_share": {
+        "rho": -0.0286207009284295,
+        "p_naive": 0.5307575247078291,
+        "n": 482
+      },
+      "canopy_chg_pts_1924|children_share_u18": {
+        "rho": -0.24329252844339042,
+        "p_naive": 6.338491844791936e-08,
+        "n": 482
+      },
+      "heat_rank_2019|heat_rank_2019_air": {
+        "rho": 0.9299136356477441,
+        "p_naive": 1.586077397603714e-241,
+        "n": 553
+      },
+      "heat_rank_2019|lst_rank_recent": {
+        "rho": 0.5883881023791971,
+        "p_naive": 8.222516170134869e-53,
+        "n": 553
+      },
+      "heat_rank_2019|lc_impervious_pct_2024": {
+        "rho": 0.7562553254786425,
+        "p_naive": 1.3691200618878547e-103,
+        "n": 553
+      },
+      "heat_rank_2019|svi_lowinc_share": {
+        "rho": 0.24884718058874303,
+        "p_naive": 3.0865041715507864e-08,
+        "n": 482
+      },
+      "heat_rank_2019|svi_poc_share": {
+        "rho": 0.007052701441891328,
+        "p_naive": 0.8772640692625429,
+        "n": 482
+      },
+      "heat_rank_2019|svi_older_share": {
+        "rho": -0.2601539431465452,
+        "p_naive": 6.75805622817223e-09,
+        "n": 482
+      },
+      "heat_rank_2019_air|lst_rank_recent": {
+        "rho": 0.7064315486667941,
+        "p_naive": 9.456516337686534e-85,
+        "n": 553
+      },
+      "heat_rank_2019_air|lc_impervious_pct_2024": {
+        "rho": 0.8395555410486814,
+        "p_naive": 4.0008847638462204e-148,
+        "n": 553
+      },
+      "heat_rank_2019_air|svi_lowinc_share": {
+        "rho": 0.3297792070297989,
+        "p_naive": 1.084325140976049e-13,
+        "n": 482
+      },
+      "heat_rank_2019_air|svi_poc_share": {
+        "rho": -0.011190614502948682,
+        "p_naive": 0.8064145485601094,
+        "n": 482
+      },
+      "heat_rank_2019_air|svi_older_share": {
+        "rho": -0.3621025835821535,
+        "p_naive": 2.2235189442626877e-16,
+        "n": 482
+      },
+      "lst_rank_recent|svi_lowinc_share": {
+        "rho": 0.37921185556800974,
+        "p_naive": 6.23529964328142e-18,
+        "n": 482
+      },
+      "lst_rank_recent|svi_poc_share": {
+        "rho": 0.11396952301063994,
+        "p_naive": 0.012286400916415974,
+        "n": 482
+      },
+      "lst_rank_recent|svi_older_share": {
+        "rho": -0.40442725541793667,
+        "p_naive": 2.157427124999214e-20,
+        "n": 482
+      },
+      "lc_impervious_pct_2024|lst_rank_recent": {
+        "rho": 0.8028529335713391,
+        "p_naive": 7.209332378325057e-126,
+        "n": 553
+      },
+      "lc_impervious_pct_2024|svi_lowinc_share": {
+        "rho": 0.27321315459636125,
+        "p_naive": 1.0666503052457405e-09,
+        "n": 482
+      },
+      "lc_impervious_pct_2024|svi_poc_share": {
+        "rho": -0.04407806462868297,
+        "p_naive": 0.33421005443458696,
+        "n": 482
+      },
+      "lc_impervious_pct_2024|svi_older_share": {
+        "rho": -0.35177374738152073,
+        "p_naive": 1.7378692965829114e-15,
+        "n": 482
+      },
+      "svi_lowinc_share|svi_poc_share": {
+        "rho": 0.6778875048634432,
+        "p_naive": 3.9244707578976847e-66,
+        "n": 482
+      },
+      "svi_lowinc_share|svi_older_share": {
+        "rho": -0.3858202524911512,
+        "p_naive": 1.4800455494191291e-18,
+        "n": 482
+      },
+      "svi_older_share|svi_poc_share": {
+        "rho": -0.2698850468286624,
+        "p_naive": 1.7237437097513117e-09,
+        "n": 482
+      },
+      "children_share_u18|heat_rank_2019": {
+        "rho": -0.20983709102360615,
+        "p_naive": 3.3722301829095424e-06,
+        "n": 482
+      },
+      "children_share_u18|heat_rank_2019_air": {
+        "rho": -0.29083952260309226,
+        "p_naive": 7.51983461626485e-11,
+        "n": 482
+      },
+      "children_share_u18|lst_rank_recent": {
+        "rho": -0.13301681812684807,
+        "p_naive": 0.00343630965302648,
+        "n": 482
+      },
+      "children_share_u18|lc_impervious_pct_2024": {
+        "rho": -0.31712201520380046,
+        "p_naive": 1.0109725253306292e-12,
+        "n": 482
+      },
+      "children_share_u18|svi_lowinc_share": {
+        "rho": 0.3408972613017089,
+        "p_naive": 1.3980941757908876e-14,
+        "n": 482
+      },
+      "children_share_u18|svi_poc_share": {
+        "rho": 0.6733494261531565,
+        "p_naive": 5.923640463731217e-65,
+        "n": 482
+      },
+      "children_share_u18|svi_older_share": {
+        "rho": 0.0994747567082719,
+        "p_naive": 0.028986762288750346,
+        "n": 482
+      }
+    }
+  },
+  "c4": {
+    "weights": {
+      "n": 553,
+      "islands": [],
+      "min_neighbors": 1,
+      "mean_neighbors": 5.236889692585895,
+      "max_neighbors": 6,
+      "components": 3,
+      "component_neighborhoods": {
+        "0": {
+          "Dorchester": 86,
+          "West Roxbury": 64,
+          "Hyde Park": 53,
+          "Jamaica Plain": 44,
+          "Brighton": 40,
+          "Roxbury": 34,
+          "South Boston": 27,
+          "Roslindale": 25,
+          "Mattapan": 25,
+          "Allston": 21,
+          "Charlestown": 20,
+          "South Boston Waterfront": 13,
+          "Fenway": 10,
+          "Mission Hill": 8,
+          "Back Bay": 7,
+          "South End": 7,
+          "Downtown": 7,
+          "Longwood": 4,
+          "Beacon Hill": 4,
+          "West End": 4,
+          "North End": 3,
+          "Chinatown": 2,
+          "Bay Village": 1
+        },
+        "1": {
+          "East Boston": 37
+        },
+        "2": {
+          "East Boston": 7
+        }
+      }
+    },
+    "moran": {
+      "canopy_pct_2024": {
+        "n": 553,
+        "moran_i": 0.7251609173240615,
+        "expected_i": -0.0018115942028985507,
+        "z_sim": 26.742074007235917,
+        "p_sim": 0.001
+      },
+      "canopy_chg_pts_1924": {
+        "n": 553,
+        "moran_i": 0.266627334259209,
+        "expected_i": -0.0018115942028985507,
+        "z_sim": 10.22317526883287,
+        "p_sim": 0.001
+      },
+      "heat_rank_2019": {
+        "n": 553,
+        "moran_i": 0.8687026698974216,
+        "expected_i": -0.0018115942028985507,
+        "z_sim": 32.48856976020669,
+        "p_sim": 0.001
+      },
+      "lst_rank_recent": {
+        "n": 553,
+        "moran_i": 0.6717948350192153,
+        "expected_i": -0.0018115942028985507,
+        "z_sim": 23.99846854477444,
+        "p_sim": 0.001
+      }
+    },
+    "lisa": [
+      {
+        "variable": "Heat rank 2019 (heat index)",
+        "cluster": "Hot spot (hot, hot neighbors)",
+        "hexagons": 128,
+        "hexagons_fdr": 104
+      },
+      {
+        "variable": "Heat rank 2019 (heat index)",
+        "cluster": "Cool outlier (cool, hot neighbors)",
+        "hexagons": 0,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Heat rank 2019 (heat index)",
+        "cluster": "Cool spot (cool, cool neighbors)",
+        "hexagons": 133,
+        "hexagons_fdr": 99
+      },
+      {
+        "variable": "Heat rank 2019 (heat index)",
+        "cluster": "Hot outlier (hot, cool neighbors)",
+        "hexagons": 1,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Heat rank 2019 (heat index)",
+        "cluster": "Not significant",
+        "hexagons": 291,
+        "hexagons_fdr": 350
+      },
+      {
+        "variable": "Canopy change 2019-2024 (points)",
+        "cluster": "Gain cluster (gain, gaining neighbors)",
+        "hexagons": 44,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Canopy change 2019-2024 (points)",
+        "cluster": "Loss outlier (loss, gaining neighbors)",
+        "hexagons": 10,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Canopy change 2019-2024 (points)",
+        "cluster": "Loss cluster (loss, losing neighbors)",
+        "hexagons": 73,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Canopy change 2019-2024 (points)",
+        "cluster": "Gain outlier (gain, losing neighbors)",
+        "hexagons": 9,
+        "hexagons_fdr": 0
+      },
+      {
+        "variable": "Canopy change 2019-2024 (points)",
+        "cluster": "Not significant",
+        "hexagons": 417,
+        "hexagons_fdr": 553
+      }
+    ],
+    "lisa_by_neighborhood": {
+      "heat_rank_2019": {
+        "Hot spot": {
+          "East Boston": 23,
+          "South Boston": 22,
+          "Charlestown": 17,
+          "South Boston Waterfront": 13,
+          "Dorchester": 11,
+          "Back Bay": 7,
+          "South End": 7,
+          "Downtown": 7,
+          "Fenway": 4,
+          "Beacon Hill": 4,
+          "Roxbury": 3,
+          "West End": 3,
+          "North End": 3,
+          "Chinatown": 2,
+          "Allston": 1,
+          "Bay Village": 1
+        },
+        "Cool outlier": {},
+        "Cool spot": {
+          "West Roxbury": 43,
+          "Jamaica Plain": 32,
+          "Brighton": 18,
+          "Hyde Park": 17,
+          "Dorchester": 9,
+          "Roslindale": 7,
+          "Mattapan": 3,
+          "Roxbury": 3,
+          "East Boston": 1
+        },
+        "Hot outlier": {
+          "Jamaica Plain": 1
+        }
+      },
+      "canopy_chg_pts_1924": {
+        "Gain cluster": {
+          "East Boston": 9,
+          "Jamaica Plain": 6,
+          "Dorchester": 5,
+          "West Roxbury": 5,
+          "Allston": 5,
+          "South Boston Waterfront": 4,
+          "Roxbury": 4,
+          "Downtown": 2,
+          "Hyde Park": 1,
+          "Brighton": 1,
+          "Mattapan": 1,
+          "Mission Hill": 1
+        },
+        "Loss outlier": {
+          "East Boston": 4,
+          "Dorchester": 2,
+          "West Roxbury": 1,
+          "Hyde Park": 1,
+          "Allston": 1,
+          "Jamaica Plain": 1
+        },
+        "Loss cluster": {
+          "Dorchester": 24,
+          "Hyde Park": 18,
+          "Mattapan": 14,
+          "Brighton": 6,
+          "West Roxbury": 5,
+          "Allston": 3,
+          "Roxbury": 2,
+          "Charlestown": 1
+        },
+        "Gain outlier": {
+          "Dorchester": 4,
+          "Brighton": 2,
+          "Hyde Park": 2,
+          "Mattapan": 1
+        }
+      }
+    }
+  },
+  "c5": {
+    "top_counts": {
+      "Morning": 111,
+      "Afternoon": 111,
+      "Evening": 111
+    },
+    "pairwise": {
+      "Morning": {
+        "Morning": 111,
+        "Afternoon": 63,
+        "Evening": 84
+      },
+      "Afternoon": {
+        "Morning": 63,
+        "Afternoon": 111,
+        "Evening": 66
+      },
+      "Evening": {
+        "Morning": 84,
+        "Afternoon": 66,
+        "Evening": 111
+      }
+    },
+    "pattern": {
+      "Morning + Afternoon + Evening": 58,
+      "Morning + Afternoon": 5,
+      "Morning + Evening": 26,
+      "Afternoon + Evening": 8,
+      "Morning": 22,
+      "Afternoon": 40,
+      "Evening": 19
+    },
+    "any_period": 178,
+    "all_three": 58,
+    "thresholds_f": {
+      "Morning": 77.37447414838,
+      "Afternoon": 97.00784986188,
+      "Evening": 90.78715933686
+    }
+  },
+  "c6": {
+    "table": [
+      {
+        "period": "2019-2024",
+        "dead zone (points)": 0.0,
+        "lost": 192,
+        "steady": 5,
+        "gained": 356
+      },
+      {
+        "period": "2014-2019",
+        "dead zone (points)": 0.0,
+        "lost": 228,
+        "steady": 5,
+        "gained": 320
+      },
+      {
+        "period": "lost in both periods",
+        "dead zone (points)": 0.0,
+        "lost": 105,
+        "steady": null,
+        "gained": null
+      },
+      {
+        "period": "2019-2024",
+        "dead zone (points)": 0.5,
+        "lost": 129,
+        "steady": 156,
+        "gained": 268
+      },
+      {
+        "period": "2014-2019",
+        "dead zone (points)": 0.5,
+        "lost": 167,
+        "steady": 162,
+        "gained": 224
+      },
+      {
+        "period": "lost in both periods",
+        "dead zone (points)": 0.5,
+        "lost": 58,
+        "steady": null,
+        "gained": null
+      },
+      {
+        "period": "2019-2024",
+        "dead zone (points)": 1.0,
+        "lost": 87,
+        "steady": 274,
+        "gained": 192
+      },
+      {
+        "period": "2014-2019",
+        "dead zone (points)": 1.0,
+        "lost": 112,
+        "steady": 306,
+        "gained": 135
+      },
+      {
+        "period": "lost in both periods",
+        "dead zone (points)": 1.0,
+        "lost": 31,
+        "steady": null,
+        "gained": null
+      }
+    ],
+    "acres": {
+      "gain_acres_1924": 1014.1641586317722,
+      "loss_acres_1924": 899.2019054178145,
+      "net_acres_1924": 114.96225321395777,
+      "gain_acres_1419": 888.7470636020594,
+      "loss_acres_1419": 894.8468709021968,
+      "net_acres_1419": -6.099807300216439
+    },
+    "dead_zone": 0.5
+  },
+  "c7": {
+    "n_lowinc": 482,
+    "n_poc": 482,
+    "quintile_medians": [
+      {
+        "grouping": "low income share",
+        "quintile": "Q1",
+        "share range (%)": "0-11%",
+        "variable": "canopy_pct_2024",
+        "n": 97,
+        "median": 34.6430849326,
+        "mean": 36.946907727055056
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q2",
+        "share range (%)": "11-17%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 24.64154259275,
+        "mean": 26.1084676642224
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q3",
+        "share range (%)": "17-26%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 27.395767999100002,
+        "mean": 27.4179521530474
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q4",
+        "share range (%)": "26-35%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 24.960332814349997,
+        "mean": 26.531594902562915
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q5",
+        "share range (%)": "35-68%",
+        "variable": "canopy_pct_2024",
+        "n": 97,
+        "median": 21.1577207315,
+        "mean": 23.382901950144635
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q1",
+        "share range (%)": "0-11%",
+        "variable": "heat_rank_2019",
+        "n": 97,
+        "median": 0.35090439276485785,
+        "mean": 0.3848264471616186
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q2",
+        "share range (%)": "11-17%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.4051679586563308,
+        "mean": 0.4684216192937123
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q3",
+        "share range (%)": "17-26%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.46253229974160204,
+        "mean": 0.5108688630490956
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q4",
+        "share range (%)": "26-35%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.4775193798449613,
+        "mean": 0.49676464254952624
+      },
+      {
+        "grouping": "low income share",
+        "quintile": "Q5",
+        "share range (%)": "35-68%",
+        "variable": "heat_rank_2019",
+        "n": 97,
+        "median": 0.5529715762273902,
+        "mean": 0.5572711047177602
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q1",
+        "share range (%)": "2-21%",
+        "variable": "canopy_pct_2024",
+        "n": 97,
+        "median": 24.4676207457,
+        "mean": 27.343408588944843
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q2",
+        "share range (%)": "21-36%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 28.1624147382,
+        "mean": 31.681116794960417
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q3",
+        "share range (%)": "36-56%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 19.20596975595,
+        "mean": 21.75256004807875
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q4",
+        "share range (%)": "57-79%",
+        "variable": "canopy_pct_2024",
+        "n": 96,
+        "median": 29.4006112259,
+        "mean": 31.76322642588896
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q5",
+        "share range (%)": "79-99%",
+        "variable": "canopy_pct_2024",
+        "n": 97,
+        "median": 26.5446984133,
+        "mean": 27.90049077162433
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q1",
+        "share range (%)": "2-21%",
+        "variable": "heat_rank_2019",
+        "n": 97,
+        "median": 0.5436692506459948,
+        "mean": 0.5234289672074376
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q2",
+        "share range (%)": "21-36%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.3645994832041344,
+        "mean": 0.4076281223083549
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q3",
+        "share range (%)": "36-56%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.5609819121447028,
+        "mean": 0.5582095176571921
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q4",
+        "share range (%)": "57-79%",
+        "variable": "heat_rank_2019",
+        "n": 96,
+        "median": 0.45193798449612405,
+        "mean": 0.4460809646856158
+      },
+      {
+        "grouping": "people of color share",
+        "quintile": "Q5",
+        "share range (%)": "79-99%",
+        "variable": "heat_rank_2019",
+        "n": 97,
+        "median": 0.48165374677002587,
+        "mean": 0.48214390367351295
+      }
+    ],
+    "focus": [
+      {
+        "area": "Chinatown",
+        "hexagons": 2,
+        "land_acres": 116.88848714416896,
+        "canopy_2019": 4.288000235679407,
+        "canopy_2024": 5.138272617244367,
+        "change_pts": 0.8502723815649604,
+        "heat_index_pm_f": 99.1450290204,
+        "heat_rank": 0.9736434108527132,
+        "lst_c": 38.812469473371806,
+        "population": 5248.857563039612,
+        "lowinc_share": 34.34554239625131,
+        "poc_share": 60.807330926506154
+      },
+      {
+        "area": "Dorchester",
+        "hexagons": 86,
+        "land_acres": 4640.765587695133,
+        "canopy_2019": 21.39842294908861,
+        "canopy_2024": 21.357161495545608,
+        "change_pts": -0.041261453543000925,
+        "heat_index_pm_f": 96.23162360066047,
+        "heat_rank": 0.5056607175049577,
+        "lst_c": 37.47357385302048,
+        "population": 112826.71348375505,
+        "lowinc_share": 33.35812897982202,
+        "poc_share": 77.42257901366376
+      },
+      {
+        "area": "East Boston",
+        "hexagons": 44,
+        "land_acres": 1689.0334022038567,
+        "canopy_2019": 12.079888770935556,
+        "canopy_2024": 13.08630854023134,
+        "change_pts": 1.0064197692957837,
+        "heat_index_pm_f": 96.68032359245682,
+        "heat_rank": 0.6696734789758044,
+        "lst_c": 36.67465922408643,
+        "population": 39585.08488446584,
+        "lowinc_share": 33.807698815184764,
+        "poc_share": 62.872352077261034
+      },
+      {
+        "area": "Mattapan",
+        "hexagons": 25,
+        "land_acres": 1393.2836776859504,
+        "canopy_2019": 35.96904246969799,
+        "canopy_2024": 35.555453646615746,
+        "change_pts": -0.4135888230822431,
+        "heat_index_pm_f": 96.43180807844399,
+        "heat_rank": 0.4109354005167959,
+        "lst_c": 35.945950397764,
+        "population": 22132.82441027577,
+        "lowinc_share": 33.132059571687876,
+        "poc_share": 93.74437507663524
+      },
+      {
+        "area": "Roxbury",
+        "hexagons": 34,
+        "land_acres": 2096.593405647383,
+        "canopy_2019": 30.28775731522698,
+        "canopy_2024": 30.770856299245875,
+        "change_pts": 0.48309898401889484,
+        "heat_index_pm_f": 96.4028520960294,
+        "heat_rank": 0.4841769265845874,
+        "lst_c": 37.432996389697706,
+        "population": 49460.07800524115,
+        "lowinc_share": 43.8733783061276,
+        "poc_share": 89.04409238814256
+      },
+      {
+        "area": "Five focus neighborhoods",
+        "hexagons": 191,
+        "land_acres": 9936.564560376491,
+        "canopy_2019": 23.53185640325902,
+        "canopy_2024": 23.73760100451359,
+        "change_pts": 0.20574460125456895,
+        "heat_index_pm_f": 96.4221785287529,
+        "heat_rank": 0.5321211629259845,
+        "lst_c": 37.09637661445094,
+        "population": 229253.55834677748,
+        "lowinc_share": 35.70513965988298,
+        "poc_share": 78.61281295105898
+      },
+      {
+        "area": "Rest of the city",
+        "hexagons": 362,
+        "land_acres": 18745.676704545454,
+        "canopy_2019": 30.025440463444184,
+        "canopy_2024": 30.5296543660444,
+        "change_pts": 0.5042139026002168,
+        "heat_index_pm_f": 96.25999269702403,
+        "heat_rank": 0.45100289805416366,
+        "lst_c": 36.35390776642559,
+        "population": 384451.9012377006,
+        "lowinc_share": 23.98116085088178,
+        "poc_share": 37.544046637259285
+      },
+      {
+        "area": "All analysis hexagons",
+        "hexagons": 553,
+        "land_acres": 28682.241264921948,
+        "canopy_2019": 27.775828355161224,
+        "canopy_2024": 28.17664170915304,
+        "change_pts": 0.40081335399181484,
+        "heat_index_pm_f": 96.31600986494483,
+        "heat_rank": 0.4790202372775232,
+        "lst_c": 36.610348182289684,
+        "population": 613705.459584478,
+        "lowinc_share": 28.36072733178867,
+        "poc_share": 52.88554420308765
+      }
+    ],
+    "neighborhoods": [
+      {
+        "neighborhood": "Allston",
+        "hexagons": 21,
+        "canopy_2019": 15.657345701355005,
+        "canopy_2024": 16.169783746980244,
+        "change_pts": 0.5124380456252382,
+        "heat_index_pm_f": 96.17247226100953,
+        "lst_c": 39.62991685453604,
+        "population": 27032.84511584846
+      },
+      {
+        "neighborhood": "Back Bay",
+        "hexagons": 7,
+        "canopy_2019": 17.189861991321003,
+        "canopy_2024": 18.365540153978607,
+        "change_pts": 1.1756781626576043,
+        "heat_index_pm_f": 97.19269695510002,
+        "lst_c": 38.31437692522893,
+        "population": 17504.46157890987
+      },
+      {
+        "neighborhood": "Bay Village",
+        "hexagons": 1,
+        "canopy_2019": 12.261876351783748,
+        "canopy_2024": 13.008587226146947,
+        "change_pts": 0.7467108743631989,
+        "heat_index_pm_f": 97.7879337955,
+        "lst_c": 39.340957181459885,
+        "population": 3782.1012808056657
+      },
+      {
+        "neighborhood": "Beacon Hill",
+        "hexagons": 4,
+        "canopy_2019": 25.847877246447517,
+        "canopy_2024": 26.938039635030123,
+        "change_pts": 1.0901623885826055,
+        "heat_index_pm_f": 97.63920784795,
+        "lst_c": 36.593944246875594,
+        "population": 9737.069928277242
+      },
+      {
+        "neighborhood": "Brighton",
+        "hexagons": 40,
+        "canopy_2019": 26.815414999438698,
+        "canopy_2024": 26.73904830427509,
+        "change_pts": -0.07636669516360683,
+        "heat_index_pm_f": 95.37008639513252,
+        "lst_c": 37.84035569075535,
+        "population": 47860.99643339056
+      },
+      {
+        "neighborhood": "Charlestown",
+        "hexagons": 20,
+        "canopy_2019": 11.798425020404158,
+        "canopy_2024": 12.295624952452899,
+        "change_pts": 0.4971999320487406,
+        "heat_index_pm_f": 97.01593031165001,
+        "lst_c": 38.784967071330996,
+        "population": 16437.59943326319
+      },
+      {
+        "neighborhood": "Chinatown",
+        "hexagons": 2,
+        "canopy_2019": 4.288000235679407,
+        "canopy_2024": 5.138272617244367,
+        "change_pts": 0.8502723815649604,
+        "heat_index_pm_f": 99.1450290204,
+        "lst_c": 38.812469473371806,
+        "population": 5248.857563039612
+      },
+      {
+        "neighborhood": "Dorchester",
+        "hexagons": 86,
+        "canopy_2019": 21.39842294908861,
+        "canopy_2024": 21.357161495545608,
+        "change_pts": -0.041261453543000925,
+        "heat_index_pm_f": 96.23162360066047,
+        "lst_c": 37.47357385302048,
+        "population": 112826.71348375505
+      },
+      {
+        "neighborhood": "Downtown",
+        "hexagons": 7,
+        "canopy_2019": 8.103231369521668,
+        "canopy_2024": 9.353505378253208,
+        "change_pts": 1.250274008731541,
+        "heat_index_pm_f": 97.56223136764287,
+        "lst_c": 35.97852336466986,
+        "population": 8353.033777471166
+      },
+      {
+        "neighborhood": "East Boston",
+        "hexagons": 44,
+        "canopy_2019": 12.079888770935556,
+        "canopy_2024": 13.08630854023134,
+        "change_pts": 1.0064197692957837,
+        "heat_index_pm_f": 96.68032359245682,
+        "lst_c": 36.67465922408643,
+        "population": 39585.08488446584
+      },
+      {
+        "neighborhood": "Fenway",
+        "hexagons": 10,
+        "canopy_2019": 17.94186715841123,
+        "canopy_2024": 18.689471970268137,
+        "change_pts": 0.7476048118569061,
+        "heat_index_pm_f": 96.53207670193999,
+        "lst_c": 38.9684289046639,
+        "population": 33607.35741943424
+      },
+      {
+        "neighborhood": "Hyde Park",
+        "hexagons": 53,
+        "canopy_2019": 41.56452509671391,
+        "canopy_2024": 41.30117096509242,
+        "change_pts": -0.26335413162149024,
+        "heat_index_pm_f": 96.09873263038679,
+        "lst_c": 34.43103599157589,
+        "population": 30894.85453158919
+      },
+      {
+        "neighborhood": "Jamaica Plain",
+        "hexagons": 44,
+        "canopy_2019": 44.09421975562696,
+        "canopy_2024": 44.958400393915426,
+        "change_pts": 0.8641806382884667,
+        "heat_index_pm_f": 95.627970565825,
+        "lst_c": 34.10662373372492,
+        "population": 38773.200041485434
+      },
+      {
+        "neighborhood": "Longwood",
+        "hexagons": 4,
+        "canopy_2019": 20.711955126388816,
+        "canopy_2024": 21.391834838609434,
+        "change_pts": 0.6798797122206182,
+        "heat_index_pm_f": 95.71001720347499,
+        "lst_c": 38.04946642293906,
+        "population": 5223.885034103023
+      },
+      {
+        "neighborhood": "Mattapan",
+        "hexagons": 25,
+        "canopy_2019": 35.96904246969799,
+        "canopy_2024": 35.555453646615746,
+        "change_pts": -0.4135888230822431,
+        "heat_index_pm_f": 96.43180807844399,
+        "lst_c": 35.945950397764,
+        "population": 22132.82441027577
+      },
+      {
+        "neighborhood": "Mission Hill",
+        "hexagons": 8,
+        "canopy_2019": 25.837118849847368,
+        "canopy_2024": 27.168816810506506,
+        "change_pts": 1.3316979606591381,
+        "heat_index_pm_f": 95.9805718440625,
+        "lst_c": 38.93141739450523,
+        "population": 17038.27905542582
+      },
+      {
+        "neighborhood": "North End",
+        "hexagons": 3,
+        "canopy_2019": 9.30616929659779,
+        "canopy_2024": 9.911383867739566,
+        "change_pts": 0.6052145711417758,
+        "heat_index_pm_f": 97.00848985360001,
+        "lst_c": 39.24413428912073,
+        "population": 9235.791407639326
+      },
+      {
+        "neighborhood": "Roslindale",
+        "hexagons": 25,
+        "canopy_2019": 33.61783160951731,
+        "canopy_2024": 34.188325765756865,
+        "change_pts": 0.5704941562395547,
+        "heat_index_pm_f": 96.41521388385999,
+        "lst_c": 36.415978326253075,
+        "population": 26123.207186435164
+      },
+      {
+        "neighborhood": "Roxbury",
+        "hexagons": 34,
+        "canopy_2019": 30.28775731522698,
+        "canopy_2024": 30.770856299245875,
+        "change_pts": 0.48309898401889484,
+        "heat_index_pm_f": 96.4028520960294,
+        "lst_c": 37.432996389697706,
+        "population": 49460.07800524115
+      },
+      {
+        "neighborhood": "South Boston",
+        "hexagons": 27,
+        "canopy_2019": 9.997922102581912,
+        "canopy_2024": 10.472728124631832,
+        "change_pts": 0.4748060220499202,
+        "heat_index_pm_f": 97.20235982624074,
+        "lst_c": 39.0330959425104,
+        "population": 28454.214863094054
+      },
+      {
+        "neighborhood": "South Boston Waterfront",
+        "hexagons": 13,
+        "canopy_2019": 3.8773671624738615,
+        "canopy_2024": 5.159372831570925,
+        "change_pts": 1.2820056690970638,
+        "heat_index_pm_f": 97.54327988252308,
+        "lst_c": 37.00231367202048,
+        "population": 3571.3722023389223
+      },
+      {
+        "neighborhood": "South End",
+        "hexagons": 7,
+        "canopy_2019": 20.415411874482672,
+        "canopy_2024": 21.908446571766582,
+        "change_pts": 1.4930346972839104,
+        "heat_index_pm_f": 98.64096720092859,
+        "lst_c": 40.3456157725738,
+        "population": 24111.433174365076
+      },
+      {
+        "neighborhood": "West End",
+        "hexagons": 4,
+        "canopy_2019": 12.581738750933338,
+        "canopy_2024": 13.07884866266774,
+        "change_pts": 0.4971099117344018,
+        "heat_index_pm_f": 95.87406858679999,
+        "lst_c": 36.42676634346586,
+        "population": 6132.741610569756
+      },
+      {
+        "neighborhood": "West Roxbury",
+        "hexagons": 64,
+        "canopy_2019": 42.10237910701328,
+        "canopy_2024": 42.65300923988898,
+        "change_pts": 0.5506301328757033,
+        "heat_index_pm_f": 95.85874926987188,
+        "lst_c": 33.79303127381636,
+        "population": 30577.45716325446
+      }
+    ],
+    "chinatown": {
+      "in_file": true,
+      "acres": 76.32410297700493,
+      "assigned_hexes": [
+        "X-11",
+        "X-12"
+      ],
+      "overlaps": {
+        "X-11": {
+          "overlap_acres": 36.07918755755844,
+          "share_of_hex": 0.5840291675310877,
+          "assigned": "Chinatown"
+        },
+        "X-12": {
+          "overlap_acres": 24.221774356227897,
+          "share_of_hex": 0.4393044146978658,
+          "assigned": "Chinatown"
+        },
+        "W-11": {
+          "overlap_acres": 13.265927940531542,
+          "share_of_hex": 0.21474122274481106,
+          "assigned": "Bay Village"
+        },
+        "Y-11": {
+          "overlap_acres": 2.7143111703505145,
+          "share_of_hex": 0.060611029800191826,
+          "assigned": "Downtown"
+        },
+        "Y-10": {
+          "overlap_acres": 0.04290195233627771,
+          "share_of_hex": 0.0006944721653728571,
+          "assigned": "Downtown"
+        }
+      }
+    }
+  },
+  "c8": {
+    "heat_by_canopy": {
+      "C1 (0.0-13.0%)": {
+        "H5 (0.73-1.00)": 65,
+        "H4 (0.54-0.73)": 30,
+        "H3 (0.40-0.54)": 6,
+        "H2 (0.25-0.40)": 4,
+        "H1 (0.02-0.24)": 6,
+        "total": 111
+      },
+      "C2 (13.1-21.2%)": {
+        "H5 (0.73-1.00)": 30,
+        "H4 (0.54-0.73)": 42,
+        "H3 (0.40-0.54)": 26,
+        "H2 (0.25-0.40)": 9,
+        "H1 (0.02-0.24)": 3,
+        "total": 110
+      },
+      "C3 (21.3-28.8%)": {
+        "H5 (0.73-1.00)": 10,
+        "H4 (0.54-0.73)": 26,
+        "H3 (0.40-0.54)": 40,
+        "H2 (0.25-0.40)": 25,
+        "H1 (0.02-0.24)": 10,
+        "total": 111
+      },
+      "C4 (28.9-38.9%)": {
+        "H5 (0.73-1.00)": 6,
+        "H4 (0.54-0.73)": 11,
+        "H3 (0.40-0.54)": 34,
+        "H2 (0.25-0.40)": 44,
+        "H1 (0.02-0.24)": 15,
+        "total": 110
+      },
+      "C5 (38.9-96.4%)": {
+        "H5 (0.73-1.00)": 0,
+        "H4 (0.54-0.73)": 1,
+        "H3 (0.40-0.54)": 5,
+        "H2 (0.25-0.40)": 28,
+        "H1 (0.02-0.24)": 77,
+        "total": 111
+      },
+      "total": {
+        "H5 (0.73-1.00)": 111,
+        "H4 (0.54-0.73)": 110,
+        "H3 (0.40-0.54)": 111,
+        "H2 (0.25-0.40)": 110,
+        "H1 (0.02-0.24)": 111,
+        "total": 553
+      }
+    },
+    "percentiles": [
+      {
+        "percentile": 10,
+        "canopy_pct_2024": 7.394456029790001,
+        "canopy_chg_pts_1924": -1.4015560291359999
+      },
+      {
+        "percentile": 20,
+        "canopy_pct_2024": 13.03884098594,
+        "canopy_chg_pts_1924": -0.7041795649829998
+      },
+      {
+        "percentile": 25,
+        "canopy_pct_2024": 15.4799211701,
+        "canopy_chg_pts_1924": -0.423002910332
+      },
+      {
+        "percentile": 33,
+        "canopy_pct_2024": 18.440205182312,
+        "canopy_chg_pts_1924": -0.08173806394430402
+      },
+      {
+        "percentile": 50,
+        "canopy_pct_2024": 24.7413131473,
+        "canopy_chg_pts_1924": 0.460907033675
+      },
+      {
+        "percentile": 67,
+        "canopy_pct_2024": 31.613729473272002,
+        "canopy_chg_pts_1924": 1.0700255625968
+      },
+      {
+        "percentile": 75,
+        "canopy_pct_2024": 35.9975170282,
+        "canopy_chg_pts_1924": 1.37285433162
+      },
+      {
+        "percentile": 80,
+        "canopy_pct_2024": 38.93061018676,
+        "canopy_chg_pts_1924": 1.615362093392
+      },
+      {
+        "percentile": 90,
+        "canopy_pct_2024": 50.183181743700004,
+        "canopy_chg_pts_1924": 2.3484744819900003
+      }
+    ],
+    "corner_hot_low": 65,
+    "corner_detail": {
+      "neighborhoods": {
+        "East Boston": 14,
+        "South Boston": 12,
+        "South Boston Waterfront": 11,
+        "Charlestown": 8,
+        "Downtown": 4,
+        "Dorchester": 3,
+        "Allston": 3,
+        "North End": 3,
+        "Back Bay": 2,
+        "Chinatown": 2,
+        "Roxbury": 1,
+        "Bay Village": 1,
+        "South End": 1
+      },
+      "no_residential": 16,
+      "partial": 15,
+      "population": 54469.4114917523,
+      "median_lst_rank": 0.7651404616593874,
+      "in_priority_zone": 22
+    },
+    "heat_quintile_edges": {
+      "1": {
+        "min": 0.017054263565891473,
+        "max": 0.24496124031007752
+      },
+      "2": {
+        "min": 0.24702842377260983,
+        "max": 0.40310077519379844
+      },
+      "3": {
+        "min": 0.4041343669250646,
+        "max": 0.5354005167958656
+      },
+      "4": {
+        "min": 0.5359173126614988,
+        "max": 0.7286821705426356
+      },
+      "5": {
+        "min": 0.7302325581395349,
+        "max": 1.0
+      }
+    },
+    "canopy_quintile_edges": {
+      "1": {
+        "min": 0.0,
+        "max": 13.0085872261
+      },
+      "2": {
+        "min": 13.0842216257,
+        "max": 21.2141691056
+      },
+      "3": {
+        "min": 21.3080566026,
+        "max": 28.8332643154
+      },
+      "4": {
+        "min": 28.8560183869,
+        "max": 38.9076018217
+      },
+      "5": {
+        "min": 38.9459490968,
+        "max": 96.4330495308
+      }
+    }
+  }
+}

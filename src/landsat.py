@@ -32,6 +32,7 @@ EXPECTED_SCALE, EXPECTED_OFFSET = 0.00341802, 149.0
 MASK_BITS = {0: "fill", 1: "dilated cloud", 2: "cirrus", 3: "cloud", 4: "cloud shadow", 5: "snow", 7: "water"}
 MASK = sum(1 << b for b in MASK_BITS)  # 0b10111111 = 191
 MIN_VALID_PIXELS = 10
+MIN_SCENES_RECENT = 3  # lst_rank_recent and lst_c_recent need at least 3 valid scenes
 SOURCE = "Landsat 8/9 Collection 2 Level-2 ST_B10 + QA_PIXEL (Planetary Computer)"
 
 
@@ -111,13 +112,15 @@ def aggregate(long: pd.DataFrame, index: pd.Index) -> tuple[pd.DataFrame, dict]:
     d24 = [c for c in rank.columns if c.startswith("2024")]
     d25 = [c for c in rank.columns if c.startswith("2025")]
     out = pd.DataFrame(index=index)
+    n_scenes = rank.notna().sum(axis=1).astype(int)
+    enough = n_scenes >= MIN_SCENES_RECENT
     out["lst_rank_2024"] = rank[d24].median(axis=1, skipna=True)
     out["lst_rank_2025"] = rank[d25].median(axis=1, skipna=True)
-    out["lst_rank_recent"] = rank.median(axis=1, skipna=True)
-    out["lst_c_recent"] = temp.median(axis=1, skipna=True)
+    out["lst_rank_recent"] = rank.median(axis=1, skipna=True).where(enough)
+    out["lst_c_recent"] = temp.median(axis=1, skipna=True).where(enough)
     out["n_lst_scenes_2024"] = rank[d24].notna().sum(axis=1).astype(int)
     out["n_lst_scenes_2025"] = rank[d25].notna().sum(axis=1).astype(int)
-    out["n_lst_scenes"] = rank.notna().sum(axis=1).astype(int)
+    out["n_scenes"] = n_scenes
     n_pix = long.pivot(index="hex_id", columns="date", values="n_pixels").reindex(index)
     out["lst_pixels_per_scene"] = n_pix.max(axis=1).astype(int)
     rule = "Scenes with fewer than 10 valid pixels in the hexagon are skipped"
@@ -125,20 +128,23 @@ def aggregate(long: pd.DataFrame, index: pd.Index) -> tuple[pd.DataFrame, dict]:
              f"Median of per-scene percentile ranks over the 2024 scenes ({', '.join(d24)}). {rule}")
     describe("lst_rank_2025", "Median within-scene surface temperature rank, summer 2025 (1 = hottest)", "0 to 1", SOURCE,
              f"Median of per-scene percentile ranks over the 2025 scenes ({', '.join(d25)}). {rule}")
-    describe("lst_rank_recent", "Median within-scene surface temperature rank over all 6 scenes (1 = hottest)", "0 to 1",
-             SOURCE, f"Median of the 6 per-scene percentile ranks. {rule}")
+    describe("lst_rank_recent", "Median within-scene surface temperature rank over the 6 scenes (1 = hottest)", "0 to 1",
+             SOURCE, f"Median of the valid per-scene percentile ranks. {rule}. Missing if n_scenes < 3")
     describe("lst_c_recent", "Median land surface temperature over the 6 scenes (display only; dates differ)", "deg C",
-             SOURCE, "Median of per-scene hexagon means; DN x 0.00341802 + 149.0 - 273.15; QA-masked")
+             SOURCE, "Median of valid per-scene hexagon means; DN x 0.00341802 + 149.0 - 273.15; QA-masked. "
+             "Missing if n_scenes < 3")
     describe("n_lst_scenes_2024", "Number of 2024 scenes with a valid hexagon mean", "count 0 to 3", SOURCE, ">= 10 valid pixels")
     describe("n_lst_scenes_2025", "Number of 2025 scenes with a valid hexagon mean", "count 0 to 3", SOURCE, ">= 10 valid pixels")
-    describe("n_lst_scenes", "Number of scenes (of 6) with a valid hexagon mean", "count 0 to 6", SOURCE, ">= 10 valid pixels")
+    describe("n_scenes", "Number of Landsat scenes (of 6) with a valid hexagon mean", "count 0 to 6", SOURCE,
+             ">= 10 valid pixels after QA masking")
     describe("lst_pixels_per_scene", "Number of 30 m Landsat pixels whose center falls in the hexagon", "count", SOURCE,
              "Pixel-center rule; before cloud and water masking")
     corr = rank.rank().corr()
     off = corr.where(~np.eye(len(corr), dtype=bool)).stack()
     agg_diag = {
         "min_pairwise_spearman": float(off.min()), "max_pairwise_spearman": float(off.max()),
-        "n_scenes_dist": out["n_lst_scenes"].value_counts().sort_index().to_dict(),
+        "n_scenes_dist": out["n_scenes"].value_counts().sort_index().to_dict(),
+        "n_dropped_lt3": int(((n_scenes > 0) & ~enough).sum()),
     }
     return out, agg_diag
 

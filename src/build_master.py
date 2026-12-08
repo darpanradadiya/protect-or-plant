@@ -1,14 +1,15 @@
-"""Build the master hexagon table (Step 2).
+"""Build the master hexagon table (Step 2, with the Step 3 decisions applied).
 
 Runs every cleaning step and writes:
 - data/processed/hex_master.gpkg          (EPSG:2249, layer hex_master)
 - data/processed/hex_master.csv           (no geometry)
 - data/processed/hex_master_4326.geojson  (EPSG:4326, for the dashboard)
 - data/interim/landsat_by_scene.csv       (per-scene Landsat values per hexagon)
+- data/interim/master_diagnostics.json  (numbers used by the reports)
 - reports/field_map.md, reports/hex_master_dictionary.md, reports/step2_cleaning_report.md
 
 The run stops with an error if any check fails (682 rows, unique hex_id, ranks and shares
-between 0 and 1, no negative areas, metadata for every column).
+between 0 and 1, no negative areas, metadata for every column, analysis set rules).
 
 Run from the project root:
     .venv/bin/python src/build_master.py
@@ -34,16 +35,18 @@ from src.meta import COLUMNS  # noqa: E402
 OUT_GPKG = PROCESSED / "hex_master.gpkg"
 OUT_CSV = PROCESSED / "hex_master.csv"
 OUT_GEOJSON = PROCESSED / "hex_master_4326.geojson"
-DIAG_JSON = INTERIM / "step2_diagnostics.json"
+DIAG_JSON = INTERIM / "master_diagnostics.json"
+OLD_DIAG_JSON = INTERIM / "step2_diagnostics.json"  # Step 2 name, removed on rebuild
 
 COLUMN_ORDER = [
     # identity and quality
     "hex_id", "neighborhood", "neighborhood_share", "hex_area_sqft", "hex_area_ac", "land_sqft_2024", "land_ac_2024",
-    "land_share", "flag_tiny", "flag_partial", "flag_water", "flag_heat_missing", "flag_no_residential",
+    "land_share", "in_analysis", "exclusion_reason", "special_area", "airport_share",
+    "flag_tiny", "flag_partial", "flag_water", "flag_heat_missing", "flag_no_residential",
     # heat
-    "heat_rank_2019", "n_heat_periods", "heat_rank_am", "heat_rank_pm", "heat_rank_ev",
+    "heat_rank_2019", "heat_rank_2019_air", "n_heat_periods", "heat_rank_am", "heat_rank_pm", "heat_rank_ev",
     # satellite
-    "lst_rank_recent", "lst_rank_2024", "lst_rank_2025", "lst_c_recent", "n_lst_scenes", "n_lst_scenes_2024",
+    "lst_rank_recent", "lst_rank_2024", "lst_rank_2025", "lst_c_recent", "n_scenes", "n_lst_scenes_2024",
     "n_lst_scenes_2025", "lst_pixels_per_scene",
 ]
 GROUP_PREFIXES = [
@@ -53,7 +56,7 @@ GROUP_PREFIXES = [
     "canopy_pct_2014", "canopy_pct_2019", "canopy_chg_pts_1419", "canopy_chg_rel_1419", "canopy_sqft_2014",
     "canopy_sqft_2019", "canopy_gain_sqft_1419", "canopy_loss_sqft_1419", "canopy_nochange_sqft_1419",
     "canopy_chg_sqft_1419", "land_sqft_2019",
-    "lc_", "heat_am", "heat_pm", "heat_ev", "svi_", "res_", "in_priority_zone", "pz_", "city_land_share",
+    "lc_", "heat_am", "heat_pm", "heat_ev", "svi_", "children_", "res_", "in_priority_zone", "pz_", "city_land_share",
     "open_space_share",
 ]
 
@@ -102,7 +105,7 @@ def validate(master: gpd.GeoDataFrame) -> list[str]:
     rank_cols = [c for c in master.columns if "rank" in c]
     bad = [c for c in rank_cols if not master[c].dropna().between(0, 1).all()]
     check(not bad, f"all {len(rank_cols)} rank columns are between 0 and 1" + (f" (bad: {bad})" if bad else ""))
-    share_cols = [c for c in master.columns if c.endswith("_share") or c.endswith("share_land")]
+    share_cols = [c for c in master.columns if "_share" in c or c.endswith("share_land")]
     share_cols = [c for c in share_cols if c != "land_share"]
     bad = [c for c in share_cols if not master[c].dropna().between(0, 1).all()]
     check(not bad, f"all {len(share_cols)} share columns are between 0 and 1" + (f" (bad: {bad})" if bad else ""))
@@ -111,7 +114,7 @@ def validate(master: gpd.GeoDataFrame) -> list[str]:
     area_cols = [c for c in master.columns if ("_sqft" in c or c.endswith("_ac") or "_ac_" in c) and "_chg_" not in c]
     bad = [c for c in area_cols if (master[c].dropna() < 0).any()]
     check(not bad, f"no negative values in {len(area_cols)} area columns" + (f" (bad: {bad})" if bad else ""))
-    count_cols = [c for c in master.columns if c.startswith("svi_") and c.endswith("_n")]
+    count_cols = [c for c in master.columns if (c.startswith("svi_") and c.endswith("_n")) or c == "children_n_u18"]
     bad = [c for c in count_cols if (master[c] < 0).any()]
     check(not bad, "no negative population counts")
     missing_meta = [c for c in master.columns if c != "geometry" and c not in COLUMNS]
@@ -121,6 +124,24 @@ def validate(master: gpd.GeoDataFrame) -> list[str]:
     check(not (master["flag_tiny"] & master["flag_partial"]).any(), "flag_tiny and flag_partial never overlap")
     check(bool((master["flag_heat_missing"] == master["heat_rank_2019"].isna()).all()),
           "flag_heat_missing matches missing heat_rank_2019")
+    check(bool((master["heat_rank_2019"].isna() == master["heat_rank_2019_air"].isna()).all()),
+          "heat_rank_2019_air is missing for the same hexagons as heat_rank_2019")
+    check(not [c for c in master.columns if "lep" in c.lower()], "no LEP column in the master table")
+    check(bool(master["special_area"].isin(["", "airport", "harbor_islands"]).all()),
+          "special_area is airport, harbor_islands or blank")
+    check(bool((master["in_analysis"] == master["exclusion_reason"].eq("")).all()),
+          "in_analysis is True exactly when exclusion_reason is blank")
+    ok_reason = master["exclusion_reason"].str.split(";").explode().isin(["", *context.EXCLUSION_ORDER]).all()
+    check(bool(ok_reason), "exclusion_reason holds only tiny, water, airport, harbor_islands, heat_missing")
+    ins = master[master["in_analysis"]]
+    check(bool(ins["heat_rank_2019"].notna().all() and not ins["flag_tiny"].any()
+               and ins["special_area"].eq("").all()), "in_analysis hexagons have heat and are not tiny or special")
+    few = master["n_scenes"] < landsat.MIN_SCENES_RECENT
+    check(bool((master["lst_rank_recent"].isna() == few).all() and (master["lst_c_recent"].isna() == few).all()),
+          "lst_rank_recent and lst_c_recent are missing exactly when n_scenes < 3")
+    pz_flags = [c for c in master.columns if c.startswith("pz_") and not c.endswith("_share")]
+    check(all((master[c] == (master[f"{c}_share"] >= context.PZ_CUTOFF)).all() for c in pz_flags),
+          "priority zone yes/no columns use the 0.5 cutoff")
     if errors:
         raise RuntimeError("Master table checks FAILED:\n  - " + "\n  - ".join(errors))
     return passed
@@ -149,7 +170,8 @@ def main() -> None:
     print("5. Neighborhood, priority zones, land context")
     nb, diag["neighborhood"] = context.neighborhood(base)
     pz, diag["priority_zones"] = context.priority_zones(base)
-    parts = [lst, svi, nb, pz]
+    sa, diag["special_area"] = context.special_area(base, nb)
+    parts = [lst, svi, nb, pz, sa]
     try:
         land, diag["land_context"] = context.land_context(base)
         parts.append(land)
@@ -158,6 +180,8 @@ def main() -> None:
         diag["land_context"] = {"skipped": str(e)}
 
     master = pd.concat([base] + parts, axis=1)
+    ex, diag["analysis_set"] = context.analysis_set(master)
+    master = pd.concat([master, ex], axis=1)
     master.index.name = "hex_id"
     master = master.reset_index()
     master = gpd.GeoDataFrame(master[order_columns(master)], geometry=master.geometry, crs=clean_hex.CRS)
@@ -174,6 +198,8 @@ def main() -> None:
         OUT_GEOJSON.unlink()
     master.to_crs(4326).to_file(OUT_GEOJSON, driver="GeoJSON")
     DIAG_JSON.write_text(json.dumps(diag, indent=2, default=str), encoding="utf-8")
+    if OLD_DIAG_JSON.exists():
+        OLD_DIAG_JSON.unlink()
     reporting.write_all(master, field_results, diag)
     for p in [OUT_GPKG, OUT_CSV, OUT_GEOJSON]:
         print(f"   {p.relative_to(ROOT)} ({p.stat().st_size / 1e6:.2f} MB)")

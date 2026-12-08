@@ -1,4 +1,4 @@
-"""Write the Step 2 reports: field map, master table dictionary, cleaning report.
+"""Write the master table reports: field map, dictionary, cleaning report (Step 2, updated in Step 3).
 
 Plain language, short sentences, no em dashes.
 """
@@ -18,8 +18,6 @@ FIELD_MAP = REPORTS / "field_map.md"
 DICTIONARY = REPORTS / "hex_master_dictionary.md"
 CLEANING = REPORTS / "step2_cleaning_report.md"
 
-# Approximate box around Logan Airport (EPSG:4326), used only to describe no-canopy hexagons
-LOGAN_BOX = (-71.036, 42.345, -70.985, 42.385)
 
 
 def md_table(df: pd.DataFrame) -> str:
@@ -41,10 +39,9 @@ def md_table(df: pd.DataFrame) -> str:
 SVI_SHORT = {
     "POP100_RE": "Total population (2010 Census count)",
     "OlderAdult": "Older adults, 65 and over",
-    "TotChild": "Children (labeled under 5; see surprise 3)",
+    "TotChild": "Children under 18 (labeled under 5 in the source; see surprise 3)",
     "Low_to_No": "Below 150 percent of the poverty level",
     "POC2": "People of color",
-    "LEP": "Limited English proficiency (see surprise 4)",
     "TotDis": "People with a disability",
 }
 
@@ -137,8 +134,11 @@ def write_dictionary(master: gpd.GeoDataFrame) -> None:
 MISSING_REASON = [
     ("heat_rank_", "Heat value was 0 (missing) in the source"),
     ("heat_", "Heat value was 0 (missing) in the source"),
-    ("lst_", "No scene had 10 or more valid Landsat pixels in the hexagon"),
-    ("svi_", "No residential land, so no rate can be assigned"),
+    ("lst_rank_recent", "Fewer than 3 scenes had 10 or more valid Landsat pixels in the hexagon"),
+    ("lst_c_recent", "Fewer than 3 scenes had 10 or more valid Landsat pixels in the hexagon"),
+    ("lst_", "No scene in that year had 10 or more valid Landsat pixels in the hexagon"),
+    ("svi_", "No residential or mixed use land, so no rate can be assigned"),
+    ("children_", "No residential or mixed use land, so no rate can be assigned"),
     ("canopy_chg_rel_", "Start canopy is 0, so relative change is undefined"),
     ("canopy_pct_", "Land area is 0"),
     ("canopy_chg_pts_", "Land area is 0"),
@@ -166,13 +166,11 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
                              "rule": [COLUMNS[c]["rule"] for c in flags]})
 
     # No-canopy hexagons
-    cent = m.geometry.centroid.to_crs(4326)
-    in_logan = (cent.x.between(LOGAN_BOX[0], LOGAN_BOX[2]) & cent.y.between(LOGAN_BOX[1], LOGAN_BOX[3]))
     nc = m["canopy_sqft_2024"] == 0
     nc_cat = pd.Series("other", index=m.index)
     nc_cat[nc & m["flag_water"]] = "mostly water (flag_water)"
     nc_cat[nc & m["flag_tiny"] & ~m["flag_water"]] = "tiny land sliver at the city edge (flag_tiny, not water)"
-    nc_cat[nc & ~m["flag_tiny"] & in_logan & (m["neighborhood"] == "East Boston")] = "Logan Airport (East Boston, by location)"
+    nc_cat[nc & ~m["flag_tiny"] & m["special_area"].eq("airport")] = "Logan Airport (special_area = airport)"
     nc_tbl = nc_cat[nc].value_counts().rename_axis("group").reset_index(name="hexagons")
     nc19 = int((m["canopy_sqft_2019"] == 0).sum())
     other_ids = [f"{i} ({m.at[i, 'neighborhood']}, {m.at[i, 'lc_impervious_pct_2024']:.0f}% impervious, "
@@ -188,16 +186,17 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
     sc_tbl = sc.assign(share_valid=sc.share_valid.map(pct), share_water=sc.share_water.map(pct),
                        share_cloud_or_shadow=sc.share_cloud_or_shadow.map(pct), median_c=sc.median_c.round(1))
     cover = pd.Series(ld["n_scenes_dist"]).rename_axis("scenes with a value").reset_index(name="hexagons")
-    lst_cross = pd.crosstab(m["n_lst_scenes"],
+    lst_cross = pd.crosstab(m["n_scenes"],
                             np.select([m["flag_tiny"], m["flag_partial"]], ["tiny", "partial"], "land_share >= 0.5"))
-    lst_cross = lst_cross.reset_index().rename(columns={"n_lst_scenes": "scenes with a value"})
+    lst_cross = lst_cross.reset_index().rename(columns={"n_scenes": "scenes with a value"})
     # Equity
     ed = diag["equity"]
     from src.equity import SVI_FIELDS
     svi_tbl = pd.DataFrame([
-        {"source field": f, "count column": f"svi_{s}_n", "share column": "" if f == "POP100_RE" else f"svi_{s}_share",
-         "meaning": SVI_SHORT[f], "citywide share of POP100_RE": "" if f == "POP100_RE" else pct(ed["city_shares"][f])}
-        for f, (s, mean) in SVI_FIELDS.items()])
+        {"source field": f, "count column": ncol, "share column": scol or "",
+         "meaning": SVI_SHORT[f], "citywide share of POP100_RE": "" if scol is None else pct(ed["city_shares"][f])}
+        for f, (ncol, scol, _) in SVI_FIELDS.items()])
+    s2 = ed["step2_residential_only"]
     lost = pd.DataFrame(ed["tracts_pop_no_res"])
     lu_tbl = pd.Series(ed["lu_class_acres"]).rename_axis("LU_General value in file").reset_index(name="acres")
     lu_tbl["used as residential"] = lu_tbl["LU_General value in file"].isin(ed["res_classes"]).map({True: "yes", False: "no"})
@@ -209,7 +208,8 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
     # Priority zones
     pzd = diag["priority_zones"]
     pz_tbl = pd.DataFrame([{"indicator": f"pz_{k}", "layer acres": round(v["acres"]), "any overlap": v["n_any"],
-                            ">= 1% (used)": v["n_ge_1pct"], ">= 50%": v["n_ge_50pct"]} for k, v in pzd["layers"].items()])
+                            ">= 1% (Step 2)": v["n_ge_1pct"], ">= 50% (used)": v["n_ge_50pct"]}
+                           for k, v in pzd["layers"].items()])
     # Land context
     lc = diag.get("land_context", {})
     # Missing values
@@ -222,7 +222,7 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
     undef = diag.get("undefined_set_missing", {})
 
     out = [
-        "# Step 2 cleaning report",
+        "# Cleaning report (Step 2, updated with the Step 3 decisions)",
         "",
         f"Generated by `src/build_master.py` on {date.today().isoformat()}.",
         "",
@@ -235,7 +235,8 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "priority zones and their four indicator layers, City Land Audit (Public), and the 2024 open space layer.",
         f"- The ArcGIS Hub copies of the two 2014-2019 hexagon layers hold exactly the same values as the zip files "
         f"(largest difference {max(v['max_abs_diff'] for v in diag['hub_check'].values()):g}). They are a check only.",
-        "- Parcels 2025 and the FY2026 Property Assessment were not used.",
+        "- Parcels 2025 and the FY2026 Property Assessment were used for one thing only: building the Logan Airport "
+        "area from parcels owned by the Massachusetts Port Authority.",
         "",
         "Checks that passed (the build stops if any fails):",
         "",
@@ -258,10 +259,9 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "",
         md_table(nc_tbl),
         f"Other no-canopy hexagons: {'; '.join(other_ids) if other_ids else 'none'}.",
-        "The airport hexagons are runways and pavement (counted as road in the land cover), with no residential land. "
-        "They will look hot and treeless in every later ranking. A few more airport hexagons have a little canopy and are "
-        "not in this count. The airport group was identified by location (East Boston, inside a box around Logan) and "
-        "checked by hand.",
+        "The airport hexagons are runways and pavement (counted as road in the land cover). "
+        "They would look hot and treeless in every ranking, so they are left out of the analysis (see Step 3 changes). "
+        "Some airport hexagons have a little canopy and are not in this count.",
         "",
         "## Heat (July 2019, Heat Watch)",
         "",
@@ -271,7 +271,8 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         f"So every hexagon has either 3 valid periods or none ({hd['n_periods_counts'].get(3, 0)} have 3, "
         f"{hd['n_periods_counts'].get(0, 0)} have none).",
         f"- heat_rank_2019 uses the **heat index**, because the product is the HEX Mean Heat Index. "
-        f"A version built from air temperature has a rank correlation of {hd['spearman_hi_vs_temp']:.2f} with it.",
+        f"`heat_rank_2019_air` is built the same way from air temperature, as a sensitivity test for Step 4. "
+        f"The two have a rank correlation of {hd['spearman_hi_vs_temp']:.2f}.",
         f"- Missing heat by neighborhood: {', '.join(f'{k} {v}' for k, v in heat_nb.items())}. "
         f"Of the {len(heat_flags)} hexagons, {int(heat_flags.flag_tiny.sum())} are tiny and "
         f"{int(heat_flags.flag_partial.sum())} are partial.",
@@ -283,6 +284,8 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "- Dropped: any pixel with bit 0, 1, 2, 3, 4, 5 or 7 set, plus ST nodata (0). Celsius = DN x 0.00341802 + 149.0 - 273.15.",
         "- A 30 m pixel belongs to the hexagon that contains its center. A full hexagon holds about 278 pixels.",
         "- A scene value needs at least 10 valid pixels. Ranks are computed within each scene, then the median is taken.",
+        f"- `lst_rank_recent` and `lst_c_recent` need at least 3 valid scenes (`n_scenes`). "
+        f"Hexagons with 1 or 2 scenes are set to missing ({ld['n_dropped_lt3']} hexagons).",
         "",
         md_table(sc_tbl[["scene_id", "date", "share_valid", "share_water", "share_cloud_or_shadow", "hexes_with_value", "median_c"]]),
         "Coverage per hexagon:",
@@ -297,8 +300,9 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "",
         "- Weight: residential land from `ParcelsFY24_LandUse` in the 2019-2024 zip. The file has one dissolved polygon per "
         "value of `LU_General`. There are no raw assessor codes in the file.",
-        f"- Residential codes: the file value `Residential` is used. The data dictionary says it groups assessor codes "
-        f"{ed['res_codes_dictionary']}. `Mixed Use` (code RC) is not used.",
+        f"- Residential codes: the file values {' and '.join(f'`{c}`' for c in ed['res_classes'])} are used. "
+        f"The data dictionary says `Residential` groups assessor codes {ed['res_codes_dictionary']['Residential']} and "
+        f"`Mixed Use` is code {ed['res_codes_dictionary']['Mixed Use']}. Mixed Use was added in Step 3.",
         "",
         md_table(lu_tbl),
         "Fields used (all are counts per 2010 census tract; the shares use POP100_RE as the denominator):",
@@ -306,13 +310,15 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         md_table(svi_tbl),
         f"- Population check: tracts hold {ed['tract_pop_total']:,.0f} people. Hexagons hold {ed['hex_pop_total']:,.0f}. "
         f"The gap of {ed['pop_lost_no_res']:,.0f} people ({pct(ed['pop_lost_no_res'] / ed['tract_pop_total'])}) sits in "
-        f"{len(lost)} tracts that have people but no Residential land in the FY2024 file:",
+        f"{len(lost)} tracts that have people but no residential or mixed use land in the FY2024 file. "
+        "These people are left out on purpose (Step 3 decision); the count is kept for the report:",
         "",
         md_table(lost),
-        f"- {ed['n_no_res']} hexagons have no residential land ({int((no_res.flag_tiny).sum())} of them are tiny). "
-        "They get population 0 and missing shares.",
-        f"- If Mixed Use land were added, {ed['n_no_res_but_mixed']} of those hexagons would gain residents: "
-        f"{', '.join(ed['flip_ids'])}.",
+        f"- {ed['n_no_res']} hexagons have no residential or mixed use land ({int((no_res.flag_tiny).sum())} of them "
+        "are tiny). They get population 0 and missing shares.",
+        f"- Effect of adding Mixed Use: hexagons with no residential land went from {s2['n_no_res']} to {ed['n_no_res']}. "
+        f"Unplaced people went from {s2['pop_lost']:,.0f} ({s2['n_tracts_lost']} tracts) to {ed['pop_lost_no_res']:,.0f} "
+        f"({len(lost)} tracts). Hexagons that gained residents: {', '.join(ed['hexes_gaining_residents']) or 'none'}.",
         "- Hexagon shares are residential-area-weighted means of tract shares, as specified. They are not the same as "
         "count / population inside the hexagon.",
         "",
@@ -330,8 +336,8 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         f"{pzd['n_in_zone']} are at least half inside (`in_priority_zone`).",
         "- The zone layer and the environmental justice layer had invalid geometry. Both were repaired with make_valid "
         "before the overlay.",
-        "- Indicator columns are yes when the layer covers at least 1 percent of the hexagon. Smaller overlaps are "
-        "boundary slivers. The share columns (`pz_*_share`) are kept so another cutoff can be used later.",
+        "- Indicator columns are yes when the layer covers at least half of the hexagon (Step 3 decision; Step 2 used "
+        "1 percent). The share columns (`pz_*_share`) are kept so another cutoff can be used later.",
         "- `pz_heat_hours` comes from the 2022 Heat Resilience Plan model by Klimaat. That is not the Heat Watch data "
         "behind heat_rank_2019. Do not mix them.",
         "",
@@ -358,6 +364,9 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
             "",
         ]
     out += [
+        "## Step 3 changes and the analysis set",
+        "",
+    ] + step3_section(m, diag) + [
         "## Missing values per column",
         "",
         f"{n_cols - len(miss) - len(twins)} columns have no missing values. Acre twins have the same gaps as their "
@@ -375,11 +384,12 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "The rest are edge slivers and Logan Airport.",
         f"3. `TotChild` is documented as children under 5, but it equals {pct(ed['city_shares']['TotChild'])} of the "
         "population citywide. Boston's under-5 share is about 5 percent and its under-18 share is about 17 percent. "
-        "The field looks like children under 18.",
+        "The field looks like children under 18, so it is stored as `children_share_u18`.",
         f"4. `LEP` equals {pct(ed['city_shares']['LEP'])} of the population citywide. That is about twice the usual share "
-        "of people who speak English less than very well in Boston. It may count everyone who speaks another language at home.",
+        "of people who speak English less than very well in Boston. It may count everyone who speaks another language at "
+        "home. It was dropped from the master table in Step 3.",
         "5. The social vulnerability data is old: 2008-2012 ACS on 2010 census tracts.",
-        f"6. {ed['n_no_res']} hexagons ({pct(ed['n_no_res'] / len(m))}) have no residential land in the FY2024 file. "
+        f"6. {ed['n_no_res']} hexagons ({pct(ed['n_no_res'] / len(m))}) have no residential or mixed use land in the FY2024 file. "
         f"{ed['pop_lost_no_res']:,.0f} people in {len(lost)} tracts cannot be placed.",
         f"7. {nd['counts'].get('Harbor Islands', 0)} hexagons are assigned to Harbor Islands, mostly small island and water pieces.",
         f"8. Heat index and air temperature ranks agree less than expected (rank correlation {hd['spearman_hi_vs_temp']:.2f}).",
@@ -388,6 +398,61 @@ def write_cleaning_report(master: gpd.GeoDataFrame, fr: pd.DataFrame, diag: dict
         "",
     ]
     CLEANING.write_text("\n".join(out), encoding="utf-8")
+
+
+def step3_section(m: pd.DataFrame, diag: dict) -> list[str]:
+    sa, an, ed, hd = diag["special_area"], diag["analysis_set"], diag["equity"], diag["heat"]
+    s2 = ed["step2_residential_only"]
+    air = pd.DataFrame(sa["airport_hexes_detail"])
+    air = air.assign(land_acres=(air["land_sqft_2024"] / 43_560).round(1))[
+        ["hex_id", "airport_share", "land_acres", "canopy_pct_2024"]]
+    reasons = pd.Series(an["by_reason_any"]).rename_axis("reason").reset_index(name="hexagons (any)")
+    reasons["hexagons (only reason)"] = reasons["reason"].map(an["by_reason_only"])
+    combos = pd.Series(an["combinations"]).rename_axis("exclusion_reason").reset_index(name="hexagons")
+    left = pd.DataFrame([{"street": k, "acres": v} for k, v in sa["left_out_by_street"].items()])
+    return [
+        "1. `heat_rank_2019` keeps the heat index. `heat_rank_2019_air` was added from air temperature, built the same "
+        f"way (rank correlation with heat_rank_2019: {hd['spearman_hi_vs_temp']:.2f}). It is for a Step 4 sensitivity test.",
+        "2. LEP was dropped. TotChild is stored as `children_n_u18` and `children_share_u18`. The source dictionary says "
+        "under 5, but the 17 percent share matches under 18.",
+        f"3. Unplaced people are left out: {ed['pop_lost_no_res']:,.0f} people in tracts with no residential or mixed use land.",
+        f"4. Mixed Use was added to the residential weight. Unplaced people: {s2['pop_lost']:,.0f} before, "
+        f"{ed['pop_lost_no_res']:,.0f} after. Hexagons with no residential land (`flag_no_residential`): {s2['n_no_res']} "
+        f"before, {ed['n_no_res']} after.",
+        "5. Priority zone indicators keep their overlap shares. The yes/no cutoff is now 0.5.",
+        "6. Landsat: `n_scenes` counts valid scenes. `lst_rank_recent` and `lst_c_recent` need at least 3 scenes.",
+        "7. `special_area` labels the airport and the Harbor Islands.",
+        "8. City land rule unchanged: the 11 records with a city agency but a non-city owner are still dropped.",
+        "9. `exclusion_reason` and `in_analysis` define the analysis set. `flag_partial` hexagons stay in.",
+        "",
+        "### Logan Airport area",
+        "",
+        f"- Built from parcels, not a drawn box. The FY2026 Property Assessment has {sa['massport_rows_all']} rows owned "
+        f"by the Massachusetts Port Authority ({', '.join(f'{k} {v}' for k, v in sa['massport_rows_by_city'].items())}).",
+        f"- The {sa['massport_rows_east_boston']} East Boston rows were joined to Parcels 2025 polygons (GIS_ID = MAP_PAR_ID). "
+        f"Parcels closer than 5 ft were merged into connected groups ({sa['n_groups']} groups).",
+        f"- The airport is the group holding the large airfield parcel 0104126000: {sa['airport_parcel_ids']} parcels, "
+        f"{sa['airport_acres']:,.0f} acres. Other Massport land was left out ({sa['left_out_acres']:.0f} acres in East "
+        "Boston, mostly the Marginal Street waterfront, plus all South Boston, Charlestown and downtown port land, "
+        "including Conley Terminal).",
+        "",
+        md_table(left),
+        f"- A hexagon is `airport` when the airport covers at least half of its 2024 land. "
+        f"**{sa['n_airport']} hexagons**, all in East Boston. Using the full hexagon area as the denominator gives the "
+        f"same {sa['share_over_hex_area']}. Near misses (airport share 0.1 to 0.5): "
+        f"{', '.join(f'{k} {v:.2f}' for k, v in sa['near_airport_hexes'].items()) or 'none'}.",
+        "",
+        md_table(air),
+        f"- `harbor_islands`: {sa['n_harbor_islands']} hexagons whose neighborhood is Harbor Islands.",
+        "",
+        "### Analysis set",
+        "",
+        f"**{an['n_in_analysis']} hexagons are in the analysis** and {an['n_excluded']} are left out. "
+        f"{an['partial_in_analysis']} partial hexagons stay in.",
+        "",
+        md_table(reasons),
+        md_table(combos),
+    ]
 
 
 def write_all(master: gpd.GeoDataFrame, field_results: pd.DataFrame, diag: dict) -> None:

@@ -15,7 +15,7 @@ Four slides per theme: title (group, course, sponsor, date, QR code to the live 
 Writes, in submissions/14.2_Final_Presentation_to_Sponsor/ (not tracked):
 - theme_samples.pptx   the eight slides, A1 to A4 then B1 to B4
 - theme_samples.pdf    the renders, Theme A and Theme B side by side: an overview page, then one page per slide
-Copies of the renders go to reports/figures/step10/ for the review PDF.
+Copies of the renders and of the PDF pages go to reports/figures/step10/ for the review PDF.
 """
 
 from __future__ import annotations
@@ -325,6 +325,9 @@ def compose(paths: list[Path]) -> Path:
             pg.paste(img, (x, y))
         pages.append(pg)
     pages[0].save(PDF, save_all=True, append_images=pages[1:], resolution=300)
+    for i, pg in enumerate(pages):  # smaller copies for the review PDF
+        name = "theme_overview" if i == 0 else f"theme_pair_{i}"
+        pg.resize((PW // 2, PH // 2)).save(SHOTS / f"{name}.png")
     return PDF
 
 

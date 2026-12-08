@@ -94,13 +94,19 @@ with left:
     def num(x, fmt: str) -> str:
         return "" if pd.isna(x) else fmt.format(x)
 
+    def signed_acres(x) -> str:
+        """Net gain (+) or loss (-) in acres. Two decimals when one would round to 0.0."""
+        if pd.isna(x):
+            return ""
+        return f"{x:+.1f} acres" if round(abs(x), 1) > 0 else f"{x:+.2f} acres"
+
     values = pd.DataFrame([
         row("Tree cover 2014", num(r["canopy_pct_2014"], "{:.1f}%")),
         row("Tree cover 2019", num(r["canopy_pct_2019_1924"], "{:.1f}%")),
         row("Tree cover 2024", num(r["canopy_pct_2024"], "{:.1f}%")),
         row("Change 2014 to 2019", num(r["canopy_chg_pts_1419"], "{:+.2f} points")),
         row("Change 2019 to 2024", num(r["canopy_chg_pts_1924"], "{:+.2f} points")),
-        row("Net tree cover lost 2019 to 2024", num(r["acres_lost"], "{:.2f} acres")),
+        row("Net tree cover change 2019 to 2024", signed_acres(r["canopy_chg_sqft_1924"] / dc.SQFT_PER_ACRE)),
         row("Air temperature, July 2019, 6 am / 3 pm / 7 pm",
             " / ".join(num(r[c], "{:.1f} F") for c in ["heat_am_temp_f_2019", "heat_pm_temp_f_2019",
                                                          "heat_ev_temp_f_2019"])),

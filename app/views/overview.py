@@ -35,9 +35,9 @@ c[0].metric("Hexagons screened", f"{len(a)}",
 c[1].metric("Protect list", f"{len(protect)}", help="Leafy hexagons that lost tree cover from 2019 to 2024.")
 c[2].metric("Plant list", f"{len(plant)}", help="Hot hexagons with few trees.")
 residents = protect["svi_pop_n"].fillna(0).sum() + plant["svi_pop_n"].fillna(0).sum()
-c[3].metric("Residents in listed hexagons", f"{residents:,.0f}",
+c[3].metric("Residents covered", f"{residents:,.0f}",
             help="People living in protect or plant hexagons, spread by residential land area.")
-c[4].metric("Plant list inside the priority zone", f"{plant['in_priority_zone'].mean():.0%}",
+c[4].metric("Plant list in priority zone", f"{plant['in_priority_zone'].mean():.0%}",
             help=f"Share of plant hexagons at least half inside the Urban Forest Plan priority zone. "
                  f"For all screened hexagons it is {a['in_priority_zone'].mean():.0%}.")
 

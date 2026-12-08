@@ -25,7 +25,7 @@ from matplotlib.colors import to_hex  # noqa: E402
 from src import plot_style as ps  # noqa: E402
 from src.common import FOCUS_NEIGHBORHOODS  # noqa: E402
 from src.rules import BASELINE, FIELD_CHECK, Rules  # noqa: E402
-from src.scoring import build_lists, explain_hexagon, heat_words, list_ids, sat_words  # noqa: E402
+from src.scoring import SQFT_PER_ACRE, build_lists, explain_hexagon, heat_words, list_ids, sat_words  # noqa: E402
 
 DATA = ROOT / "data"
 SCORED = DATA / "processed" / "hex_scored.csv"
@@ -37,8 +37,8 @@ HEX_ACRES = 62  # full hexagon: 61.78 acres (25 hectares)
 HEX_WORDS = "A hexagon is a 62-acre tile. Boston is split into 682 of them."
 MAP_STYLE = "carto-positron"  # free, no token
 
-__all__ = ["BASELINE", "FIELD_CHECK", "FOCUS_NEIGHBORHOODS", "Rules", "build_lists", "explain_hexagon", "heat_words",
-           "list_ids", "sat_words", "ps"]
+__all__ = ["BASELINE", "FIELD_CHECK", "FOCUS_NEIGHBORHOODS", "Rules", "SQFT_PER_ACRE", "build_lists", "explain_hexagon",
+           "heat_words", "list_ids", "sat_words", "ps"]
 
 C = ps.LIST_COLOR
 TIER_COLORS = {("protect", "A"): C["protect_dark"], ("protect", "B"): C["protect_light"],
@@ -198,6 +198,10 @@ def new_map(height: int = 620, center: dict | None = None, zoom: float | None = 
     fig = go.Figure()
     fig.update_layout(
         map={"style": MAP_STYLE, "center": center, "zoom": zoom}, showlegend=legend,
+        # Legend-only markers (see add_category) sit on a hidden, tiny cartesian subplot so they never block the map.
+        xaxis={"visible": False, "domain": [0, 0.001], "fixedrange": True},
+        yaxis={"visible": False, "domain": [0, 0.001], "fixedrange": True},
+        plot_bgcolor="rgba(0,0,0,0)",
         margin={"l": 0, "r": 0, "t": 0, "b": 0}, height=height, uirevision="keep",
         legend={"orientation": "h", "yanchor": "top", "y": -0.01, "xanchor": "left", "x": 0, "font": {"size": 12}},
         hoverlabel={"bgcolor": "white", "font": {"size": 12}, "align": "left"},
@@ -226,12 +230,21 @@ def add_excluded(fig: go.Figure, df: pd.DataFrame, hover: pd.Series) -> None:
 
 def add_category(fig: go.Figure, ids, color: str, name: str, hover: pd.Series, line_color: str | None = None,
                  line_width: float = 0.4, opacity: float = 0.9) -> None:
+    """One flat-colored group of hexagons. A map legend swatch shows fill only, so an outlined group
+    (for example plant Tier 3: white with an orange edge) gets a legend-only hexagon marker that shows the edge.
+    Both share a legend group, so clicking the legend item still hides or shows the hexagons."""
     ids = list(ids)
     if not ids:
         return
-    fig.add_trace(_choro(ids, [0] * len(ids), [[0, color], [1, color]], name=f"{name} ({len(ids)})",
-                         hover=hover.loc[ids], showlegend=True, line_color=line_color or ps.HEX_EDGE,
+    label = f"{name} ({len(ids)})"
+    outlined = line_color is not None
+    fig.add_trace(_choro(ids, [0] * len(ids), [[0, color], [1, color]], name=label,
+                         hover=hover.loc[ids], showlegend=not outlined, line_color=line_color or ps.HEX_EDGE,
                          line_width=line_width, opacity=opacity))
+    if outlined:
+        fig.add_trace(go.Scatter(x=[None], y=[None], mode="markers", name=label, legendgroup=label, hoverinfo="skip",
+                                 marker={"symbol": "hexagon", "size": 13, "color": color,
+                                         "line": {"color": line_color, "width": max(1.5, min(line_width, 2.5))}}))
 
 
 def add_numeric(fig: go.Figure, df: pd.DataFrame, values: pd.Series, cmap_key: str, title: str, hover: pd.Series,

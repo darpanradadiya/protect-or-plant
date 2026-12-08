@@ -124,3 +124,29 @@ def test_theme_accent_matches_plot_style():
     accent = config["theme"]["primaryColor"].lower()
     assert accent == ps.UI_ACCENT.lower()
     assert accent not in {c.lower() for c in ps.LIST_COLOR.values()}
+
+
+def test_lookup_shows_signed_net_change():
+    at = run_page(ROOT / "app" / "views" / "hexagon_lookup.py")
+    values = at.table[0].value
+    row = values[values["Measure"] == "Net tree cover change 2019 to 2024"]["Value"].iloc[0]
+    assert row.startswith("+") and row.endswith("acres")  # X-13 gained cover
+    at.selectbox(key="lookup_hex").set_value("P-28").run()  # top of the protect list
+    values = at.table[0].value
+    assert values[values["Measure"] == "Net tree cover change 2019 to 2024"]["Value"].iloc[0].startswith("-")
+
+
+def test_outlined_groups_get_a_legend_marker_with_their_edge():
+    import sys
+
+    sys.path.insert(0, str(ROOT / "app"))
+    import dash_common as dc
+
+    df = dc.load_hexes()
+    out, _ = dc.baseline()
+    fig = dc.new_map(600)
+    dc.add_lists(fig, out, dc.hover_text(df, out))
+    tier3 = [t for t in fig.data if t.name and t.name.startswith("Plant, Tier 3")]
+    proxy = [t for t in tier3 if t.type == "scatter"]
+    assert len(proxy) == 1 and proxy[0].marker.line.color == dc.C["plant_light"]
+    assert all(not t.showlegend for t in tier3 if t.type == "choroplethmap")

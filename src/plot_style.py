@@ -58,6 +58,15 @@ LISA = {
     "heat": {1: "#b8321a", 4: "#ec8a3c", 3: "#1f5aa6", 2: "#5fa2dd"},
     "change": {1: "#00866a", 4: "#45b89a", 3: "#8c510a", 2: "#cc8a2a"},
 }
+# Step 4 lists: dark = protect Tier A / plant Tier 1 / core, light = protect Tier B / plant Tier 2 / borderline.
+# Plant Tier 3 = white with the light orange hatch. Validator (light mode, all pairs): CVD worst 8.7 (deutan),
+# normal vision worst 21.5. Light colors are under 3:1 contrast, so every map has a labeled legend.
+LIST_COLOR = {"protect_dark": "#00734a", "protect_light": "#5cc08a", "plant_dark": "#b8321a",
+              "plant_light": "#f08c3a"}
+LIST_HATCH = "////"
+UNLISTED = "#ffffff"        # analysis hexagons on neither list
+UNLISTED_EDGE = "#cfcfcf"
+
 LISA_LABEL = {
     "heat": {1: "Hot spot (hot, hot neighbors)", 4: "Hot outlier (hot, cool neighbors)",
              3: "Cool spot (cool, cool neighbors)", 2: "Cool outlier (cool, hot neighbors)"},

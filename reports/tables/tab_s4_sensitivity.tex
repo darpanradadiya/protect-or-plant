@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\caption{Sensitivity test. One rule changed at a time from the baseline. Jaccard = hexagons on both lists divided by hexagons on either list. The CSV lists the hexagon ids added and dropped.}
+\label{tab:tab_s4_sensitivity}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Scenario & List & Baseline & Scenario size & Jaccard & Added & Dropped \\
+\midrule
+heat index instead of air temperature & plant & 66 & 65 & 0.75 & 9 & 10 \\
+plant heat cutoff 0.75 & plant & 66 & 75 & 0.88 & 9 & 0 \\
+plant heat cutoff 0.85 & plant & 66 & 53 & 0.80 & 0 & 13 \\
+plant canopy cutoff 15th percentile & plant & 66 & 53 & 0.80 & 0 & 13 \\
+plant canopy cutoff 25th percentile & plant & 66 & 77 & 0.86 & 11 & 0 \\
+protect leafy cutoff 60th percentile & protect & 35 & 43 & 0.81 & 8 & 0 \\
+protect leafy cutoff 75th percentile & protect & 35 & 22 & 0.63 & 0 & 13 \\
+protect loss cutoff -0.5 points & protect & 35 & 49 & 0.71 & 14 & 0 \\
+protect loss cutoff -1.5 points & protect & 35 & 19 & 0.54 & 0 & 16 \\
+ranks over all hexagons (old ranks) & plant & 66 & 52 & 0.79 & 0 & 14 \\
+\bottomrule
+\end{tabular}}
+\end{table}

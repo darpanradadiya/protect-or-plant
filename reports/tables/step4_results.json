@@ -1,0 +1,1090 @@
+{
+  "n_analysis": 553,
+  "n_total": 682,
+  "rules": {
+    "heat_measure": "air",
+    "rank_basis": "analysis",
+    "protect_leafy_pctile": 0.67,
+    "protect_loss_max": -1.0,
+    "protect_prior_loss_max": -1.0,
+    "plant_heat_min": 0.8,
+    "plant_canopy_pctile": 0.2,
+    "sat_hot_min": 0.6,
+    "sat_mixed_min": 0.4,
+    "shoreline_water_min": 0.01,
+    "hot_3pm_top_share": 0.2,
+    "core_min": 0.8
+  },
+  "cutoffs": {
+    "leafy_canopy_2019_pct": 31.496488658548,
+    "low_canopy_2024_pct": 13.03884098594,
+    "hot_3pm_value": 91.90656553578
+  },
+  "checks_passed": [
+    "the protect and plant lists share no hexagons",
+    "every listed hexagon is in_analysis",
+    "every listed hexagon has a reason",
+    "every reason is under 30 words (max 29)",
+    "no reason quotes a raw rank",
+    "unlisted hexagons have no reason",
+    "protect tiers are A or B",
+    "plant tiers are 1, 2 or 3",
+    "protect order runs 1 to 35 with no gaps",
+    "plant order runs 1 to 66 with no gaps",
+    "satellite status is set for analysis hexagons only",
+    "build_lists on hex_scored.csv alone reproduces the baseline lists"
+  ],
+  "sizes": {
+    "protect": 35,
+    "plant": 66,
+    "protect_by_tier": {
+      "A": 15,
+      "B": 20
+    },
+    "plant_by_tier": {
+      "1": 47,
+      "2": 16,
+      "3": 3
+    },
+    "plant_no_residents": 13,
+    "protect_no_residents": 2,
+    "plant_hot_at_3pm": 50,
+    "protect_hot_at_3pm": 0
+  },
+  "satellite": {
+    "all_analysis": {
+      "still_hot": 222,
+      "not_confirmed": 120,
+      "mixed": 110,
+      "unclear_shoreline": 101
+    },
+    "all_still_hot_both_years": 208,
+    "hot_2019": 111,
+    "hot_2019_by_status": {
+      "still_hot": 78,
+      "mixed": 18,
+      "unclear_shoreline": 12,
+      "not_confirmed": 3
+    },
+    "plant_by_status": {
+      "still_hot": 47,
+      "mixed": 11,
+      "unclear_shoreline": 5,
+      "not_confirmed": 3
+    },
+    "plant_still_hot_both_years": 45,
+    "plant_not_confirmed": [
+      {
+        "hex_id": "AA-10",
+        "neighborhood": "South Boston Waterfront",
+        "lst_rank_recent_a": 0.2911392405063291,
+        "flag_partial": false,
+        "water_share_2024": 0.0031707257159008613
+      },
+      {
+        "hex_id": "Y-10",
+        "neighborhood": "Downtown",
+        "lst_rank_recent_a": 0.3345388788426763,
+        "flag_partial": false,
+        "water_share_2024": 0.0
+      },
+      {
+        "hex_id": "Y-9",
+        "neighborhood": "Downtown",
+        "lst_rank_recent_a": 0.36528028933092227,
+        "flag_partial": false,
+        "water_share_2024": 0.0
+      }
+    ],
+    "protect_by_status": {
+      "not_confirmed": 22,
+      "unclear_shoreline": 8,
+      "mixed": 4,
+      "still_hot": 1
+    }
+  },
+  "sensitivity": [
+    {
+      "scenario": "heat index instead of air temperature",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 65,
+      "jaccard": 0.7466666666666667,
+      "n_added": 9,
+      "n_dropped": 10,
+      "plant_tier_1": 40,
+      "plant_tier_2": 22,
+      "plant_tier_3": 3
+    },
+    {
+      "scenario": "plant heat cutoff 0.75",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 75,
+      "jaccard": 0.88,
+      "n_added": 9,
+      "n_dropped": 0,
+      "plant_tier_1": 51,
+      "plant_tier_2": 21,
+      "plant_tier_3": 3
+    },
+    {
+      "scenario": "plant heat cutoff 0.85",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 53,
+      "jaccard": 0.803030303030303,
+      "n_added": 0,
+      "n_dropped": 13,
+      "plant_tier_1": 38,
+      "plant_tier_2": 12,
+      "plant_tier_3": 3
+    },
+    {
+      "scenario": "plant canopy cutoff 15th percentile",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 53,
+      "jaccard": 0.803030303030303,
+      "n_added": 0,
+      "n_dropped": 13,
+      "plant_tier_1": 38,
+      "plant_tier_2": 13,
+      "plant_tier_3": 2
+    },
+    {
+      "scenario": "plant canopy cutoff 25th percentile",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 77,
+      "jaccard": 0.8571428571428571,
+      "n_added": 11,
+      "n_dropped": 0,
+      "plant_tier_1": 55,
+      "plant_tier_2": 19,
+      "plant_tier_3": 3
+    },
+    {
+      "scenario": "protect leafy cutoff 60th percentile",
+      "list_changed": "protect",
+      "baseline_size": 35,
+      "scenario_size": 43,
+      "jaccard": 0.813953488372093,
+      "n_added": 8,
+      "n_dropped": 0,
+      "plant_tier_1": null,
+      "plant_tier_2": null,
+      "plant_tier_3": null
+    },
+    {
+      "scenario": "protect leafy cutoff 75th percentile",
+      "list_changed": "protect",
+      "baseline_size": 35,
+      "scenario_size": 22,
+      "jaccard": 0.6285714285714286,
+      "n_added": 0,
+      "n_dropped": 13,
+      "plant_tier_1": null,
+      "plant_tier_2": null,
+      "plant_tier_3": null
+    },
+    {
+      "scenario": "protect loss cutoff -0.5 points",
+      "list_changed": "protect",
+      "baseline_size": 35,
+      "scenario_size": 49,
+      "jaccard": 0.7142857142857143,
+      "n_added": 14,
+      "n_dropped": 0,
+      "plant_tier_1": null,
+      "plant_tier_2": null,
+      "plant_tier_3": null
+    },
+    {
+      "scenario": "protect loss cutoff -1.5 points",
+      "list_changed": "protect",
+      "baseline_size": 35,
+      "scenario_size": 19,
+      "jaccard": 0.5428571428571428,
+      "n_added": 0,
+      "n_dropped": 16,
+      "plant_tier_1": null,
+      "plant_tier_2": null,
+      "plant_tier_3": null
+    },
+    {
+      "scenario": "ranks over all hexagons (old ranks)",
+      "list_changed": "plant",
+      "baseline_size": 66,
+      "scenario_size": 52,
+      "jaccard": 0.7878787878787878,
+      "n_added": 0,
+      "n_dropped": 14,
+      "plant_tier_1": 40,
+      "plant_tier_2": 10,
+      "plant_tier_3": 2
+    }
+  ],
+  "stability": {
+    "protect": {
+      "borderline": 22,
+      "core": 13
+    },
+    "plant": {
+      "core": 52,
+      "borderline": 14
+    }
+  },
+  "stability_values": {
+    "protect": {
+      "0.5": 7,
+      "0.75": 15,
+      "1.0": 13
+    },
+    "plant": {
+      "0.5": 8,
+      "0.667": 6,
+      "0.833": 14,
+      "1.0": 38
+    }
+  },
+  "profile": {
+    "All analysis hexagons": {
+      "hexagons": 553,
+      "in_priority_zone_n": 102,
+      "in_priority_zone_share": 0.1844484629294756,
+      "focus_n": 191,
+      "focus_share": 0.3453887884267631,
+      "pz_heat_hours_n": 148,
+      "pz_heat_hours_share": 0.26763110307414106,
+      "with_residents_n": 482,
+      "population": 613705.459584478,
+      "lowinc_median": 0.2157902442757823,
+      "lowinc_pooled": 0.28203312768565003,
+      "canopy_2024_median": 24.7413131473,
+      "heat_rank_median": 0.5009041591320073
+    },
+    "Protect list": {
+      "hexagons": 35,
+      "in_priority_zone_n": 0,
+      "in_priority_zone_share": 0.0,
+      "focus_n": 10,
+      "focus_share": 0.2857142857142857,
+      "pz_heat_hours_n": 1,
+      "pz_heat_hours_share": 0.02857142857142857,
+      "with_residents_n": 33,
+      "population": 28003.55121413138,
+      "lowinc_median": 0.19613591975717626,
+      "lowinc_pooled": 0.21997230813254093,
+      "canopy_2024_median": 36.6704613911,
+      "heat_rank_median": 0.21699819168173598
+    },
+    "Plant list": {
+      "hexagons": 66,
+      "in_priority_zone_n": 26,
+      "in_priority_zone_share": 0.3939393939393939,
+      "focus_n": 15,
+      "focus_share": 0.22727272727272727,
+      "pz_heat_hours_n": 47,
+      "pz_heat_hours_share": 0.7121212121212122,
+      "with_residents_n": 53,
+      "population": 61017.343984809675,
+      "lowinc_median": 0.17759904622959158,
+      "lowinc_pooled": 0.2682532414468685,
+      "canopy_2024_median": 7.185895648115,
+      "heat_rank_median": 0.9150090415913201
+    },
+    "city_median_lowinc": 0.2157902442757823
+  },
+  "plant_outside_zone": [
+    {
+      "order": 1,
+      "hex_id": "X-13",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.16123978490427104,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 4,
+      "hex_id": "U-3",
+      "neighborhood": "Charlestown",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 5,
+      "hex_id": "AB-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 6,
+      "hex_id": "Y-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.29583309654878387,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 7,
+      "hex_id": "AA-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 8,
+      "hex_id": "Z-11",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.04071560285571841,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 10,
+      "hex_id": "AA-13",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.4004952432385839,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 11,
+      "hex_id": "U-4",
+      "neighborhood": "Charlestown",
+      "tier": "1",
+      "pz_share": 4.7481914377755514e-05,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 12,
+      "hex_id": "Z-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 16,
+      "hex_id": "X-16",
+      "neighborhood": "Dorchester",
+      "tier": "1",
+      "pz_share": 0.17366780321270647,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 20,
+      "hex_id": "Z-13",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.37163552388865684,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 24,
+      "hex_id": "AB-14",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.15430449492834375,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 27,
+      "hex_id": "V-4",
+      "neighborhood": "Charlestown",
+      "tier": "1",
+      "pz_share": 0.11861785144407655,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 28,
+      "hex_id": "V-5",
+      "neighborhood": "Charlestown",
+      "tier": "1",
+      "pz_share": 0.17709241811865986,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 32,
+      "hex_id": "AC-13",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.0122142165171321,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 33,
+      "hex_id": "Y-7",
+      "neighborhood": "North End",
+      "tier": "1",
+      "pz_share": 0.10994186489662086,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 35,
+      "hex_id": "W-16",
+      "neighborhood": "Dorchester",
+      "tier": "1",
+      "pz_share": 0.3901556319933001,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 38,
+      "hex_id": "Z-8",
+      "neighborhood": "North End",
+      "tier": "1",
+      "pz_share": 0.19599215825578115,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 39,
+      "hex_id": "AG-3",
+      "neighborhood": "East Boston",
+      "tier": "1",
+      "pz_share": 0.1229352532875292,
+      "satellite_status": "still_hot",
+      "has_residents": true
+    },
+    {
+      "order": 40,
+      "hex_id": "X-14",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.2794606750327073,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 41,
+      "hex_id": "AD-13",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 42,
+      "hex_id": "AE-9",
+      "neighborhood": "East Boston",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 43,
+      "hex_id": "AB-13",
+      "neighborhood": "South Boston",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 44,
+      "hex_id": "V-6",
+      "neighborhood": "Charlestown",
+      "tier": "1",
+      "pz_share": 0.002219400258351749,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 45,
+      "hex_id": "AF-10",
+      "neighborhood": "East Boston",
+      "tier": "1",
+      "pz_share": 0.0,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 47,
+      "hex_id": "N-10",
+      "neighborhood": "Allston",
+      "tier": "1",
+      "pz_share": 0.06975938798746088,
+      "satellite_status": "still_hot",
+      "has_residents": false
+    },
+    {
+      "order": 50,
+      "hex_id": "AC-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": true
+    },
+    {
+      "order": 51,
+      "hex_id": "AC-11",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "unclear_shoreline",
+      "has_residents": true
+    },
+    {
+      "order": 52,
+      "hex_id": "AA-11",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": true
+    },
+    {
+      "order": 53,
+      "hex_id": "AB-11",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "unclear_shoreline",
+      "has_residents": true
+    },
+    {
+      "order": 54,
+      "hex_id": "Y-4",
+      "neighborhood": "Charlestown",
+      "tier": "2",
+      "pz_share": 0.018741262547812037,
+      "satellite_status": "mixed",
+      "has_residents": true
+    },
+    {
+      "order": 56,
+      "hex_id": "AE-3",
+      "neighborhood": "East Boston",
+      "tier": "2",
+      "pz_share": 0.4085869224264424,
+      "satellite_status": "mixed",
+      "has_residents": true
+    },
+    {
+      "order": 57,
+      "hex_id": "X-4",
+      "neighborhood": "Charlestown",
+      "tier": "2",
+      "pz_share": 0.016876025446075638,
+      "satellite_status": "unclear_shoreline",
+      "has_residents": true
+    },
+    {
+      "order": 58,
+      "hex_id": "AB-23",
+      "neighborhood": "Dorchester",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": true
+    },
+    {
+      "order": 59,
+      "hex_id": "AD-4",
+      "neighborhood": "East Boston",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "unclear_shoreline",
+      "has_residents": false
+    },
+    {
+      "order": 60,
+      "hex_id": "AD-9",
+      "neighborhood": "East Boston",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": false
+    },
+    {
+      "order": 61,
+      "hex_id": "V-3",
+      "neighborhood": "Charlestown",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": false
+    },
+    {
+      "order": 62,
+      "hex_id": "AD-12",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "unclear_shoreline",
+      "has_residents": false
+    },
+    {
+      "order": 63,
+      "hex_id": "W-2",
+      "neighborhood": "Charlestown",
+      "tier": "2",
+      "pz_share": 0.0,
+      "satellite_status": "mixed",
+      "has_residents": false
+    },
+    {
+      "order": 66,
+      "hex_id": "AA-10",
+      "neighborhood": "South Boston Waterfront",
+      "tier": "3",
+      "pz_share": 0.0,
+      "satellite_status": "not_confirmed",
+      "has_residents": true
+    }
+  ],
+  "top10": {
+    "protect": [
+      {
+        "order": 1,
+        "hex_id": "P-28",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "34% tree cover in 2019, lost 3.0 points (1.9 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 2,
+        "hex_id": "M-29",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "35% tree cover in 2019, lost 2.8 points (1.7 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 3,
+        "hex_id": "Q-27",
+        "neighborhood": "Mattapan",
+        "tier": "A",
+        "reason": "36% tree cover in 2019, lost 2.6 points (1.6 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 4,
+        "hex_id": "Q-26",
+        "neighborhood": "Mattapan",
+        "tier": "A",
+        "reason": "47% tree cover in 2019, lost 2.2 points (1.4 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 5,
+        "hex_id": "N-28",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "37% tree cover in 2019, lost 1.9 points (1.2 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 6,
+        "hex_id": "O-32",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "40% tree cover in 2019, lost 1.6 points (0.6 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 7,
+        "hex_id": "N-32",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "35% tree cover in 2019, lost 1.5 points (0.9 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 8,
+        "hex_id": "M-33",
+        "neighborhood": "Hyde Park",
+        "tier": "A",
+        "reason": "33% tree cover in 2019, lost 1.4 points (0.8 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 9,
+        "hex_id": "P-22",
+        "neighborhood": "Jamaica Plain",
+        "tier": "A",
+        "reason": "60% tree cover in 2019, lost 1.3 points (0.8 acres) by 2024, and also lost cover from 2014 to 2019."
+      },
+      {
+        "order": 10,
+        "hex_id": "R-24",
+        "neighborhood": "Mattapan",
+        "tier": "A",
+        "reason": "37% tree cover in 2019, lost 1.2 points (0.8 acres) by 2024, and also lost cover from 2014 to 2019."
+      }
+    ],
+    "plant": [
+      {
+        "order": 1,
+        "hex_id": "X-13",
+        "neighborhood": "South Boston",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 3% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 2,
+        "hex_id": "X-11",
+        "neighborhood": "Chinatown",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 5% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 3,
+        "hex_id": "X-15",
+        "neighborhood": "South Boston",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 3% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 4,
+        "hex_id": "U-3",
+        "neighborhood": "Charlestown",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 3% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 5,
+        "hex_id": "AB-12",
+        "neighborhood": "South Boston Waterfront",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 7% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 6,
+        "hex_id": "Y-12",
+        "neighborhood": "South Boston Waterfront",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 7% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 7,
+        "hex_id": "AA-12",
+        "neighborhood": "South Boston Waterfront",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 3% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 8,
+        "hex_id": "Z-11",
+        "neighborhood": "South Boston Waterfront",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 7% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 9,
+        "hex_id": "W-14",
+        "neighborhood": "South Boston",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 5% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      },
+      {
+        "order": 10,
+        "hex_id": "AA-13",
+        "neighborhood": "South Boston Waterfront",
+        "tier": "1",
+        "reason": "Hotter than 9 in 10 hexagons in July 2019, only 5% tree cover, and still hot in 2024 and 2025 satellite data; also hot at 3 pm."
+      }
+    ]
+  },
+  "by_neighborhood": [
+    {
+      "neighborhood": "South Boston",
+      "analysis_hexagons": 27,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 12,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 12
+    },
+    {
+      "neighborhood": "South Boston Waterfront",
+      "analysis_hexagons": 13,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 6,
+      "plant_2": 5,
+      "plant_3": 1,
+      "plant_total": 12
+    },
+    {
+      "neighborhood": "Charlestown",
+      "analysis_hexagons": 20,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 5,
+      "plant_2": 4,
+      "plant_3": 0,
+      "plant_total": 9
+    },
+    {
+      "neighborhood": "East Boston",
+      "analysis_hexagons": 44,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 5,
+      "plant_2": 3,
+      "plant_3": 0,
+      "plant_total": 8
+    },
+    {
+      "neighborhood": "Allston",
+      "analysis_hexagons": 21,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 5,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 5
+    },
+    {
+      "neighborhood": "Downtown",
+      "analysis_hexagons": 7,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 1,
+      "plant_2": 2,
+      "plant_3": 2,
+      "plant_total": 5
+    },
+    {
+      "neighborhood": "Dorchester",
+      "analysis_hexagons": 86,
+      "protect_A": 0,
+      "protect_B": 2,
+      "protect_total": 2,
+      "plant_1": 3,
+      "plant_2": 1,
+      "plant_3": 0,
+      "plant_total": 4
+    },
+    {
+      "neighborhood": "North End",
+      "analysis_hexagons": 3,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 3,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 3
+    },
+    {
+      "neighborhood": "Back Bay",
+      "analysis_hexagons": 7,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 2,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 2
+    },
+    {
+      "neighborhood": "Chinatown",
+      "analysis_hexagons": 2,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 1,
+      "plant_2": 1,
+      "plant_3": 0,
+      "plant_total": 2
+    },
+    {
+      "neighborhood": "Brighton",
+      "analysis_hexagons": 40,
+      "protect_A": 0,
+      "protect_B": 2,
+      "protect_total": 2,
+      "plant_1": 1,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 1
+    },
+    {
+      "neighborhood": "Roxbury",
+      "analysis_hexagons": 34,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 1,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 1
+    },
+    {
+      "neighborhood": "South End",
+      "analysis_hexagons": 7,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 1,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 1
+    },
+    {
+      "neighborhood": "Bay Village",
+      "analysis_hexagons": 1,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 1,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 1
+    },
+    {
+      "neighborhood": "Hyde Park",
+      "analysis_hexagons": 53,
+      "protect_A": 9,
+      "protect_B": 8,
+      "protect_total": 17,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Mattapan",
+      "analysis_hexagons": 25,
+      "protect_A": 4,
+      "protect_B": 4,
+      "protect_total": 8,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "West Roxbury",
+      "analysis_hexagons": 64,
+      "protect_A": 1,
+      "protect_B": 4,
+      "protect_total": 5,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Jamaica Plain",
+      "analysis_hexagons": 44,
+      "protect_A": 1,
+      "protect_B": 0,
+      "protect_total": 1,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Roslindale",
+      "analysis_hexagons": 25,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Fenway",
+      "analysis_hexagons": 10,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Mission Hill",
+      "analysis_hexagons": 8,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Beacon Hill",
+      "analysis_hexagons": 4,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "Longwood",
+      "analysis_hexagons": 4,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "West End",
+      "analysis_hexagons": 4,
+      "protect_A": 0,
+      "protect_B": 0,
+      "protect_total": 0,
+      "plant_1": 0,
+      "plant_2": 0,
+      "plant_3": 0,
+      "plant_total": 0
+    },
+    {
+      "neighborhood": "All neighborhoods",
+      "analysis_hexagons": 553,
+      "protect_A": 15,
+      "protect_B": 20,
+      "protect_total": 35,
+      "plant_1": 47,
+      "plant_2": 16,
+      "plant_3": 3,
+      "plant_total": 66
+    }
+  ],
+  "rank_agreement": {
+    "heat_air_a_vs_all_spearman": 0.9998192316807496,
+    "lst_a_vs_all_spearman": 0.9998982270702049,
+    "heat_air_a_vs_lst_a_spearman": 0.7075591418113102
+  },
+  "reason_words_max": 29
+}

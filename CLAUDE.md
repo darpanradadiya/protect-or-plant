@@ -33,6 +33,18 @@
 - All EDA, scoring and lists use in_analysis hexagons only. Always report how many.
 - Keep reports/findings_log.md up to date: one row per data issue (what, evidence, how handled).
 
+## Scoring rules (Step 4)
+- All cutoffs live in src/rules.py (one dataclass with defaults). The list builder is the pure function build_lists(df, rules) in src/scoring.py: fast, no side effects.
+- Ranks are computed inside the analysis set. Heat: rank each time of day within the analysis set, take the mean, then rank that mean again (0.8 = hotter than 80 percent of analysis hexagons). Landsat: rank within each scene, take the median, then rank again; the same per year for 2024 and 2025. The old all-hexagon ranks are kept for reference only.
+- Main heat measure: air temperature. The heat index version is a sensitivity scenario.
+- Keep the combined rank across the three times of day. hot_at_3pm (top 20 percent of 3 pm air temperature) is a reason label only, never a rule input.
+- Canopy change dead zone: 1.0 point.
+- Equity fields (social vulnerability, priority zones, pz_heat_hours) are context only. They never enter a rule.
+- Protect list: 2019 canopy (2019-2024 file) at or above the 67th percentile, and canopy change 2019-2024 of -1.0 point or less. Tier A also changed -1.0 point or less in 2014-2019 (its own field). Order: Tier A first, then points lost, largest first.
+- Plant list: heat rank 0.80 or higher, and canopy 2024 at or below the 20th percentile. Tiers come from the satellite check. Hexagons with no residents stay, but sort last within each tier. Then order by need = mean of heat rank and (1 minus canopy percentile).
+- Satellite check: satellite rank 0.6 or higher = still_hot; 0.4 to under 0.6 = mixed; under 0.4 = unclear_shoreline if partial or at least 1 percent water, otherwise not_confirmed. Plant Tier 1 = still_hot, Tier 2 = mixed or unclear_shoreline, Tier 3 = not_confirmed.
+- Every listed hexagon gets a plain-language reason under 30 words, in everyday words (for example "hotter than 9 in 10 hexagons"), never raw ranks.
+
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.

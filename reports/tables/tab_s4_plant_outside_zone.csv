@@ -1,0 +1,41 @@
+order,hex_id,neighborhood,tier,pz_share,satellite_status,has_residents
+1,X-13,South Boston,1,0.16123978490427104,still_hot,True
+4,U-3,Charlestown,1,0.0,still_hot,True
+5,AB-12,South Boston Waterfront,1,0.0,still_hot,True
+6,Y-12,South Boston Waterfront,1,0.29583309654878387,still_hot,True
+7,AA-12,South Boston Waterfront,1,0.0,still_hot,True
+8,Z-11,South Boston Waterfront,1,0.04071560285571841,still_hot,True
+10,AA-13,South Boston Waterfront,1,0.4004952432385839,still_hot,True
+11,U-4,Charlestown,1,4.7481914377755514e-05,still_hot,True
+12,Z-12,South Boston Waterfront,1,0.0,still_hot,True
+16,X-16,Dorchester,1,0.17366780321270647,still_hot,True
+20,Z-13,South Boston,1,0.37163552388865684,still_hot,True
+24,AB-14,South Boston,1,0.15430449492834375,still_hot,True
+27,V-4,Charlestown,1,0.11861785144407655,still_hot,True
+28,V-5,Charlestown,1,0.17709241811865986,still_hot,True
+32,AC-13,South Boston,1,0.0122142165171321,still_hot,True
+33,Y-7,North End,1,0.10994186489662086,still_hot,True
+35,W-16,Dorchester,1,0.3901556319933001,still_hot,True
+38,Z-8,North End,1,0.19599215825578115,still_hot,True
+39,AG-3,East Boston,1,0.1229352532875292,still_hot,True
+40,X-14,South Boston,1,0.2794606750327073,still_hot,False
+41,AD-13,South Boston,1,0.0,still_hot,False
+42,AE-9,East Boston,1,0.0,still_hot,False
+43,AB-13,South Boston,1,0.0,still_hot,False
+44,V-6,Charlestown,1,0.002219400258351749,still_hot,False
+45,AF-10,East Boston,1,0.0,still_hot,False
+47,N-10,Allston,1,0.06975938798746088,still_hot,False
+50,AC-12,South Boston Waterfront,2,0.0,mixed,True
+51,AC-11,South Boston Waterfront,2,0.0,unclear_shoreline,True
+52,AA-11,South Boston Waterfront,2,0.0,mixed,True
+53,AB-11,South Boston Waterfront,2,0.0,unclear_shoreline,True
+54,Y-4,Charlestown,2,0.018741262547812037,mixed,True
+56,AE-3,East Boston,2,0.4085869224264424,mixed,True
+57,X-4,Charlestown,2,0.016876025446075638,unclear_shoreline,True
+58,AB-23,Dorchester,2,0.0,mixed,True
+59,AD-4,East Boston,2,0.0,unclear_shoreline,False
+60,AD-9,East Boston,2,0.0,mixed,False
+61,V-3,Charlestown,2,0.0,mixed,False
+62,AD-12,South Boston Waterfront,2,0.0,unclear_shoreline,False
+63,W-2,Charlestown,2,0.0,mixed,False
+66,AA-10,South Boston Waterfront,3,0.0,not_confirmed,True

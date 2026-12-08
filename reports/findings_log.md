@@ -2,9 +2,10 @@
 
 One row per data issue. Each row says what was found, the evidence, and how it is handled.
 This file is updated in every step. Numbers come from `data/interim/master_diagnostics.json`,
-`reports/step2_cleaning_report.md`, `reports/field_map.md` and the Step 3 EDA tables.
+`reports/step2_cleaning_report.md`, `reports/field_map.md`, the Step 3 EDA tables and
+`reports/tables/step4_results.json`.
 
-Status: Steps 1, 2 and 3, including the Step 3 EDA (as of 2026-12-07).
+Status: Steps 1 to 4, including the Step 4 lists and sensitivity test (as of 2026-12-07).
 
 ## Sources and files
 
@@ -83,7 +84,7 @@ Status: Steps 1, 2 and 3, including the Step 3 EDA (as of 2026-12-07).
 | F36 | 3 | One parcel ID can have several polygons in Parcels 2025. | ID 0104126000 has a 1.3 acre polygon and a 1,992 acre airfield polygon. | The airport is the connected group of Massport parcels holding the large polygon, not a single ID. |
 | F37 | 3 | Massport also owns port and waterfront land that is not the airport. | East Boston Marginal Street waterfront (56 acres) plus South Boston (Conley Terminal), Charlestown and downtown rows. | Only East Boston parcels in the airfield group are used (57 parcels, 2,014 acres). |
 | F38 | 3 | Airport parcels reach over water at the shore. | For some shoreline hexagons the airport area is larger than the hexagon's land, so `airport_share` is capped at 1. | Checked: using the full hexagon area as the denominator gives the same 34 airport hexagons. |
-| F39 | 3 | Ranks are computed over all hexagons with data, not just the analysis set. | `heat_rank_2019` and `lst_rank_recent` include airport and Harbor Islands hexagons that are later left out. | Kept for Step 3. Whether to re-rank inside the analysis set is a Step 4 decision. |
+| F39 | 3 | Ranks are computed over all hexagons with data, not just the analysis set. | `heat_rank_2019` and `lst_rank_recent` include airport and Harbor Islands hexagons that are later left out. | Kept for Step 3. Step 4 re-ranks inside the analysis set (F49). |
 
 ## EDA (Step 3)
 
@@ -92,7 +93,21 @@ Status: Steps 1, 2 and 3, including the Step 3 EDA (as of 2026-12-07).
 | F40 | 3 | Nearby hexagons are very alike, so simple p-values overstate significance. | Global Moran's I: heat rank 0.87, canopy 2024 0.73, Landsat rank 0.67, canopy change 0.27 (all pseudo p = 0.001). | Correlations are read as sizes of association. LISA uses permutation tests, and false discovery rate counts are reported. |
 | F41 | 3 | Chinatown is a separate area in the neighborhood file but covers only parts of a few hexagons. | Chinatown is 76 acres. It is the largest overlap for 2 hexagons: X-11 (58 percent of the hexagon inside) and X-12 (44 percent). It also covers 21 percent of W-11 (assigned to Bay Village) and 6 percent of Y-11 (assigned to Downtown). | The focus comparison uses the 2 assigned hexagons. Results for Chinatown rest on 2 hexagons and are labeled that way. |
 | F42 | 3 | Local canopy change clusters do not hold up. | 73 loss cluster and 44 gain cluster hexagons at p < 0.05. None stay significant after a false discovery rate correction. | No claim of change hot spots. The protect list needs its own rule. |
-| F43 | 3 | The heat index rank agrees less with the satellite than the air temperature rank does. | Spearman with `lst_rank_recent`: 0.59 for `heat_rank_2019`, 0.71 for `heat_rank_2019_air`. | Step 4 decision. |
-| F44 | 3 | Some hexagons are hot in 2019 but cool from space. | 23 hexagons with heat rank above 0.7 and Landsat rank below 0.4. 15 are partial. Median land share 0.41 against 1.00 overall. Mostly East Boston, Dorchester and South Boston Waterfront shorelines. | Kept. How the satellite check treats them is a Step 4 decision. |
-| F45 | 3 | The afternoon heat index links weakly to canopy compared with morning and evening. | Spearman with canopy 2024: morning -0.79, afternoon -0.45, evening -0.73. The afternoon values sit in a narrow band (middle half from 95.7 to 96.9 F). | Noted. `heat_rank_2019` averages the three period ranks. Whether to add an afternoon flag is a Step 4 decision. |
+| F43 | 3 | The heat index rank agrees less with the satellite than the air temperature rank does. | Spearman with `lst_rank_recent`: 0.59 for `heat_rank_2019`, 0.71 for `heat_rank_2019_air`. | Step 4: air temperature is the main measure. The heat index is a sensitivity scenario (F50). |
+| F44 | 3 | Some hexagons are hot in 2019 but cool from space. | 23 hexagons with heat rank above 0.7 and Landsat rank below 0.4. 15 are partial. Median land share 0.41 against 1.00 overall. Mostly East Boston, Dorchester and South Boston Waterfront shorelines. | Kept. Step 4: a low satellite rank on a shoreline hexagon counts as `unclear_shoreline` (F47). |
+| F45 | 3 | The afternoon heat index links weakly to canopy compared with morning and evening. | Spearman with canopy 2024: morning -0.79, afternoon -0.45, evening -0.73. The afternoon values sit in a narrow band (middle half from 95.7 to 96.9 F). | Noted. `heat_rank_2019` averages the three period ranks. Step 4 adds `hot_at_3pm` (top 20 percent of 3 pm air temperature) as a reason label only. |
 | F46 | 3 | Leaving out the airport splits East Boston in the neighbor network. | Queen contiguity on the 553 hexagons has 3 connected parts: mainland (509) and two East Boston pieces (37 and 7). No hexagon is without neighbors. | Moran's I and LISA run on all 553. Noted in the EDA report. |
+
+## Scoring (Step 4)
+
+| ID | Step | What | Evidence | How handled |
+|---|---|---|---|---|
+| F47 | 4 | The Landsat heat band is coarse and blurs shorelines. | The thermal band is collected at 100 m and delivered resampled to 30 m. A shore pixel mixes water and land, which cools it. 101 analysis hexagons get `unclear_shoreline`; 5 of them are on the plant list. | A satellite rank under 0.4 on a partial hexagon or one with at least 1 percent water is `unclear_shoreline` (plant Tier 2), not `not_confirmed`. |
+| F48 | 4 | The spec says "contains water" without a size. | 179 analysis hexagons have any water in the 2024 land cover, 88 have at least 1 percent. With the 89 partial hexagons, 149 count as shoreline. | Set `shoreline_water_min = 0.01` in `src/rules.py`. Flagged as a decision. |
+| F49 | 4 | The old all-hexagon ranks keep the same order but shift the scale. | Spearman 0.9998 (heat) and 0.9999 (Landsat) between old and new ranks. 92 left-out hexagons with heat data, many of them hot airport hexagons, sit in the old ranking. A new heat rank of 0.80 equals an old rank of 0.75. With old ranks the plant list drops 14 hexagons (Jaccard 0.79). | Ranks are now computed inside the analysis set. Old ranks are kept as `*_all` columns and tested as a scenario. |
+| F50 | 4 | The heat index changes the plant list more than any cutoff does. | Heat index instead of air temperature: 9 added (7 in East Boston), 10 dropped, Jaccard 0.75. | Air temperature is the main measure (Step 3 decision). The heat index is a sensitivity scenario. |
+| F51 | 4 | Three plant hexagons are not confirmed by the satellite and are not on the shore. | AA-10 (South Boston Waterfront), Y-9 and Y-10 (Downtown). Satellite ranks 0.29 to 0.37. Not partial, water under 1 percent. Dense downtown blocks where tall buildings may shade the ground the satellite sees. | Kept on the plant list as Tier 3. Field check suggested. |
+| F52 | 4 | The protect list depends on its cutoffs more than the plant list does. | Jaccard 0.54 for a -1.5 point loss cutoff and 0.63 for the 75th percentile leafy cutoff. With 4 scenarios, core needs all 4: 13 core, 22 borderline (15 kept in 3 of 4). 7 of the protect top 10 are borderline. | Stability and the core label are in `hex_scored.csv` and both list files. The 0.8 core cutoff is flagged as a decision. |
+| F53 | 4 | The plant list does not lean toward lower income areas or the five heat focus neighborhoods. | Median low income share 17.8 percent on the plant list against 21.6 percent for all analysis hexagons. 23 percent of plant hexagons are in the focus neighborhoods against 35 percent overall. 13 of 66 plant hexagons have no residents. | Equity fields stay context only, by rule. Reported in `tab_s4_validation`. |
+| F54 | 4 | No protect hexagon is in the Urban Forest Plan priority zone. | 0 of 35, against 18 percent of analysis hexagons. The zone targets low canopy areas and the protect list needs leafy ones. | Expected. Noted so the comparison is not read as a gap. |
+| F55 | 4 | The plant reasons are close to the 30 word limit. | The longest reason has 29 words (heat, canopy, satellite, "also hot at 3 pm" and "no residents"). | Short fixed phrases. `check_lists` fails loudly if a reason reaches 30 words. |

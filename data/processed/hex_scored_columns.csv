@@ -1,0 +1,52 @@
+column,meaning
+hex_id,Hexagon id
+neighborhood,Neighborhood with the largest overlap
+in_analysis,In the analysis set (553 hexagons)
+exclusion_reason,"Why the hexagon is left out (tiny, water, airport, harbor_islands, heat_missing)"
+special_area,"airport, harbor_islands or blank"
+list,"protect, plant or blank (baseline rules in src/rules.py)"
+tier,"Protect: A or B. Plant: 1, 2 or 3"
+order,"Position within the list, 1 = first"
+reason,One-sentence plain-language reason (listed hexagons only)
+stability,Share of that list's sensitivity scenarios that keep the hexagon on the list
+stability_label,core (stability 0.8 or higher) or borderline
+n_scenarios,Number of sensitivity scenarios that change this list's rules
+satellite_status,"still_hot, mixed, unclear_shoreline or not_confirmed (analysis hexagons only)"
+still_hot_both_years,2024 and 2025 satellite ranks both 0.6 or higher
+hot_at_3pm,Top 20 percent of 3 pm air temperature in the analysis set (reason label only)
+has_residents,Hexagon has residential or mixed use land
+shoreline,Partial hexagon or at least 1 percent water (used for unclear_shoreline)
+need,Plant order key: mean of heat rank and (1 minus canopy 2024 percentile)
+heat_rank_air_a,"Heat rank 2019, air temperature, ranked inside the analysis set (main)"
+heat_rank_hi_a,"Heat rank 2019, heat index, ranked inside the analysis set (sensitivity)"
+heat_rank_air_all,"Old Step 2 heat rank, air temperature, over all hexagons with heat data (reference)"
+heat_rank_hi_all,"Old Step 2 heat rank, heat index, over all hexagons with heat data (reference)"
+lst_rank_recent_a,"Satellite rank 2024-2025, ranked inside the analysis set (3 or more scenes)"
+lst_rank_2024_a,"Satellite rank 2024, ranked inside the analysis set"
+lst_rank_2025_a,"Satellite rank 2025, ranked inside the analysis set"
+lst_rank_recent_all,Old Step 2 satellite rank 2024-2025 over all hexagons (reference)
+lst_rank_2024_all,Old Step 2 satellite rank 2024 over all hexagons (reference)
+lst_rank_2025_all,Old Step 2 satellite rank 2025 over all hexagons (reference)
+lst_c_recent,Median land surface temperature 2024-2025 (C)
+n_scenes,Number of valid Landsat scenes
+heat_pm_temp_f_2019,"Air temperature at 3 pm, July 2019 Heat Watch (F)"
+heat_pm_hi_f_2019,"Heat index at 3 pm, July 2019 Heat Watch (F)"
+canopy_pct_2019_1924,"Canopy 2019, percent of land (2019-2024 assessment)"
+canopy_pctile_2019,Percentile of canopy_pct_2019_1924 inside the analysis set
+canopy_pct_2024,"Canopy 2024, percent of land"
+canopy_pctile_2024,Percentile of canopy_pct_2024 inside the analysis set
+canopy_chg_pts_1924,"Canopy change 2019-2024 (points, own field)"
+canopy_chg_pts_1419,"Canopy change 2014-2019 (points, own field)"
+canopy_chg_sqft_1924,Net canopy change 2019-2024 (sq ft)
+acres_lost,Net canopy acres lost 2019-2024 (0 if gained)
+water_share_2024,Water share of the 2024 land cover area
+flag_partial,Clipped edge hexagon
+flag_no_residential,No residential or mixed use land
+land_ac_2024,Land area (acres)
+svi_pop_n,Residents (placed by residential land area)
+svi_lowinc_share,"Low income share (0 to 1), context only"
+in_priority_zone,"Mostly inside the Urban Forest Plan priority zone, comparison only"
+pz_share,"Share inside the Urban Forest Plan priority zone, comparison only"
+pz_heat_hours,"Mostly inside the heat event hours priority layer (2022 Heat Resilience model), comparison only"
+city_land_share,Share of land owned by the city
+open_space_share,Share of land that is open space

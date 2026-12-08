@@ -100,12 +100,17 @@ TEX_HEADERS = {
 
 
 def write_table(df: pd.DataFrame, name: str, caption: str, fmt: dict | None = None, index: bool = False,
-                default_fmt: str = "{:,.2f}") -> None:
+                default_fmt: str = "{:,.2f}", column_format: str | None = None, tex_df: pd.DataFrame | None = None
+                ) -> None:
     """CSV with full values, LaTeX (booktabs) with formatted strings.
 
-    Tables with 7 or more columns are wrapped in resizebox (needs the graphicx package)."""
+    column_format overrides the automatic alignment (for example p{9cm} for long text) and turns off
+    resizebox. tex_df, if given, is written to LaTeX instead of df (for a shorter LaTeX version).
+    Otherwise tables with 7 or more columns are wrapped in resizebox (needs the graphicx package)."""
     TAB.mkdir(parents=True, exist_ok=True)
     df.to_csv(TAB / f"{name}.csv", index=index)
+    if tex_df is not None:
+        df = tex_df
     fmt = fmt or {}
     out = df.copy()
     for c in out.columns:
@@ -120,10 +125,11 @@ def write_table(df: pd.DataFrame, name: str, caption: str, fmt: dict | None = No
                     else "l" for c in df.columns)
     if index:
         align = "l" + align
+    align = column_format or align
     out = out.rename(columns={c: TEX_HEADERS[c] for c in out.columns if c in TEX_HEADERS})
     tex = out.to_latex(index=index, escape=True, caption=latex_escape(caption), label=f"tab:{name}",
                        position="htbp", column_format=align)
-    if df.shape[1] + int(index) >= 7:
+    if column_format is None and df.shape[1] + int(index) >= 7:
         tex = tex.replace("\\begin{tabular}", "\\resizebox{\\linewidth}{!}{%\n\\begin{tabular}")
         tex = tex.replace("\\end{tabular}", "\\end{tabular}}")
     (TAB / f"{name}.tex").write_text(tex, encoding="utf-8")

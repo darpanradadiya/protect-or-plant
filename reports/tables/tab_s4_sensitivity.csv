@@ -1,0 +1,11 @@
+scenario,list_changed,baseline_size,scenario_size,jaccard,n_added,n_dropped,plant_tier_1,plant_tier_2,plant_tier_3,added,dropped
+heat index instead of air temperature,plant,66,65,0.7466666666666667,9,10,40,22,3,"AA-16, AA-5, AC-8, AD-10, AG-4, AH-4, AI-4, AJ-4, Z-4","J-10, L-11, N-11, V-3, W-16, X-16, X-4, X-9, Y-20, Z-12"
+plant heat cutoff 0.75,plant,66,75,0.88,9,0,51,21,3,"AA-5, AB-4, AD-10, AG-4, N-9, P-12, Q-11, V-16, X-8",
+plant heat cutoff 0.85,plant,66,53,0.803030303030303,0,13,38,12,3,,"AB-23, AB-6, AC-13, AD-12, AF-10, AG-3, J-10, V-4, W-16, X-4, Y-20, Y-4, Z-8"
+plant canopy cutoff 15th percentile,plant,66,53,0.803030303030303,0,13,38,13,2,,"AA-10, AB-14, AB-23, AB-6, AG-3, K-10, V-5, W-11, W-2, X-10, Y-7, Z-14, Z-8"
+plant canopy cutoff 25th percentile,plant,66,77,0.8571428571428571,11,0,55,19,3,"AC-7, L-10, R-12, T-13, U-14, W-5, W-7, X-17, X-5, Y-6, Z-15",
+protect leafy cutoff 60th percentile,protect,35,43,0.813953488372093,8,0,,,,"D-11, E-25, H-13, N-29, P-20, Q-28, R-25, T-21",
+protect leafy cutoff 75th percentile,protect,35,22,0.6285714285714286,0,13,,,,,"I-13, L-35, M-29, M-33, N-30, N-32, O-28, O-29, P-28, Q-27, Q-29, U-27, Y-26"
+protect loss cutoff -0.5 points,protect,35,49,0.7142857142857143,14,0,,,,"F-22, G-22, I-25, J-11, J-32, L-27, L-29, L-30, N-33, O-13, O-27, R-13, S-20, X-27",
+protect loss cutoff -1.5 points,protect,35,19,0.5428571428571428,0,16,,,,,"J-23, K-31, L-28, L-35, M-33, N-30, N-32, O-29, O-30, P-22, P-26, P-27, Q-29, R-24, S-28, U-27"
+ranks over all hexagons (old ranks),plant,66,52,0.7878787878787878,0,14,40,10,2,,"AB-23, AB-6, AC-13, AD-12, AF-10, AG-3, J-10, L-11, V-4, W-16, X-4, Y-20, Y-4, Z-8"

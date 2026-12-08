@@ -81,7 +81,10 @@
 - speaker_script.md is built from the slide notes. qa_prep.md is written by hand.
 - src/check_presentation.py must pass after any change to the deck, notes, script or Q&A. It checks dashes, fonts, sizes, word counts, sentence length, timing, numbers, citations and layout.
 - src/render_slides.py renders every slide with macOS Quick Look (outside the sandbox) and writes the deck PDF. Look at the renders after every rebuild. Quick Look hangs on python-pptx notes, so the render copies drop them.
-- Green and red mean the two lists. Cite only the report's references.
+- Green and red mean the two lists. Heat and tree cover figures keep the report's plot_style colors, so the slides match the report and the dashboard (decided 2026-12-08).
+- Main slide body text: at most 35 words, list numbers not counted (decided 2026-12-08). Notes may run under the target time, since demo clicks and pauses fill the gap.
+- Present from the .pptx, so the notes show in presenter view. Page through it once in PowerPoint before class, since the renders come from Quick Look. Keep the PDF as a backup.
+- Cite only the report's references.
 
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.

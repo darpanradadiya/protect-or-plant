@@ -227,3 +227,18 @@ Since the Step 8 report update (commit ca07d6c). The 32 removed files are the pe
 | Section 7, screenshots | Figures 11 and 12 showed five layers | Retaken with six layers (Figures 4 and 5 above). Figure 13 was unchanged |
 | Table 8 (LEAP personas), consumers | "Where to send crews" | "Where to look first" |
 | Method flowchart, Appendix D | Already said three pages and named the app and browser tests | No change needed |
+
+# 10. Decisions taken (2026-12-08)
+
+You accepted all four recommendations in Section 2.
+
+| Decision | Choice | What changed |
+|---|---|---|
+| 1. Heat and canopy colors on slides 8 and 9 | Option A: keep the report colors | Nothing in the deck. CLAUDE.md now says heat and tree cover figures keep the plot_style colors |
+| 2. Speaking time | Option A: keep the notes | Nothing. Rehearse once with a timer. If the run ends under 17 minutes, slow down on slides 10 and 15 |
+| 3. Words on main slides | Option A: up to 35 | Nothing in the deck. CLAUDE.md now gives the 35-word limit |
+| 4. Check in PowerPoint | Option A: page through the .pptx once, present from it | You will check the deck in PowerPoint before class. The PDF is the backup |
+
+## Live check after the push
+
+`tests/e2e/live_smoke.py` passed after the Step 9 push (commit 1e5a703). The app was live with the six layers 9 seconds after the check started. It passed at 1366x768 (8.0 s first load) and 1920x1080 (7.3 s), with all three pages.

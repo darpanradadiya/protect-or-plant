@@ -49,14 +49,20 @@
 - field_check = True for AA-10, Y-9 and Y-10 (FIELD_CHECK in src/rules.py). It is a flag, never a rule input. The street level versus rooftop explanation is a hypothesis, not a finding.
 - Every listed hexagon gets a plain-language reason under 30 words, in everyday words (for example "hotter than 9 in 10 hexagons"), never raw ranks.
 
-## Dashboard (Step 5)
-- app/app.py runs the pages in app/views/. Shared data, words and map helpers live in app/dash_common.py.
+## Dashboard (Step 5, redesigned in Step 8)
+- app/app.py runs three pages from app/views/ in the top bar: Explore (default), Rules lab and About. No sidebar. Shared data, words, map, legend, layout CSS, header, footer and filter helpers live in app/dash_common.py.
 - Colors come from src/plot_style.py and cutoffs from src/rules.py. The app never copies them. The Rules lab calls build_lists.
-- Maps use Plotly with the free CARTO basemap. No API keys or tokens.
+- Maps use Plotly with the free CARTO basemap. No API keys or tokens. Plotly cannot auto-fit a map that holds choropleth traces, so FIT_JS in dash_common fits each map to Boston once it has a size.
 - The app accent (sliders, chips, tabs) is plot_style.UI_ACCENT, a neutral gray. Never a list color. tests/test_app.py checks .streamlit/config.toml against it.
 - The app reads only tracked files: data/processed/hex_scored.csv, hex_master.csv and data/app/*.geojson (simplified, display only, built by src/build_app_data.py).
-- app/requirements.txt is the lean list for Streamlit Community Cloud. Do not deploy until approved.
-- tests/test_app.py (Streamlit AppTest) must pass after any change to app/ or src/scoring.py.
+- app/requirements.txt is the lean list for Streamlit Community Cloud. The live app is https://protect-or-plant.streamlit.app. A push to main redeploys it.
+- No page scroll on supported screens (1280x720 to 2560x1440), up, down or sideways. Long content scrolls inside fixed-height panels. Sizes use window units and rem, never fixed pixel layouts. Below 1024 px wide the layout stacks, scrolls down only, and says so.
+- The top of each page says in one or two plain lines what it is and what to do. How to use opens a 3-step st.dialog.
+- Explore has one shared filter bar (neighborhood, list, tier, Reset). Filters persist across tabs and pages (persist_state="session"). A map click opens the Selected hexagon tab. A list row click outlines the hexagon on the map.
+- Every control has a label and a tooltip. Every number has a unit. Legends sit next to the map in plain words. Tiers carry text labels on the map and in legends, never color alone.
+- No repeated content: the screening note appears once (the footer), data dates once (About, Sources and dates).
+- Keep: CSV downloads, the equity lens (off by default, re-sorts only), field check flags and the Source code link.
+- Tests: `.venv/bin/python -m pytest tests/test_app.py` (AppTest) must pass after any change to app/ or src/scoring.py. `.venv/bin/python -m pytest tests/e2e` (Playwright at five screen sizes, axe-core, keyboard and speed) must pass after any change to the app layout. Chromium needs `.venv/bin/python -m playwright install chromium` once. After a push to main, `.venv/bin/python -I tests/e2e/live_smoke.py --wait 900` checks the live app at 1366x768 and 1920x1080.
 
 ## Final report (Step 6)
 - report/protect_or_plant_report.tex is compiled with XeLaTeX to report/protect_or_plant_report.pdf. Keep the Draft 3 preamble styles. Only add to them.

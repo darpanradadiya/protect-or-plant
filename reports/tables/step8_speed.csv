@@ -1,0 +1,7 @@
+Action,Seconds
+"First load, new server (cold)",3.28
+"First load, warm",2.44
+Change the list filter,0.23
+Change the map layer,0.2
+Switch page (Explore to Rules lab),1.26
+Move a Rules lab slider,0.13

@@ -37,25 +37,43 @@ To run only the dashboard, the short list in `app/requirements.txt` is enough.
 
 ### Pages
 
-1. **Overview.** Headline numbers, three findings and a map of both lists.
-2. **Map explorer.** One layer at a time, a neighborhood filter and the priority zone outline.
-3. **Protect list.** Table with tier, reason, stability and acres lost. Filters and CSV download.
-4. **Plant list.** The same, plus the satellite check, residents and field check flags, and an equity lens that only re-sorts the table.
-5. **Rules lab.** Sliders for the cutoffs. The lists are rebuilt with the same code as the official lists.
-6. **Hexagon lookup.** Pick a hexagon or click the map to see why it is or is not on each list.
-7. **About the data.** Sources, dates, licenses, the rules in plain words and the main data issues.
+The app has three pages in the top bar. Each one fits the window with no page scroll on screens from 1280x720 to 2560x1440. Long lists scroll inside their own panel. Below 1024 px wide the layout stacks and the page scrolls down.
+
+1. **Explore.** Four key numbers, one filter bar (neighborhood, list, tier, Reset), a large map with five layers (Lists, Tree cover, Heat, Satellite heat, Low income) and a side panel with three tabs: Plant list, Protect list and Selected hexagon. Click a hexagon on the map to open its card. Click a list row to outline it on the map and read its full reason. Each list downloads as a CSV file. The equity lens re-sorts the plant list by low income share. It never changes who is listed.
+2. **Rules lab.** Sliders for the cutoffs and the heat measure switch, a map of kept, added and dropped hexagons, and tables of the changes. The lists are rebuilt with the same code as the official lists. The official lists never change here.
+3. **About.** How it works, the rules, sources and data dates, data issues and limits, one tab each.
+
+The **How to use** button opens a three-step guide. Filters stay set when you move between pages.
 
 ### Tests
 
+Fast app tests (Streamlit AppTest, about 10 seconds). Every page loads, and every filter, layer, tab, toggle, slider, download, the dialog and Reset are used with their results checked:
+
 ```bash
-.venv/bin/python -m pytest tests
+.venv/bin/python -m pytest tests/test_app.py
 ```
 
-The tests load every page with Streamlit's AppTest, move a Rules lab slider and check that the list size changes.
+Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/step8_after` and results to `reports/tables/step8_*.json`. Install the browser once first:
+
+```bash
+.venv/bin/python -m playwright install chromium
+```
+
+```bash
+.venv/bin/python -m pytest tests/e2e
+```
+
+Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. Screenshots go to `reports/figures/step8_live`:
+
+```bash
+.venv/bin/python -I tests/e2e/live_smoke.py --wait 900
+```
+
+Run everything with `.venv/bin/python -m pytest tests`.
 
 ## Deploy on Streamlit Community Cloud
 
-- Live app: (add the link after deploying)
+- Live app: https://protect-or-plant.streamlit.app
 - Code: https://github.com/darpanradadiya/protect-or-plant
 
 The repository is already set up for Community Cloud:
@@ -89,6 +107,7 @@ Raw data is not in git. The scripts download it again and log every download in 
 | 4 | `src/build_lists.py` | Protect list, plant list, satellite check and sensitivity test. |
 | 5 | `src/build_app_data.py` | Small map files for the dashboard. |
 | 6 | `src/report_figures.py`, `src/report_tables.py`, `src/check_report.py` | Final report figures and tables, then the report checks. |
+| 8 | `tests/e2e`, `src/step8_review_figures.py` | Dashboard screenshots at five screen sizes, then the before and after images for the Step 8 review. |
 
 All cutoffs live in `src/rules.py`. The list builder is `build_lists(df, rules)` in `src/scoring.py`.
 

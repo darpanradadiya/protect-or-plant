@@ -1,0 +1,24 @@
+{
+ "tab_stops": 137,
+ "controls_reached": [
+  "",
+  "explore_map",
+  "f_list",
+  "f_nb",
+  "f_reset",
+  "f_tiers",
+  "help_btn",
+  "layer",
+  "panel_tab",
+  "plant_download",
+  "plant_lens",
+  "plant_table",
+  "pp_footer",
+  "pp_metrics",
+  "zone"
+ ],
+ "missing": [],
+ "nav_links_reached": true,
+ "invisible_stops": [],
+ "stops_without_focus_ring": []
+}

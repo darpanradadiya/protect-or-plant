@@ -1,12 +1,17 @@
 """Dashboard tests with Streamlit's AppTest. Run from the project folder:  .venv/bin/python -m pytest tests
 
-Each page must load without an error, both on its own and through the app's navigation.
-The Rules lab test moves a slider and checks that the plant list size changes.
+Every page loads through the app's top navigation, and every widget is used with its result checked:
+filters, map layers, the zone outline, tabs, the equity lens, downloads, the How to use dialog, Reset,
+the Rules lab sliders and heat measure switch, and the About tabs. Browser checks (screen fit, clicks,
+accessibility) live in tests/e2e.
 """
 
 from __future__ import annotations
 
+import json
 import os
+import re
+import sys
 import tempfile
 from pathlib import Path
 
@@ -20,111 +25,77 @@ ROOT = Path(__file__).resolve().parents[1]
 APP = ROOT / "app" / "app.py"
 VIEWS = sorted((ROOT / "app" / "views").glob("*.py"))
 TIMEOUT = 90
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "app"))
+
+import dash_common as dc  # noqa: E402
+from src import plot_style as ps  # noqa: E402
 
 
-def run_page(path: Path) -> AppTest:
-    return AppTest.from_file(str(path), default_timeout=TIMEOUT).run()
+def app(page: str | None = None) -> AppTest:
+    at = AppTest.from_file(str(APP), default_timeout=TIMEOUT).run()
+    assert not at.exception, [e.value for e in at.exception]
+    if page:
+        at.switch_page(f"views/{page}.py").run()
+        assert not at.exception, [e.value for e in at.exception]
+    return at
 
 
 def metric(at: AppTest, label: str) -> str:
     return next(m.value for m in at.metric if m.label == label)
 
 
-def test_all_seven_pages_exist():
-    assert [p.stem for p in VIEWS] == ["about", "hexagon_lookup", "map_explorer", "overview", "plant_list",
-                                       "protect_list", "rules_lab"]
+def num(at: AppTest, label: str) -> int:
+    return int(metric(at, label).replace(",", ""))
 
 
-@pytest.mark.parametrize("page", VIEWS, ids=lambda p: p.stem)
-def test_page_loads_without_errors(page: Path):
-    at = run_page(page)
+def table(at: AppTest, i: int):
+    """0 = plant list, 1 = protect list on Explore; 0 = added, 1 = dropped on the Rules lab."""
+    return at.dataframe[i].value
+
+
+def traces(at: AppTest) -> list[str]:
+    spec = json.loads(at.get("plotly_chart")[0].proto.spec)
+    return [t.get("name") for t in spec["data"]]
+
+
+def html_text(at: AppTest) -> str:
+    return " ".join(h.proto.body for h in at.html)
+
+
+def check(at: AppTest) -> AppTest:
     assert not at.exception, [e.value for e in at.exception]
-    assert at.title, "every page has a title"
+    return at
 
 
-@pytest.mark.parametrize("page", VIEWS, ids=lambda p: p.stem)
-def test_page_loads_through_navigation(page: Path):
-    at = AppTest.from_file(str(APP), default_timeout=TIMEOUT).run()
-    assert not at.exception
-    at.switch_page(f"views/{page.name}").run()
-    assert not at.exception, [e.value for e in at.exception]
+# ---------------------------------------------------------------- pages
+def test_three_pages():
+    assert [p.stem for p in VIEWS] == ["about", "explore", "rules_lab"]
 
 
-def test_sidebar_links_to_source_code():
-    at = AppTest.from_file(str(APP), default_timeout=TIMEOUT).run()
-    assert not at.exception
-    assert any("[Source code](https://github.com/darpanradadiya/protect-or-plant)" in c.value for c in at.sidebar.caption)
+@pytest.mark.parametrize("page", ["explore", "rules_lab", "about"])
+def test_page_loads_through_navigation(page: str):
+    at = app(page)
+    text = html_text(at)
+    assert "Protect or Plant: Boston trees and heat" in text
+    assert dc.PAGE_HELP[{"explore": "Explore", "rules_lab": "Rules lab", "about": "About"}[page]] in text
+    assert "A screening tool, not a final decision" in text, "the footer note is on every page"
+    assert text.count("A screening tool, not a final decision") == 1, "the screening note appears once"
+    assert [lb.proto.url for lb in at.link_button][-1] == dc.REPO_URL, "Source code link in the footer"
 
 
-def test_overview_headline_numbers():
-    at = run_page(ROOT / "app" / "views" / "overview.py")
-    assert metric(at, "Hexagons screened") == "553"
-    assert metric(at, "Protect list") == "35"
-    assert metric(at, "Plant list") == "66"
-
-
-def test_rules_lab_slider_changes_list_size():
-    at = run_page(ROOT / "app" / "views" / "rules_lab.py")
-    assert metric(at, "Plant list") == "66"
-    at.slider(key="lab_heat").set_value(90).run()
-    assert not at.exception
-    assert int(metric(at, "Plant list")) < 66
-    at.slider(key="lab_loss").set_value(2.0).run()
-    assert int(metric(at, "Protect list")) < 35
-    at.button(key="lab_reset").click().run()
-    assert metric(at, "Plant list") == "66" and metric(at, "Protect list") == "35"
-
-
-def test_plant_equity_lens_resorts_but_keeps_members():
-    at = run_page(ROOT / "app" / "views" / "plant_list.py")
-    before = at.dataframe[0].value
-    at.toggle(key="plant_lens").set_value(True).run()
-    after = at.dataframe[0].value
-    assert set(before["Hexagon"]) == set(after["Hexagon"])
-    shares = after["Low income share (%)"].dropna()
-    assert shares.is_monotonic_decreasing
-    assert any("not part of the rule" in i.value for i in at.info)
-
-
-def test_lookup_explains_a_listed_hexagon():
-    at = run_page(ROOT / "app" / "views" / "hexagon_lookup.py")
-    assert at.info  # the default hexagon gets a status box
-    at.selectbox(key="lookup_hex").set_value("AA-10").run()
-    assert not at.exception
-    assert at.subheader[0].value.startswith("AA-10")
-    assert any("Plant, Tier 3" in s.value for s in at.info)
-    assert any("Field check suggested" in c.value for c in at.caption)
-
-
-def test_map_explorer_every_layer_and_neighborhood_filter():
-    at = run_page(ROOT / "app" / "views" / "map_explorer.py")
-    layers = at.selectbox(key="explorer_layer").options
-    assert len(layers) == 6
-    for layer in layers:
-        at.selectbox(key="explorer_layer").set_value(layer).run()
-        assert not at.exception, (layer, [e.value for e in at.exception])
-    at.multiselect(key="explorer_nbs").set_value(["Dorchester"]).run()
-    at.toggle(key="explorer_zone").set_value(True).run()
-    assert not at.exception
-    assert int(metric(at, "Screened hexagons shown")) < 553
-
-
-def test_list_filters():
-    at = run_page(ROOT / "app" / "views" / "protect_list.py")
-    at.multiselect(key="protect_tiers").set_value(["A"]).run()
-    assert len(at.dataframe[0].value) == 15
-    at = run_page(ROOT / "app" / "views" / "plant_list.py")
-    at.toggle(key="plant_res").set_value(True).run()
-    shown = at.dataframe[0].value
-    assert 0 < len(shown) < 66 and (shown["Residents"] == "Yes").all()
+@pytest.mark.parametrize("page", ["explore", "rules_lab"])
+def test_every_control_has_a_label_and_a_tooltip(page: str):
+    at = app(page)
+    widgets = [*at.selectbox, *at.button_group, *at.toggle, *at.button, *at.download_button, *at.slider]
+    assert len(widgets) >= 6
+    for w in widgets:
+        assert w.label.strip(), w
+        assert w.help and w.help.strip(), f"{w.label} has no tooltip"
 
 
 def test_theme_accent_matches_plot_style():
-    import sys
     import tomllib
-
-    sys.path.insert(0, str(ROOT))
-    from src import plot_style as ps
 
     config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
     accent = config["theme"]["primaryColor"].lower()
@@ -132,27 +103,231 @@ def test_theme_accent_matches_plot_style():
     assert accent not in {c.lower() for c in ps.LIST_COLOR.values()}
 
 
-def test_lookup_shows_signed_net_change():
-    at = run_page(ROOT / "app" / "views" / "hexagon_lookup.py")
+def test_list_colors_come_from_plot_style():
+    assert dc.TIERS[("plant", "1")][0] == ps.LIST_COLOR["plant_dark"]
+    assert dc.TIERS[("plant", "2")][0] == ps.LIST_COLOR["plant_light"]
+    assert dc.TIERS[("protect", "A")][0] == ps.LIST_COLOR["protect_dark"]
+    assert dc.TIERS[("protect", "B")][0] == ps.LIST_COLOR["protect_light"]
+    assert dc.TIER3_EDGE == ps.LIST_COLOR["plant_light"]
+
+
+# ---------------------------------------------------------------- Explore
+def test_explore_key_numbers_and_lists():
+    at = app()
+    assert num(at, "Hexagons screened") == 553
+    assert num(at, "Protect hexagons shown") == 35
+    assert num(at, "Plant hexagons shown") == 66
+    assert num(at, "People in shown hexagons") > 0
+    assert len(table(at, 0)) == 66 and len(table(at, 1)) == 35
+    assert [t.label for t in at.tabs][:3] == dc.PANEL_TABS
+    assert table(at, 0)["#"].is_monotonic_increasing, "plant list in list order"
+
+
+def test_neighborhood_filter_changes_numbers_tables_and_map():
+    at = app()
+    at.selectbox(key="f_nb").set_value("Dorchester").run()
+    check(at)
+    assert 0 < num(at, "Hexagons screened") < 553
+    plant, protect = table(at, 0), table(at, 1)
+    assert num(at, "Plant hexagons shown") == len(plant) < 66
+    assert num(at, "Protect hexagons shown") == len(protect) < 35
+    assert set(plant["Neighborhood"]) <= {"Dorchester"} and set(protect["Neighborhood"]) <= {"Dorchester"}
+    assert {"Dimmed", "Chosen neighborhood"} <= set(traces(at))
+    assert "Faded: outside Dorchester" in html_text(at)
+
+
+def test_list_switch_and_tier_pills():
+    at = app()
+    at.segmented_control(key="f_list").set_value("Protect list").run()
+    check(at)
+    assert at.pills(key="f_tiers").options == ["Protect A", "Protect B"]
+    assert num(at, "Plant hexagons shown") == 0 and len(table(at, 0)) == 0
+    at.pills(key="f_tiers").set_value(["protect:A"]).run()
+    check(at)
+    assert len(table(at, 1)) == 15 and set(table(at, 1)["Tier"]) == {"A"}
+    assert num(at, "Protect hexagons shown") == 15
+    at.segmented_control(key="f_list").set_value("Plant list").run()
+    assert at.pills(key="f_tiers").value == ["plant:1", "plant:2", "plant:3"]
+    at.pills(key="f_tiers").set_value(["plant:3"]).run()
+    assert len(table(at, 0)) == 3 and num(at, "Protect hexagons shown") == 0
+
+
+@pytest.mark.parametrize("layer", dc.LAYERS)
+def test_every_map_layer(layer: str):
+    at = app()
+    at.segmented_control(key="layer").set_value(layer).run()
+    check(at)
+    names = traces(at)
+    if layer == "Lists":
+        assert "Listed" in names and "Tier labels" in names
+        legend = html_text(at)
+        for code in dc.TIER_CODES:  # tiers carry text labels, not color only
+            assert dc.TIERS[tuple(code.split(":"))][2] in legend
+    else:
+        assert layer in names
+        assert dc.NUMERIC[layer][2] in html_text(at), "the legend names the layer and its unit"
+
+
+def test_zone_outline_toggle():
+    at = app()
+    assert "Priority zone" not in traces(at)
+    at.toggle(key="zone").set_value(True).run()
+    check(at)
+    assert "Priority zone" in traces(at)
+    assert "Priority zone (comparison only)" in html_text(at)
+
+
+def test_equity_lens_resorts_but_keeps_members():
+    at = app()
+    before = table(at, 0)
+    at.toggle(key="plant_lens").set_value(True).run()
+    check(at)
+    after = table(at, 0)
+    assert set(before["Hexagon"]) == set(after["Hexagon"])
+    assert after["Low income share (%)"].dropna().is_monotonic_decreasing
+    assert "Income never enters the rule" in html_text(at)
+
+
+def test_downloads():
+    at = app()
+    for key in ("plant_download", "protect_download"):
+        at.download_button(key=key).click().run()
+        check(at)
+    labels = {b.key: b.label for b in at.download_button}
+    assert labels == {"plant_download": "CSV", "protect_download": "CSV"}
+
+
+def test_how_to_use_dialog():
+    at = app()
+    at.button(key="help_btn").click().run()
+    check(at)
+    text = " ".join(m.value for m in at.markdown)
+    for step in ("Choose what to see", "Click to learn why", "Test the rules"):
+        assert step in text
+
+
+def test_reset_restores_every_filter():
+    at = app()
+    at.selectbox(key="f_nb").set_value("Dorchester").run()
+    at.segmented_control(key="f_list").set_value("Plant list").run()
+    at.segmented_control(key="layer").set_value("Heat").run()
+    at.toggle(key="zone").set_value(True).run()
+    at.toggle(key="plant_lens").set_value(True).run()
+    at.selectbox(key="sel_hex").set_value("X-13").run()
+    at.button(key="f_reset").click().run()
+    check(at)
+    assert at.selectbox(key="f_nb").value == dc.ALL_NB
+    assert at.segmented_control(key="f_list").value == "Both lists"
+    assert at.pills(key="f_tiers").value == dc.TIER_CODES
+    assert at.segmented_control(key="layer").value == "Lists"
+    assert not at.toggle(key="zone").value and not at.toggle(key="plant_lens").value
+    assert at.selectbox(key="sel_hex").value is None
+    assert num(at, "Plant hexagons shown") == 66 and num(at, "Protect hexagons shown") == 35
+
+
+def test_filters_persist_across_pages():
+    at = app()
+    at.selectbox(key="f_nb").set_value("Dorchester").run()
+    at.segmented_control(key="layer").set_value("Tree cover").run()
+    n = num(at, "Hexagons screened")
+    at.switch_page("views/rules_lab.py").run()
+    at.switch_page("views/about.py").run()
+    at.switch_page("views/explore.py").run()
+    check(at)
+    assert at.selectbox(key="f_nb").value == "Dorchester"
+    assert at.segmented_control(key="layer").value == "Tree cover"
+    assert num(at, "Hexagons screened") == n
+
+
+def test_selected_hexagon_card():
+    at = app()
+    assert "No hexagon selected yet" in " ".join(m.value for m in at.markdown)
+    at.selectbox(key="sel_hex").set_value("AA-10").run()
+    check(at)
+    text = " ".join(m.value for m in at.markdown)
+    assert "Plant 3: not confirmed from space." in text
+    assert any("Field check suggested" in c.value for c in at.caption)
+    assert "Selected" in traces(at), "the selected hexagon is outlined on the map"
     values = at.table[0].value
-    row = values[values["Measure"] == "Net tree cover change 2019 to 2024"]["Value"].iloc[0]
-    assert row.startswith("+") and row.endswith("acres")  # X-13 gained cover
-    at.selectbox(key="lookup_hex").set_value("P-28").run()  # top of the protect list
+    net = values[values["Measure"] == "Net tree cover change 2019 to 2024"]["Value"].iloc[0]
+    at.selectbox(key="sel_hex").set_value("P-28").run()  # top of the protect list
     values = at.table[0].value
     assert values[values["Measure"] == "Net tree cover change 2019 to 2024"]["Value"].iloc[0].startswith("-")
+    assert net.endswith("acres")
 
 
-def test_outlined_groups_get_a_legend_marker_with_their_edge():
-    import sys
-
-    sys.path.insert(0, str(ROOT / "app"))
-    import dash_common as dc
-
-    df = dc.load_hexes()
+def test_selected_row_shows_full_reason_under_the_list():
+    at = app()
+    at.selectbox(key="sel_hex").set_value("X-13").run()
+    check(at)
     out, _ = dc.baseline()
-    fig = dc.new_map(600)
-    dc.add_lists(fig, out, dc.hover_text(df, out))
-    tier3 = [t for t in fig.data if t.name and t.name.startswith("Plant, Tier 3")]
-    proxy = [t for t in tier3 if t.type == "scatter"]
-    assert len(proxy) == 1 and proxy[0].marker.line.color == dc.C["plant_light"]
-    assert all(not t.showlegend for t in tier3 if t.type == "choroplethmap")
+    assert out.at["X-13", "reason"] in html_text(at)
+    at.button(key="plant_open").click().run()
+    assert at.session_state["panel_tab"] == "Selected hexagon"
+
+
+def test_map_click_and_row_click_callbacks():
+    import streamlit as st
+
+    st.session_state["explore_map"] = {"selection": {"points": [{"location": "X-13"}]}}
+    dc.on_map_select("explore_map")
+    assert st.session_state["sel_hex"] == "X-13" and st.session_state["panel_tab"] == "Selected hexagon"
+    st.session_state["plant_table"] = {"selection": {"rows": [1], "columns": []}}
+    st.session_state["plant_table_ids"] = ["X-13", "U-3"]
+    dc.on_row_select("plant_table")
+    assert st.session_state["sel_hex"] == "U-3"
+    assert dc.selected_hex({"selection": {"points": [{"customdata": ["hover", "P-28"]}]}}) == "P-28"
+    assert dc.selected_hex({"selection": {"points": []}}) is None
+
+
+# ---------------------------------------------------------------- Rules lab
+def test_rules_lab_sliders_measure_and_reset():
+    at = app("rules_lab")
+    assert metric(at, "Plant list, hexagons") == "66" and metric(at, "Protect list, hexagons") == "35"
+    assert metric(at, "Plant list, same as official") == "100%"
+    at.slider(key="lab_heat").set_value(90).run()
+    check(at)
+    assert int(metric(at, "Plant list, hexagons")) < 66
+    assert len(table(at, 1)) == 66 - int(metric(at, "Plant list, hexagons")), "dropped table lists the change"
+    at.slider(key="lab_canopy").set_value(30).run()
+    at.slider(key="lab_heat").set_value(80).run()
+    assert int(metric(at, "Plant list, hexagons")) > 66 and len(table(at, 0)) > 0
+    at.segmented_control(key="lab_measure").set_value("Heat index").run()
+    check(at)
+    assert metric(at, "Plant list, same as official") != "100%"
+    at.slider(key="lab_loss").set_value(2.0).run()
+    at.slider(key="lab_leafy").set_value(80).run()
+    at.segmented_control(key="lab_which").set_value("Protect list").run()
+    check(at)
+    assert int(metric(at, "Protect list, hexagons")) < 35
+    assert "Kept on the protect list" in html_text(at)
+    at.button(key="lab_reset").click().run()
+    check(at)
+    assert metric(at, "Plant list, hexagons") == "66" and metric(at, "Protect list, hexagons") == "35"
+    assert len(table(at, 0)) == 0 and len(table(at, 1)) == 0
+
+
+def test_rules_lab_never_changes_the_official_lists():
+    at = app("rules_lab")
+    at.slider(key="lab_heat").set_value(95).run()
+    at.switch_page("views/explore.py").run()
+    check(at)
+    assert num(at, "Plant hexagons shown") == 66
+
+
+# ---------------------------------------------------------------- About
+def test_about_tabs_sources_and_findings():
+    at = app("about")
+    assert [t.label for t in at.tabs] == ["How it works", "Rules", "Sources and dates", "Data issues", "Limits"]
+    sources = at.table[0].value
+    assert len(sources) == 9 and sources["Downloaded"].str.len().gt(0).all()
+    n_findings = len(re.findall(r"^\| F\d+ ", (ROOT / "reports" / "findings_log.md").read_text(), flags=re.M))
+    assert len(at.dataframe[0].value) == n_findings
+    text = " ".join(m.value for m in at.markdown)
+    for word in ("553 of 682 hexagons", "Tier 1", "never decide who is on a list", "Two heat products"):
+        assert word in text
+
+
+def test_no_em_dashes_in_app_text():
+    for path in [ROOT / "app" / "dash_common.py", *VIEWS]:
+        assert "—" not in path.read_text(encoding="utf-8"), path.name

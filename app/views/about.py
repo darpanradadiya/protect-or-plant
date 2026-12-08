@@ -1,6 +1,5 @@
-"""About the data: sources, the rules in plain words, the main data issues and licenses."""
+"""About: how the lists are made, the rules, sources and dates, data issues and limits. One tab each."""
 
-import re
 import sys
 from pathlib import Path
 
@@ -17,7 +16,6 @@ df = dc.load_hexes()
 out, cut = dc.baseline()
 R = dc.BASELINE
 log = dc.data_log()
-FINDINGS = dc.ROOT / "reports" / "findings_log.md"
 
 # (what it is, what we use it for, when the data is from, text that finds its rows in data/DATA_LOG.csv)
 SOURCES = [
@@ -73,81 +71,94 @@ def source_table() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-@st.cache_data(show_spinner=False)
-def findings() -> pd.DataFrame:
-    rows = []
-    for line in FINDINGS.read_text(encoding="utf-8").splitlines():
-        if re.match(r"^\| F\d+ ", line):
-            cells = [c.strip() for c in line.strip().strip("|").split("|")]
-            rows.append(cells[:5])
-    return pd.DataFrame(rows, columns=["ID", "Step", "What", "Evidence", "How handled"])
-
-
-st.title("About the data")
-st.info("**This is a screening tool, not a final decision.** It points to places worth a closer look. Every "
-        "listed hexagon still needs a site visit, local knowledge and community input before any work is planned.",
-        icon=":material/info:")
-st.markdown(f"{dc.HEX_WORDS} Tiles cut by the shore or the city edge are smaller.")
-
-st.header("Sources")
-st.table(source_table(), hide_index=True)
-st.caption("Download dates and licenses come from data/DATA_LOG.csv. Two heat products exist for July 2019. "
-           "This tool uses only the Heat Watch campaign. The heat hours layer in the priority zone data comes from a "
-           "separate model and is never mixed in.")
-
-st.header("How the lists are made")
+dc.header("About")
 excl = df["exclusion_reason"].str.split(";").explode().replace("", pd.NA).dropna().value_counts()
 excl_words = {"tiny": "less than a tenth of the tile is land", "water": "all water", "airport": "Logan Airport",
               "harbor_islands": "Harbor Islands", "heat_missing": "no heat reading"}
 n_in = int(df["in_analysis"].sum())
-st.markdown(
-    f"**1. Which hexagons are screened.** {n_in} of {len(df)} hexagons are screened. The rest are left out for at "
-    "least one of these reasons: " + "; ".join(f"{excl_words.get(k, k)} ({v})" for k, v in excl.items()) + ". "
-    "Clipped edge tiles with enough land stay in."
-)
-st.markdown(
-    "**2. Heat.** For each time of day (6 am, 3 pm, 7 pm) we rank the screened hexagons from coolest to hottest. "
-    "We average the three ranks and rank that average again. *Hotter than 8 in 10 hexagons* means hotter than 80 "
-    "percent of screened hexagons. The main measure is air temperature. The heat index is a test."
-)
-st.markdown(
-    f"**3. Protect list.** Tree cover in 2019 of at least {cut['leafy_canopy_2019_pct']:.1f}% (the leafiest "
-    f"{100 * (1 - R.protect_leafy_pctile):.0f} percent) **and** a loss of at least {abs(R.protect_loss_max):g} "
-    f"point from 2019 to 2024. Smaller changes are treated as noise. Tier A also lost at least "
-    f"{abs(R.protect_prior_loss_max):g} point from 2014 to 2019."
-)
-st.markdown(
-    f"**4. Plant list.** Hotter than {100 * R.plant_heat_min:.0f} percent of screened hexagons **and** tree cover in "
-    f"2024 of {cut['low_canopy_2024_pct']:.1f}% or less (the barest {100 * R.plant_canopy_pctile:.0f} percent)."
-)
-st.markdown(
-    f"**5. Satellite check.** Is a plant hexagon still hot from space in 2024 and 2025? Warmer than "
-    f"{100 * R.sat_hot_min:.0f} percent of hexagons = still hot (Tier 1). Between {100 * R.sat_mixed_min:.0f} and "
-    f"{100 * R.sat_hot_min:.0f} percent = middling (Tier 2). Cooler, but on the shore or a clipped tile = unclear "
-    "(Tier 2). Cooler and inland = not confirmed (Tier 3). A hexagon needs at least 3 clear scenes."
-)
-st.markdown(
-    "**6. What never enters a rule.** Income, race, age, priority zones and the heat hours layer are shown for "
-    "context only. They never decide who is on a list."
-)
-st.markdown(
-    "**7. How stable the lists are.** We changed one rule at a time and rebuilt the lists. A hexagon is *core* when "
-    "it stays on its list in every test but at most one. Otherwise it is *borderline*."
-)
 
-st.header("Main data issues")
-st.table(pd.DataFrame(TOP_ISSUES, columns=["Findings log", "Issue and how we handled it"]), hide_index=True)
-f = findings()
-with st.expander(f"Full findings log ({len(f)} rows)"):
-    st.dataframe(f, hide_index=True, width="stretch", height=420)
+with st.container(key="pp_body"):
+    with st.container(key="about_box"):
+        t_how, t_rules, t_src, t_issues, t_limits = st.tabs(
+            ["How it works", "Rules", "Sources and dates", "Data issues", "Limits"], key="about_tab", height="stretch")
 
-st.header("Licenses and credits")
-st.markdown(
-    "- City of Boston open data on Analyze Boston: Open Data Commons Public Domain Dedication and License (PDDL).\n"
-    "- Tree canopy and Heat Watch hexagon files: no license is listed on the data portal. The data dictionary says "
-    "there are no restrictions on use and no warranty (City of Boston and University of Vermont).\n"
-    "- Landsat Collection 2: public domain (USGS), read through Microsoft Planetary Computer.\n"
-    "- Basemap: CARTO Positron tiles with OpenStreetMap data (no API key).\n"
-    "- Built by Darpan Radadiya for the ALY6980 capstone, Fall 2026. Sponsor: Prof. Roy Wada."
-)
-dc.screening_note()
+with t_how:
+    st.markdown(
+        f"**What this is.** A screening tool for Boston's trees and heat. It points to places worth a closer look. "
+        f"{dc.HEX_WORDS} Tiles cut by the shore or the city edge are smaller.\n\n"
+        f"**Two lists.** The *protect list* holds leafy places that recently lost tree cover: keep the trees they "
+        f"still have. The *plant list* holds hot places with few trees: candidates for new trees.\n\n"
+        f"**Which hexagons are screened.** {n_in} of {len(df)} hexagons. The rest are left out for at least one of "
+        "these reasons: " + "; ".join(f"{excl_words.get(k, k)} ({v})" for k, v in excl.items()) + ". Clipped edge "
+        "tiles with enough land stay in.\n\n"
+        "**Heat.** For each time of day (6 am, 3 pm, 7 pm) the screened hexagons are ranked from coolest to hottest. "
+        "The three ranks are averaged and ranked again. *Hotter than 8 in 10 hexagons* means hotter than 80% of "
+        "screened hexagons. The main measure is air temperature. The heat index is a test only.\n\n"
+        "**Satellite check.** Is a plant hexagon still hot from space in the summers of 2024 and 2025? This sets the "
+        "plant tiers. A hexagon needs at least 3 clear summer scenes.\n\n"
+        "**How stable the lists are.** One rule at a time was changed and the lists rebuilt. A hexagon is *core* "
+        "when it stays on its list in every test but at most one. Otherwise it is *borderline*.\n\n"
+        "**Reading the map.** Tier letters and numbers are printed on the hexagons, so color is never the only cue. "
+        "Gray hexagons are not screened. Hover for a summary, click for the full card.")
+    st.caption("Built by Darpan Radadiya for the ALY6980 capstone, Fall 2026. Sponsor: Prof. Roy Wada.")
+
+with t_rules:
+    st.markdown(
+        f"**Protect list.** Tree cover in 2019 of at least {cut['leafy_canopy_2019_pct']:.1f}% (the leafiest "
+        f"{100 * (1 - R.protect_leafy_pctile):.0f}% of screened hexagons), and a loss of at least "
+        f"{abs(R.protect_loss_max):g} point from 2019 to 2024. Smaller changes are treated as noise.\n"
+        f"- Tier A also lost at least {abs(R.protect_prior_loss_max):g} point from 2014 to 2019, so the loss repeats. "
+        "Tier A comes first, then the largest loss.\n"
+        "- Tier B lost tree cover from 2019 to 2024 only.\n\n"
+        f"**Plant list.** Hotter than {100 * R.plant_heat_min:.0f}% of screened hexagons, and tree cover in 2024 of "
+        f"{cut['low_canopy_2024_pct']:.1f}% or less (the barest {100 * R.plant_canopy_pctile:.0f}%).\n"
+        f"- Tier 1: still hot from space (warmer than {100 * R.sat_hot_min:.0f}% of hexagons in 2024 and 2025).\n"
+        f"- Tier 2: middling ({100 * R.sat_mixed_min:.0f}% to {100 * R.sat_hot_min:.0f}%), or cooler but on the "
+        "shore or a clipped tile, where the satellite picture is blurry.\n"
+        "- Tier 3: cooler from space and inland, so not confirmed.\n"
+        "- Within a tier, places where people live come first, then the hottest and barest.\n\n"
+        "**What never enters a rule.** Income, race, age, priority zones and the heat hours layer are shown for "
+        "context only. They never decide who is on a list.\n\n"
+        "**Field check.** Three plant hexagons (" + ", ".join(sorted(dc.FIELD_CHECK)) + ") are hot on the street "
+        "but not from space. They are flagged for a visit. The street versus rooftop explanation is an idea to "
+        "test, not a finding.\n\n"
+        "Try other cutoffs on the Rules lab page. The official lists do not change there.")
+
+with t_src:
+    st.markdown("**Sources and data dates.** Download dates and licenses come from the project data log.")
+    st.table(source_table(), hide_index=True)
+    st.markdown(
+        "Two heat products exist for July 2019. This tool uses only the Heat Watch campaign. The heat hours layer "
+        "in the priority zone data comes from a separate model and is never mixed in.\n\n"
+        "**Licenses and credits**\n"
+        "- City of Boston open data on Analyze Boston: Open Data Commons Public Domain Dedication and License (PDDL).\n"
+        "- Tree canopy and Heat Watch hexagon files: no license is listed on the data portal. The data dictionary "
+        "says there are no restrictions on use and no warranty (City of Boston and University of Vermont).\n"
+        "- Landsat Collection 2: public domain (USGS), read through Microsoft Planetary Computer.\n"
+        "- Basemap: CARTO Positron tiles with OpenStreetMap data (no API key).")
+
+with t_issues:
+    st.markdown("**Main data issues and how they were handled.** IDs point to rows in the full findings log below.")
+    st.table(pd.DataFrame(TOP_ISSUES, columns=["Findings log", "Issue and how it was handled"]), hide_index=True)
+    f = dc.findings()
+    st.markdown(f"**Full findings log ({len(f)} rows).** Scroll inside the table to read more.")
+    st.dataframe(f, hide_index=True, width="stretch", height=360, key="findings_table")
+
+with t_limits:
+    st.markdown(
+        "**A screening tool, not a final decision.** A listed hexagon is a place to look first. Every place still "
+        "needs a site visit, local knowledge and community input before any work is planned.\n\n"
+        "- **One summer of street heat.** The street heat comes from one volunteer campaign in July 2019. Other "
+        "summers may look different.\n"
+        "- **Satellite heat is ground heat.** It measures roofs and pavement, not the air people breathe, and it is "
+        "blurry at the shore.\n"
+        "- **Old social data.** Residents and income come from census estimates for 2008 to 2012. They are context "
+        "only.\n"
+        "- **Big tiles.** Each hexagon is 62 acres, so one hot block or one lost grove can be averaged away.\n"
+        "- **Rules are choices.** Cutoffs such as 80% and 1 point are judgment calls. The Rules lab shows how the "
+        "lists move when they change.\n"
+        "- **Equity is not scored.** Lower income places run a little hotter, but most sit below the plant cutoff. "
+        "A strict cutoff can skip them, so use the equity lens and the priority zones alongside the lists.")
+    st.link_button("Read the code and the full report on GitHub", dc.REPO_URL, icon=":material/code:")
+
+dc.footer()

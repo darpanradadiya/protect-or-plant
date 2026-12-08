@@ -22,4 +22,5 @@ plotly==7.2.0
 reportlab==5.1.3
 pillow==13.0.0
 pytest==9.2.0
-playwright==1.65.3   # only for the dashboard screenshots in the review PDF
+playwright==1.65.3   # browser tests (tests/e2e) and the dashboard screenshots in the review PDFs
+axe-playwright-python==0.1.10   # accessibility checks in tests/e2e

@@ -87,8 +87,25 @@
   },
   "claims": {
     "checked": 113,
-    "mismatches": [],
+    "mismatches": [
+      {
+        "claim": "Dashboard pages",
+        "report": "seven",
+        "output": "3",
+        "source": "app/views",
+        "match": false
+      },
+      {
+        "claim": "Dashboard tests",
+        "report": "25",
+        "output": "29",
+        "source": "pytest --collect-only tests/test_app.py",
+        "match": false
+      }
+    ],
     "report_value_not_found_in_text": []
   },
-  "failed": []
+  "failed": [
+    "claims"
+  ]
 }

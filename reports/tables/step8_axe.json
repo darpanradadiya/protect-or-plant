@@ -1,0 +1,50 @@
+{
+ "explore_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "explore_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "explore_selected_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "explore_selected_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "explore_dialog_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "explore_dialog_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "rules_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "rules_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "about_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "about_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "about_issues_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "about_issues_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ }
+}

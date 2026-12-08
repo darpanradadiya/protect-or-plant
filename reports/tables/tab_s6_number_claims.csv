@@ -110,5 +110,5 @@ Lost cover 2019 to 2024 (1 point dead zone),87,87,eda_results.json c6,True
 Steady 2019 to 2024,274,274,eda_results.json c6,True
 Gained 2019 to 2024,192,192,eda_results.json c6,True
 Canopy change Moran's I,0.27,0.27,tab_c4_morans_i.csv,True
-Dashboard pages,seven,seven,app/views,True
-Dashboard tests,25,25,pytest --collect-only tests/test_app.py,True
+Dashboard pages,seven,3,app/views,False
+Dashboard tests,25,29,pytest --collect-only tests/test_app.py,False

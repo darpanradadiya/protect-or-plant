@@ -1,0 +1,842 @@
+{
+ "1280x720": {
+  "states_checked": 21,
+  "states": {
+   "explore": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Lists": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Tree cover": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Heat": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Satellite heat": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "layer Low income": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "zone on": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Protect list": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Selected hexagon": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Plant list": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "equity lens": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "Dorchester": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "selected hexagon": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "rules lab": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "rules lab changed": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "about": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   },
+   "about Rules": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   },
+   "about Sources and dates": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   },
+   "about Data issues": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   },
+   "about Limits": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   },
+   "about How it works": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 3
+   }
+  },
+  "actions": [
+   "5 map layers",
+   "zone toggle",
+   "3 panel tabs",
+   "equity lens",
+   "How to use dialog",
+   "neighborhood, list, 5 tier pills, Reset",
+   "map click",
+   "row click and Full card",
+   "2 CSV downloads",
+   "Source code link",
+   "Rules lab slider, heat measure, list switch, Reset",
+   "5 About tabs",
+   "3 nav items, state kept"
+  ],
+  "console_errors": []
+ },
+ "1366x768": {
+  "states_checked": 21,
+  "states": {
+   "explore": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Lists": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Tree cover": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Heat": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Satellite heat": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "layer Low income": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "zone on": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Protect list": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Selected hexagon": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Plant list": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "equity lens": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "Dorchester": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "selected hexagon": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "rules lab": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "rules lab changed": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "about": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   },
+   "about Rules": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   },
+   "about Sources and dates": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   },
+   "about Data issues": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   },
+   "about Limits": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   },
+   "about How it works": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 3
+   }
+  },
+  "actions": [
+   "5 map layers",
+   "zone toggle",
+   "3 panel tabs",
+   "equity lens",
+   "How to use dialog",
+   "neighborhood, list, 5 tier pills, Reset",
+   "map click",
+   "row click and Full card",
+   "2 CSV downloads",
+   "Source code link",
+   "Rules lab slider, heat measure, list switch, Reset",
+   "5 About tabs",
+   "3 nav items, state kept"
+  ],
+  "console_errors": []
+ },
+ "1440x900": {
+  "states_checked": 21,
+  "states": {
+   "explore": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Lists": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Tree cover": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Heat": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Satellite heat": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "layer Low income": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "zone on": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Protect list": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Selected hexagon": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Plant list": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "equity lens": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "Dorchester": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "selected hexagon": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "rules lab": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "rules lab changed": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "about": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   },
+   "about Rules": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   },
+   "about Sources and dates": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   },
+   "about Data issues": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   },
+   "about Limits": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   },
+   "about How it works": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 3
+   }
+  },
+  "actions": [
+   "5 map layers",
+   "zone toggle",
+   "3 panel tabs",
+   "equity lens",
+   "How to use dialog",
+   "neighborhood, list, 5 tier pills, Reset",
+   "map click",
+   "row click and Full card",
+   "2 CSV downloads",
+   "Source code link",
+   "Rules lab slider, heat measure, list switch, Reset",
+   "5 About tabs",
+   "3 nav items, state kept"
+  ],
+  "console_errors": []
+ },
+ "1920x1080": {
+  "states_checked": 21,
+  "states": {
+   "explore": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Lists": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Tree cover": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Heat": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Satellite heat": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "layer Low income": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "zone on": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Protect list": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Selected hexagon": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Plant list": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "equity lens": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "Dorchester": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "selected hexagon": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "rules lab": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "rules lab changed": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "about": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   },
+   "about Rules": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   },
+   "about Sources and dates": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   },
+   "about Data issues": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   },
+   "about Limits": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   },
+   "about How it works": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 3
+   }
+  },
+  "actions": [
+   "5 map layers",
+   "zone toggle",
+   "3 panel tabs",
+   "equity lens",
+   "How to use dialog",
+   "neighborhood, list, 5 tier pills, Reset",
+   "map click",
+   "row click and Full card",
+   "2 CSV downloads",
+   "Source code link",
+   "Rules lab slider, heat measure, list switch, Reset",
+   "5 About tabs",
+   "3 nav items, state kept"
+  ],
+  "console_errors": []
+ },
+ "2560x1440": {
+  "states_checked": 21,
+  "states": {
+   "explore": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Lists": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Tree cover": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Heat": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Satellite heat": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "layer Low income": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "zone on": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Protect list": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Selected hexagon": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Plant list": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "equity lens": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "Dorchester": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "selected hexagon": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "rules lab": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "rules lab changed": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "about": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   },
+   "about Rules": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   },
+   "about Sources and dates": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   },
+   "about Data issues": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   },
+   "about Limits": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   },
+   "about How it works": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 3
+   }
+  },
+  "actions": [
+   "5 map layers",
+   "zone toggle",
+   "3 panel tabs",
+   "equity lens",
+   "How to use dialog",
+   "neighborhood, list, 5 tier pills, Reset",
+   "map click",
+   "row click and Full card",
+   "2 CSV downloads",
+   "Source code link",
+   "Rules lab slider, heat measure, list switch, Reset",
+   "5 About tabs",
+   "3 nav items, state kept"
+  ],
+  "console_errors": []
+ }
+}

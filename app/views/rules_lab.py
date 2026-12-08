@@ -1,4 +1,8 @@
-"""Rules lab: move the cutoffs and see how the lists change. Calls build_lists on every change."""
+"""Rules lab: move the cutoffs and see how the lists change. Calls build_lists on every change.
+
+One screen: sliders on the left, the change map in the middle, added and dropped hexagons on the right.
+The official lists on the Explore page never change here.
+"""
 
 import sys
 from pathlib import Path
@@ -20,6 +24,7 @@ DEFAULTS = {
     "lab_measure": next(k for k, v in MEASURES.items() if v == B.heat_measure),
     "lab_leafy": round(100 * B.protect_leafy_pctile),
     "lab_loss": abs(B.protect_loss_max),
+    "lab_which": "Plant list",
 }
 for k, v in DEFAULTS.items():
     st.session_state.setdefault(k, v)
@@ -36,71 +41,83 @@ def jaccard(x: set, y: set) -> float:
 
 df = dc.load_hexes()
 base, base_cut = dc.baseline()
-
-st.title("Rules lab")
-st.markdown("Move a cutoff and the lists are rebuilt at once with the same code as the official lists. "
-            "**These sliders do not change the official lists on the other pages.**")
-
-left, right = st.columns([1, 2.3], gap="large")
-with left:
-    st.markdown("##### Plant list")
-    st.slider("Hot means hotter than this percent of hexagons", 60, 95, step=1, key="lab_heat",
-              help=f"Baseline: {DEFAULTS['lab_heat']}.")
-    st.slider("Few trees means among the barest this percent of hexagons", 5, 40, step=1, key="lab_canopy",
-              help=f"Baseline: {DEFAULTS['lab_canopy']}.")
-    st.radio("Heat measure", list(MEASURES), key="lab_measure", horizontal=True,
-             help="The heat index adds humidity. Air temperature agrees better with the satellite data.")
-    st.markdown("##### Protect list")
-    st.slider("Leafy means tree cover at or above this percentile", 50, 90, step=1, key="lab_leafy",
-              help=f"Baseline: {DEFAULTS['lab_leafy']} (the leafiest third).")
-    st.slider("Losing trees means a loss of at least this many points", 0.25, 3.0, step=0.25, key="lab_loss",
-              help=f"Baseline: {DEFAULTS['lab_loss']:g}. Tree cover is measured in percentage points of land.")
-    st.button("Reset to the baseline", on_click=reset, key="lab_reset", icon=":material/restart_alt:")
-
 rules = B.with_(plant_heat_min=st.session_state["lab_heat"] / 100,
                 plant_canopy_pctile=st.session_state["lab_canopy"] / 100,
-                heat_measure=MEASURES[st.session_state["lab_measure"]],
+                heat_measure=MEASURES[st.session_state["lab_measure"] or DEFAULTS["lab_measure"]],
                 protect_leafy_pctile=st.session_state["lab_leafy"] / 100,
                 protect_loss_max=-float(st.session_state["lab_loss"]))
 out, cut = dc.run_rules(rules)
+sets = {n: (dc.list_ids(out, n), dc.list_ids(base, n)) for n in ("plant", "protect")}
 
-sets = {n: (dc.list_ids(out, n), dc.list_ids(base, n)) for n in ("protect", "plant")}
-with right:
-    m = st.columns(4)
-    for i, (n, label) in enumerate([("protect", "Protect list"), ("plant", "Plant list")]):
-        now, was = sets[n]
-        m[i].metric(label, f"{len(now)}", delta=f"{len(now) - len(was):+d} vs baseline" if now != was else "same as baseline",
-                    delta_color="off", delta_arrow="auto" if len(now) != len(was) else "off")
-        m[i + 2].metric(f"{label} overlap", f"{jaccard(now, was):.2f}",
-                        help="Hexagons on both the new and the baseline list, divided by hexagons on either. "
-                             "1.00 = the same hexagons.")
-    st.caption(f"With these cutoffs: leafy = {cut['leafy_canopy_2019_pct']:.1f}% tree cover or more in 2019; "
-               f"few trees = {cut['low_canopy_2024_pct']:.1f}% or less in 2024.")
+metrics = []
+for n, label in [("plant", "Plant list"), ("protect", "Protect list")]:
+    now, was = sets[n]
+    diff = len(now) - len(was)
+    metrics.append((f"{label}, hexagons", f"{len(now)}",
+                    f"Hexagons on the {label.lower()} with these cutoffs. The official list has {len(was)} "
+                    f"({'same count' if diff == 0 else f'{diff:+d} here'})."))
+for n, label in [("plant", "Plant list"), ("protect", "Protect list")]:
+    now, was = sets[n]
+    metrics.append((f"{label}, same as official", f"{100 * jaccard(now, was):.0f}%",
+                    "Hexagons on both this list and the official list, as a share of hexagons on either. 100% = "
+                    "exactly the same hexagons."))
+dc.header("Rules lab", metrics=metrics)
 
-    which = st.radio("Show changes for", ["Plant list", "Protect list"], key="lab_which", horizontal=True)
+with st.container(key="pp_body"):
+    left, mid, right = st.columns([1, 1.7, 1.25], gap="medium")
+
+with left.container(key="lab_left", gap="small"):
+    st.markdown("**Plant list cutoffs**")
+    st.slider("Hot means hotter than this share of hexagons (%)", 60, 95, step=1, key="lab_heat",
+              persist_state="session", format="%d%%",
+              help=f"Official cutoff: {DEFAULTS['lab_heat']}%. Higher = fewer, hotter places.")
+    st.slider("Few trees means among the barest this share of hexagons (%)", 5, 40, step=1, key="lab_canopy",
+              persist_state="session", format="%d%%",
+              help=f"Official cutoff: {DEFAULTS['lab_canopy']}%. With this setting, few trees = "
+                   f"{cut['low_canopy_2024_pct']:.1f}% tree cover or less in 2024.")
+    st.segmented_control("Heat measure", list(MEASURES), key="lab_measure", required=True, persist_state="session",
+                         help="Air temperature is the official measure. The heat index adds humidity. It agrees less "
+                              "with the satellite data.")
+    st.markdown("**Protect list cutoffs**")
+    st.slider("Leafy means tree cover at or above this percentile", 50, 90, step=1, key="lab_leafy",
+              persist_state="session",
+              help=f"Official cutoff: {DEFAULTS['lab_leafy']} (the leafiest third). With this setting, leafy = "
+                   f"{cut['leafy_canopy_2019_pct']:.1f}% tree cover or more in 2019.")
+    st.slider("Losing trees means a loss of at least this many points", 0.25, 3.0, step=0.25, key="lab_loss",
+              persist_state="session", format="%.2f points",
+              help=f"Official cutoff: {DEFAULTS['lab_loss']:g} point. Tree cover is measured in percentage points "
+                   "of land.")
+    st.button("Reset to the official cutoffs", on_click=reset, key="lab_reset", icon=":material/restart_alt:",
+              help="Put every slider back to the rule used for the official lists.")
+    st.html('<p class="pp-note">These sliders never change the official lists on the Explore page. Tier A of the '
+            'protect list keeps its own 1 point cutoff for 2014 to 2019.</p>')
+
+with mid.container(key="lab_mid", gap="small"):
+    which = st.segmented_control("Show changes for", ["Plant list", "Protect list"], key="lab_which", required=True,
+                                 persist_state="session", help="Pick which list the map and the tables compare.")
     n = "plant" if which == "Plant list" else "protect"
     now, was = sets[n]
-    dark, light = dc.C[f"{n}_dark"], dc.C[f"{n}_light"]
-    hover = dc.hover_text(df, out)
-    fig = dc.new_map(560, width=650, legend_px=40)
-    dc.add_excluded(fig, df, hover)
-    dc.add_category(fig, sorted(now & was), dark, "Kept", hover)
-    dc.add_category(fig, sorted(now - was), light, "Added", hover)
-    dc.add_category(fig, sorted(was - now), "#ffffff", "Dropped", hover, line_color=dc.ps.INK, line_width=2.2)
-    dc.add_outlines(fig)
-    dc.show_map(fig, key="lab_map")
-    st.caption("Dropped hexagons are white with a dark outline. Hover to see why a hexagon is or is not listed.")
+    changes = {"kept": sorted(now & was), "added": sorted(now - was), "dropped": sorted(was - now), "list": n}
+    st.html(dc.legend_changes(n, {k: len(changes[k]) for k in ("kept", "added", "dropped")}))
+    fig = dc.map_figure(df, out, dc.hover_for(rules), changes=changes)
+    st.plotly_chart(fig, height="stretch", key="lab_map", config=dc.MAP_CONFIG,
+                    alt="Map of hexagons kept, added and dropped with these cutoffs. The tables on the right list "
+                        "the added and dropped ones.")
 
 
-def change_table(ids: set, o: pd.DataFrame) -> pd.DataFrame:
-    ids = sorted(ids)
+def change_table(ids: list, o: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame({"Hexagon": ids, "Neighborhood": df.loc[ids, "neighborhood"].values,
-                         "Reason with these rules": o.loc[ids, "reason"].values})
+                         "Reason": o.loc[ids, "reason"].values})
 
 
-e1, e2 = st.columns(2)
-with e1.expander(f"Added to the {which.lower()} ({len(now - was)})"):
-    st.table(change_table(now - was, out), hide_index=True)
-with e2.expander(f"Dropped from the {which.lower()} ({len(was - now)})"):
-    st.table(change_table(was - now, base), hide_index=True)
-dc.screening_note()
+with right.container(key="lab_right", gap="small"):
+    st.markdown(f"**Added to the {which.lower()}: {len(changes['added'])}**")
+    st.dataframe(change_table(changes["added"], out), hide_index=True, height="stretch", key="lab_added",
+                 row_height=56, placeholder="None", alt="Hexagons added with these cutoffs",
+                 column_config={"Reason": st.column_config.TextColumn("Reason with these cutoffs", width="large")})
+    st.markdown(f"**Dropped from the {which.lower()}: {len(changes['dropped'])}**")
+    st.dataframe(change_table(changes["dropped"], base), hide_index=True, height="stretch", key="lab_dropped",
+                 row_height=56, placeholder="None", alt="Hexagons dropped with these cutoffs",
+                 column_config={"Reason": st.column_config.TextColumn("Official reason", width="large")})
+
+dc.footer()

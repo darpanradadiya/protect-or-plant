@@ -1,0 +1,13 @@
+Page or state,Screen,Violations,Serious or critical
+explore,1366x768,0,0
+explore,1920x1080,0,0
+explore selected,1366x768,0,0
+explore selected,1920x1080,0,0
+explore dialog,1366x768,0,0
+explore dialog,1920x1080,0,0
+rules,1366x768,0,0
+rules,1920x1080,0,0
+about,1366x768,0,0
+about,1920x1080,0,0
+about issues,1366x768,0,0
+about issues,1920x1080,0,0

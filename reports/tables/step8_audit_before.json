@@ -1,0 +1,290 @@
+{
+ "overview@1280x720": {
+  "scrollH": 1905,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 0,
+  "headings": [
+   "Protect or Plant",
+   "Three things the data shows",
+   "Both lists"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Click a legend item to hide or show it. Scroll to zoom. Hover over a hexagon for details.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 2.65
+ },
+ "map_explorer@1280x720": {
+  "scrollH": 1296,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 6,
+  "headings": [
+   "Map explorer"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Share of land under tree canopy in 2024.",
+   "Click a legend item to hide or show it. Scroll to zoom. Hover over a hexagon for details.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.8
+ },
+ "protect_list@1280x720": {
+  "scrollH": 2031,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 6,
+  "headings": [
+   "Protect list",
+   "Where they are"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 2.82
+ },
+ "plant_list@1280x720": {
+  "scrollH": 2153,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 10,
+  "headings": [
+   "Plant list",
+   "Where they are"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 2.99
+ },
+ "rules_lab@1280x720": {
+  "scrollH": 1369,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 12,
+  "headings": [
+   "Rules lab"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "With these cutoffs: leafy = 31.5% tree cover or more in 2019; few trees = 13.0% or less in 2024.",
+   "Dropped hexagons are white with a dark outline. Hover to see why a hexagon is or is not listed.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.9
+ },
+ "hexagon_lookup@1280x720": {
+  "scrollH": 2105,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 1,
+  "widgets": 2,
+  "headings": [
+   "Hexagon lookup",
+   "X-13 \u00b7 South Boston"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Core, kept in 6 of 6 tests.",
+   "Priority zones, income and other social data are context only. They never enter a rule.",
+   "Click a hexagon to open its card. Scroll to zoom. Dark green = protect Tier A, light green = Tier B. Red = plant Tier 1, orange = Tier 2, white with an orange edge = Tier 3. Black edge = selected.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 2.92
+ },
+ "about@1280x720": {
+  "scrollH": 2914,
+  "clientH": 720,
+  "scrollW": 1280,
+  "winW": 1280,
+  "winH": 720,
+  "maps": 0,
+  "widgets": 0,
+  "headings": [
+   "About the data",
+   "Sources",
+   "How the lists are made",
+   "Main data issues",
+   "Licenses and credits"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Download dates and licenses come from data/DATA_LOG.csv. Two heat products exist for July 2019. This tool uses only the Heat Watch campaign. The heat hours layer in the priority zone data comes from a separate model and is never mixed in.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 4.05
+ },
+ "overview@1920x1080": {
+  "scrollH": 1698,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 0,
+  "headings": [
+   "Protect or Plant",
+   "Three things the data shows",
+   "Both lists"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Click a legend item to hide or show it. Scroll to zoom. Hover over a hexagon for details.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.57
+ },
+ "map_explorer@1920x1080": {
+  "scrollH": 1296,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 6,
+  "headings": [
+   "Map explorer"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Share of land under tree canopy in 2024.",
+   "Click a legend item to hide or show it. Scroll to zoom. Hover over a hexagon for details.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.2
+ },
+ "protect_list@1920x1080": {
+  "scrollH": 2006,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 6,
+  "headings": [
+   "Protect list",
+   "Where they are"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.86
+ },
+ "plant_list@1920x1080": {
+  "scrollH": 2127,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 10,
+  "headings": [
+   "Plant list",
+   "Where they are"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.97
+ },
+ "rules_lab@1920x1080": {
+  "scrollH": 1321,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 12,
+  "headings": [
+   "Rules lab"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "With these cutoffs: leafy = 31.5% tree cover or more in 2019; few trees = 13.0% or less in 2024.",
+   "Dropped hexagons are white with a dark outline. Hover to see why a hexagon is or is not listed.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.22
+ },
+ "hexagon_lookup@1920x1080": {
+  "scrollH": 1755,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 1,
+  "widgets": 2,
+  "headings": [
+   "Hexagon lookup",
+   "X-13 \u00b7 South Boston"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Core, kept in 6 of 6 tests.",
+   "Priority zones, income and other social data are context only. They never enter a rule.",
+   "Click a hexagon to open its card. Scroll to zoom. Dark green = protect Tier A, light green = Tier B. Red = plant Tier 1, orange = Tier 2, white with an orange edge = Tier 3. Black edge = selected.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 1.62
+ },
+ "about@1920x1080": {
+  "scrollH": 2482,
+  "clientH": 1080,
+  "scrollW": 1920,
+  "winW": 1920,
+  "winH": 1080,
+  "maps": 0,
+  "widgets": 0,
+  "headings": [
+   "About the data",
+   "Sources",
+   "How the lists are made",
+   "Main data issues",
+   "Licenses and credits"
+  ],
+  "captions": [
+   "A screening tool, not a final decision. ALY6980 capstone, Fall 2026.",
+   "code Source code",
+   "Download dates and licenses come from data/DATA_LOG.csv. Two heat products exist for July 2019. This tool uses only the Heat Watch campaign. The heat hours layer in the priority zone data comes from a separate model and is never mixed in.",
+   "This is a screening tool, not a final decision. A hexagon on a list is a place to look first."
+  ],
+  "screens_tall": 2.3
+ }
+}

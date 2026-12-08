@@ -1,0 +1,22 @@
+{
+ "1366x768": {
+  "map_style": "plain",
+  "glyph_status": [
+   200
+  ],
+  "outside_requests": 0,
+  "console_errors": 0,
+  "map_click": "X-13 opened",
+  "pages_fit": 3
+ },
+ "1920x1080": {
+  "map_style": "plain",
+  "glyph_status": [
+   200
+  ],
+  "outside_requests": 0,
+  "console_errors": 0,
+  "map_click": "X-13 opened",
+  "pages_fit": 3
+ }
+}

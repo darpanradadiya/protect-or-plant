@@ -164,17 +164,28 @@ with map_col.container(key="pp_map", gap="small"):
             help="Lists = the two lists by tier. Tree cover = 2024. Tree cover change = 2019 to 2024, the protect "
                  "list's key input. Heat = July 2019 air temperature. Satellite heat = ground heat in summers 2024 "
                  "and 2025. Low income = context only.")
-        st.toggle("Priority zone outline", key="zone", persist_state="session",
-                  help="Outline of the city's Urban Forest Plan priority zones, for comparison. Never a rule input.")
+        with st.container(key="pp_map_switches", gap=None):  # two switches stacked: as tall as the layer bar
+            st.toggle("Priority zone outline", key="zone", persist_state="session",
+                      help="Outline of the city's Urban Forest Plan priority zones, for comparison. Never a rule "
+                           "input.")
+            online = dc.street_map_available()
+            if not online:
+                st.session_state["street_map"] = False
+            st.session_state.setdefault("street_map", True)
+            st.toggle(dc.STREET_MAP_LABEL, key="street_map", persist_state="session", disabled=not online,
+                      help="Streets and place names under the hexagons, from the free CARTO map. Needs internet. "
+                           "Off, the map is plain and works offline. "
+                           + ("" if online else "No internet right now, so the map is plain."))
+    plain = not dc.use_street_map()
     counts = code[screened & in_nb].value_counts().to_dict()
     st.html(dc.legend_lists(tiers, counts) if layer == "Lists" else dc.legend_numeric(layer))
     sel = st.session_state.get("sel_hex")
     fig = dc.map_figure(df, out, hover, layer, tiers=tiers, neighborhood=nb, zone=st.session_state["zone"],
-                        selected=sel)
+                        selected=sel, plain=plain)
     st.plotly_chart(fig, height="stretch", key="explore_map", on_select=partial(dc.on_map_select, "explore_map"),
                     selection_mode=("points",), config=dc.MAP_CONFIG,
                     alt="Map of Boston hexagons. Use the list tabs for the same information as tables.")
-    st.html(dc.map_extras_legend(st.session_state["zone"], nb))
+    st.html(dc.map_extras_legend(st.session_state["zone"], nb, plain))
 
 with panel_col.container(key="pp_panel"):
     plant_tab, protect_tab, sel_tab = st.tabs(dc.PANEL_TABS, key="panel_tab", on_change="rerun", height="stretch")

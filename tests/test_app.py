@@ -18,6 +18,7 @@ from pathlib import Path
 import pytest
 
 os.environ.setdefault("MPLCONFIGDIR", os.path.join(tempfile.gettempdir(), "mpl"))
+os.environ.setdefault("POP_BASEMAP", "street")  # skip the internet check; the plain map has its own tests
 
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
@@ -202,6 +203,79 @@ def test_tree_cover_change_layer():
     assert "brown = lost cover, green = gained" in html_text(at)
 
 
+def map_style(at: AppTest, i: int = 0):
+    return json.loads(at.get("plotly_chart")[i].proto.spec)["layout"]["map"]["style"]
+
+
+def test_street_map_switch():
+    """Street map on: the CARTO style. Off: the app's own plain style, on Explore and in the Rules lab."""
+    at = app()
+    assert map_style(at) == dc.MAP_STYLE
+    at.toggle(key="street_map").set_value(False).run()
+    check(at)
+    style = map_style(at)
+    assert isinstance(style, dict) and style["name"] == "plain"
+    assert style["glyphs"].endswith("app/static/glyphs/{fontstack}/{range}.pbf")
+    assert style["sources"], "MapLibre rejects a style with no sources, and Plotly drops empty objects"
+    assert "Plain map" in html_text(at)
+    at.switch_page("views/rules_lab.py").run()
+    assert not at.exception
+    assert isinstance(map_style(at), dict), "the Rules lab map follows the switch"
+
+
+def test_offline_uses_plain_map(monkeypatch):
+    """No internet: the switch is off and disabled, and every map is plain."""
+    monkeypatch.setenv("POP_BASEMAP", "plain")
+    at = app()
+    sw = at.toggle(key="street_map")
+    assert sw.value is False and sw.proto.disabled
+    assert isinstance(map_style(at), dict)
+    assert "No internet" in sw.help
+
+
+def read_pbf(buf: bytes) -> list[tuple[int, int, bytes]]:
+    """Minimal protocol buffer reader: (field, wire type, value) for one message level."""
+    out, i = [], 0
+
+    def varint():
+        nonlocal i
+        n = shift = 0
+        while True:
+            b = buf[i]
+            i += 1
+            n |= (b & 0x7F) << shift
+            shift += 7
+            if not b & 0x80:
+                return n
+    while i < len(buf):
+        key = varint()
+        f, wt = key >> 3, key & 7
+        if wt == 0:
+            out.append((f, 0, varint()))
+        else:
+            n = varint()
+            out.append((f, 2, buf[i:i + n]))
+            i += n
+    return out
+
+
+def test_plain_map_files():
+    """The offline label font parses, holds the tier label characters, and Streamlit serves app/static."""
+    pbf = ROOT / "app" / "static" / "glyphs" / "Open Sans Regular" / "0-255.pbf"
+    (_, _, stack), = read_pbf(pbf.read_bytes())
+    fields = read_pbf(stack)
+    assert fields[0][2] == b"Open Sans Regular" and fields[1][2] == b"0-255"
+    glyphs = {}
+    for f, _, g in fields[2:]:
+        d = {k: v for k, _, v in read_pbf(g)}
+        glyphs[d[1]] = d
+    for ch in "123AB":
+        g = glyphs[ord(ch)]
+        assert len(g[2]) == (g[3] + 6) * (g[4] + 6), f"bitmap size for {ch}"
+    assert (ROOT / "app" / "static" / "sprite" / "plain.json").exists()
+    assert "enableStaticServing = true" in (ROOT / ".streamlit" / "config.toml").read_text()
+
+
 def test_zone_outline_toggle():
     at = app()
     assert "Priority zone" not in traces(at)
@@ -365,3 +439,14 @@ def test_about_tabs_sources_and_findings():
 def test_no_em_dashes_in_app_text():
     for path in [ROOT / "app" / "dash_common.py", *VIEWS]:
         assert "—" not in path.read_text(encoding="utf-8"), path.name
+
+
+def test_static_base():
+    """The plain map's font URL keeps the app's folder: the site root locally, /~/+/ on Streamlit Cloud."""
+    sb = dc.static_base
+    assert sb("http://localhost:8501/") == "http://localhost:8501/"
+    assert sb("http://localhost:8501/rules_lab?x=1") == "http://localhost:8501/"
+    assert sb("https://protect-or-plant.streamlit.app/~/+/") == "https://protect-or-plant.streamlit.app/~/+/"
+    assert sb("https://protect-or-plant.streamlit.app/~/+/about") == "https://protect-or-plant.streamlit.app/~/+/"
+    assert sb("https://protect-or-plant.streamlit.app/") == "https://protect-or-plant.streamlit.app/~/+/"
+    assert sb("") == "/" and sb("not a url") == "/"

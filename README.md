@@ -7,11 +7,13 @@ A screening tool for Boston's tree canopy and summer heat. Boston is split into 
 
 Every listed hexagon comes with a one-sentence reason. This is a screening tool, not a final decision.
 
-ALY6980 capstone, Fall 2026. Author: Darpan Radadiya. Sponsor: Prof. Roy Wada.
+ALY6980 capstone, Fall 2026. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang and Kuan-Yu Chen. Sponsor: Prof. Roy Wada.
 
 ## Run the dashboard locally
 
-You need Python 3.11 or newer. From the project folder:
+The quickest way is a launcher. Double-click `Run_Dashboard_Mac.command` on a Mac or `Run_Dashboard_Windows.bat` on Windows. It sets up the dashboard packages in `.venv_app` and opens the app in your browser. The first run needs internet and takes a few minutes. After that the dashboard also runs offline. If macOS blocks the launcher, right-click it, choose Open, then Open again. The Windows launcher has not been tested on a Windows machine.
+
+By hand, you need Python 3.11 or newer. From the project folder:
 
 ```bash
 python3 -m venv .venv
@@ -31,7 +33,7 @@ Streamlit prints a local address (usually http://localhost:8501). Open it in a b
 - `data/app/*.geojson` (hexagon, neighborhood and priority zone outlines in EPSG:4326)
 - `data/DATA_LOG.csv` and `reports/findings_log.md` (shown on the About page)
 
-The maps use free CARTO tiles. No API key or token is needed.
+The maps use the free CARTO street map. No API key or token is needed. The **Street map** switch under the map turns it off. With no internet the app finds that the street map cannot load, turns the switch off and shows a plain map. The plain map draws the same hexagons and tier labels with no streets or place names. Its label font is served by the app itself from `app/static` (built by `src/build_glyphs.py`). Set `POP_BASEMAP=plain` or `POP_BASEMAP=street` to skip the internet check.
 
 To run only the dashboard, the short list in `app/requirements.txt` is enough.
 
@@ -53,7 +55,7 @@ Fast app tests (Streamlit AppTest, about 10 seconds). Every page loads, and ever
 .venv/bin/python -m pytest tests/test_app.py
 ```
 
-Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/test_runs/e2e` and results to `reports/tables/step8_*.json`. Git does not track `reports/figures/test_runs`, since each run saves the screenshots again. Copy a screenshot that the report or a review PDF needs into a tracked folder first. Install the browser once first:
+Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. An offline test blocks every outside request and checks that the plain map, its tier labels and all three pages still work. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/test_runs/e2e` and results to `reports/tables/step8_*.json`. Git does not track `reports/figures/test_runs`, since each run saves the screenshots again. Copy a screenshot that the report or a review PDF needs into a tracked folder first. Install the browser once first:
 
 ```bash
 .venv/bin/python -m playwright install chromium
@@ -63,7 +65,7 @@ Browser tests (Playwright, a few minutes). They start the app on a local port an
 .venv/bin/python -m pytest tests/e2e
 ```
 
-Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. Screenshots go to `reports/figures/test_runs/live`:
+Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. It also turns the street map off once and checks the plain map. Screenshots go to `reports/figures/test_runs/live`:
 
 ```bash
 .venv/bin/python -I tests/e2e/live_smoke.py --wait 900

@@ -6,7 +6,8 @@ Not collected by pytest (the file name does not start with test_). Needs interne
 With --wait it tries once a minute until the redesigned app is served (after a push, Streamlit Cloud
 takes a few minutes to redeploy). It keeps no page open between tries (see wait_for_new). Then, at each size, it opens Explore, Rules lab and About
 through the top bar and checks: the page loads, the key numbers match the official lists, no page
-scroll, every panel inside the window, and no console errors from the app.
+scroll, every panel inside the window, and no console errors from the app. At 1366x768 it also turns the
+street map off and checks that the plain map loads its label font from the app itself (status 200).
 Screenshots go to reports/figures/test_runs/live/ (not tracked), results to reports/tables/step8_live.json.
 """
 
@@ -36,6 +37,32 @@ EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant h
 # The map layers in the local code. The live app counts as updated only when it shows the same ones.
 LAYERS = ast.literal_eval(re.search(r"^LAYERS = (\[.*\])$", (ROOT / "app" / "dash_common.py")
                                     .read_text(encoding="utf-8"), re.M).group(1))
+NEW_MARK = ".st-key-street_map"  # the newest control (Step 10): the live app must show it too
+
+
+def map_style(frame) -> str:
+    """"street" for the CARTO street map, "plain" for the app's own offline style."""
+    return frame.evaluate("""() => { const s = document.querySelector('.st-key-explore_map .js-plotly-plot')
+      .layout.map.style; return typeof s === 'string' ? 'street' : s.name; }""")
+
+
+def plain_map_check(page, frame) -> dict:
+    """Turn the street map off: the map must switch to the plain style and fetch its glyphs from the app."""
+    glyphs: list[tuple[int, str]] = []
+    page.on("response", lambda r: glyphs.append((r.status, r.url)) if "/app/static/glyphs/" in r.url else None)
+    assert map_style(frame) == "street", map_style(frame)
+    switch = frame.locator(".st-key-street_map [data-testid='stCheckbox'] label").first
+    switch.click()
+    settle(frame, timeout=120)
+    deadline = time.time() + 20
+    while time.time() < deadline and not glyphs:
+        time.sleep(0.5)
+    style = map_style(frame)
+    res = {"style": style, "glyphs": sorted({f"{s} {u.split('//', 1)[-1]}" for s, u in glyphs})}
+    switch.click()  # back to the street map
+    settle(frame, timeout=120)
+    assert style == "plain" and glyphs and {s for s, _ in glyphs} == {200}, res
+    return res
 
 
 def live_layers(frame) -> list[str]:
@@ -67,7 +94,9 @@ def look(page, url: str) -> str:
         try:
             if f.locator(".st-key-pp_header").count():
                 settle(f, timeout=120)
-                return "new" if live_layers(f) == LAYERS else f"old (layers: {', '.join(live_layers(f))})"
+                if live_layers(f) != LAYERS:
+                    return f"old (layers: {', '.join(live_layers(f))})"
+                return "new" if f.locator(NEW_MARK).count() else "old (no street map switch)"
             if f.locator('[data-testid="stException"]').count():
                 return "error: " + " ".join(f.locator('[data-testid="stException"]').first.inner_text().split())[:300]
             if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
@@ -132,6 +161,8 @@ def main() -> int:
                 assert res["numbers"] == EXPECTED, res["numbers"]
                 res["layers"] = live_layers(frame)
                 assert res["layers"] == LAYERS, res["layers"]
+                if (w, h) == SIZES[0]:
+                    res["plain_map"] = plain_map_check(page, frame)
                 for name in ["Explore", "Rules lab", "About"]:
                     if name != "Explore":
                         frame.get_by_test_id("stTopNavLink").filter(has_text=name).click()

@@ -68,7 +68,7 @@ def test_keyboard_reaches_every_control(server, browser, results):
                 invisible.append(d)
     keys = {d["key"] for d in seen}
     names = {d["name"] for d in seen}
-    want_keys = {"help_btn", "f_nb", "f_list", "f_tiers", "f_reset", "layer", "zone", "panel_tab", "plant_lens",
+    want_keys = {"help_btn", "f_nb", "f_list", "f_tiers", "f_reset", "layer", "zone", "street_map", "panel_tab", "plant_lens",
                  "plant_download", "plant_table", "pp_footer"}
     missing = sorted(want_keys - keys)
     nav_ok = all(any(n.endswith(label) for n in names) for label in ("Explore", "Rules lab", "About"))

@@ -1,6 +1,6 @@
 {
  "1280x720": {
-  "states_checked": 22,
+  "states_checked": 23,
   "states": {
    "explore": {
     "doc": [
@@ -52,6 +52,13 @@
     "panels": 5
    },
    "zone on": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "street map off": {
     "doc": [
      1280,
      720
@@ -160,6 +167,7 @@
   "actions": [
    "6 map layers",
    "zone toggle",
+   "street map switch",
    "3 panel tabs",
    "equity lens",
    "How to use dialog",
@@ -175,7 +183,7 @@
   "console_errors": []
  },
  "1366x768": {
-  "states_checked": 22,
+  "states_checked": 23,
   "states": {
    "explore": {
     "doc": [
@@ -227,6 +235,13 @@
     "panels": 5
    },
    "zone on": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "street map off": {
     "doc": [
      1366,
      768
@@ -335,6 +350,7 @@
   "actions": [
    "6 map layers",
    "zone toggle",
+   "street map switch",
    "3 panel tabs",
    "equity lens",
    "How to use dialog",
@@ -350,7 +366,7 @@
   "console_errors": []
  },
  "1440x900": {
-  "states_checked": 22,
+  "states_checked": 23,
   "states": {
    "explore": {
     "doc": [
@@ -402,6 +418,13 @@
     "panels": 5
    },
    "zone on": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "street map off": {
     "doc": [
      1440,
      900
@@ -510,6 +533,7 @@
   "actions": [
    "6 map layers",
    "zone toggle",
+   "street map switch",
    "3 panel tabs",
    "equity lens",
    "How to use dialog",
@@ -525,7 +549,7 @@
   "console_errors": []
  },
  "1920x1080": {
-  "states_checked": 22,
+  "states_checked": 23,
   "states": {
    "explore": {
     "doc": [
@@ -577,6 +601,13 @@
     "panels": 5
    },
    "zone on": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "street map off": {
     "doc": [
      1920,
      1080
@@ -685,6 +716,7 @@
   "actions": [
    "6 map layers",
    "zone toggle",
+   "street map switch",
    "3 panel tabs",
    "equity lens",
    "How to use dialog",
@@ -700,7 +732,7 @@
   "console_errors": []
  },
  "2560x1440": {
-  "states_checked": 22,
+  "states_checked": 23,
   "states": {
    "explore": {
     "doc": [
@@ -752,6 +784,13 @@
     "panels": 5
    },
    "zone on": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "street map off": {
     "doc": [
      2560,
      1440
@@ -860,6 +899,7 @@
   "actions": [
    "6 map layers",
    "zone toggle",
+   "street map switch",
    "3 panel tabs",
    "equity lens",
    "How to use dialog",

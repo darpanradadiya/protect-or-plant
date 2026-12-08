@@ -80,3 +80,9 @@ reports/figures/step8_live/*
 
 # Step 9: slide renders (rebuild with src/render_slides.py)
 presentation/renders/
+
+# Course submission folders: zips and copies stay local
+submissions/
+
+# Launcher virtual environment (Run_Dashboard_*)
+.venv_app/

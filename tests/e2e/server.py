@@ -27,9 +27,10 @@ def free_port() -> int:
 
 
 @contextlib.contextmanager
-def app_server(app: str = "app/app.py", timeout: float = 60):
+def app_server(app: str = "app/app.py", timeout: float = 60, env: dict | None = None):
+    """env: extra environment variables for the app server, for example a dead proxy to cut its internet."""
     port = free_port()
-    env = {**os.environ, "MPLCONFIGDIR": os.path.join(tempfile.gettempdir(), "mpl")}
+    env = {**os.environ, "MPLCONFIGDIR": os.path.join(tempfile.gettempdir(), "mpl"), **(env or {})}
     cmd = [sys.executable, "-m", "streamlit", "run", app, "--server.port", str(port), "--server.headless", "true",
            "--browser.gatherUsageStats", "false", "--server.fileWatcherType", "none"]
     proc = subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)

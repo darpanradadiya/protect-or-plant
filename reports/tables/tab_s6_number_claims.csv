@@ -112,5 +112,5 @@ Gained 2019 to 2024,192,192,eda_results.json c6,True
 Canopy change Moran's I,0.27,0.27,tab_c4_morans_i.csv,True
 Dashboard pages,three,three,app/views,True
 Dashboard map layers,six,six,app/dash_common.py LAYERS,True
-Dashboard app tests,32,32,pytest --collect-only tests/test_app.py,True
-Dashboard browser tests,21,21,pytest --collect-only tests/e2e,True
+Dashboard app tests,36,36,pytest --collect-only tests/test_app.py,True
+Dashboard browser tests,23,23,pytest --collect-only tests/e2e,True

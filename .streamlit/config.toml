@@ -11,3 +11,5 @@ gatherUsageStats = false
 
 [server]
 headless = true
+# Serves app/static at /app/static. The plain (offline) map loads its label font from there.
+enableStaticServing = true

@@ -424,8 +424,8 @@ def claims() -> list[dict]:
          "tab_c4_morans_i.csv"),
         ("Dashboard pages", "three", {3: "three", 7: "seven"}.get(pages, str(pages)), "app/views"),
         ("Dashboard map layers", "six", {5: "five", 6: "six"}.get(layers, str(layers)), "app/dash_common.py LAYERS"),
-        ("Dashboard app tests", "32", tests, "pytest --collect-only tests/test_app.py"),
-        ("Dashboard browser tests", "21", browser_tests, "pytest --collect-only tests/e2e"),
+        ("Dashboard app tests", "36", tests, "pytest --collect-only tests/test_app.py"),
+        ("Dashboard browser tests", "23", browser_tests, "pytest --collect-only tests/e2e"),
     ]
     out = []
     for claim, report, value, source in rows:

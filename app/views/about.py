@@ -100,7 +100,8 @@ with t_how:
         "when it stays on its list in every test but at most one. Otherwise it is *borderline*.\n\n"
         "**Reading the map.** Tier letters and numbers are printed on the hexagons, so color is never the only cue. "
         "Gray hexagons are not screened. Hover for a summary, click for the full card.")
-    st.caption("Built by Darpan Radadiya for the ALY6980 capstone, Fall 2026. Sponsor: Prof. Roy Wada.")
+    st.caption(f"Built by {dc.GROUP} ({', '.join(dc.AUTHORS)}) for the ALY6980 capstone, Fall 2026. "
+               "Sponsor: Prof. Roy Wada.")
 
 with t_rules:
     st.markdown(

@@ -40,6 +40,7 @@ CMAP = {
 
 # ---- fixed colors
 EXCLUDED = "#e3e3e3"        # hexagons outside the analysis set
+PLAIN_MAP_BG = "#f3f3f3"    # dashboard map background when there are no street tiles (offline)
 NO_DATA = "#ffffff"         # in the analysis set but no value (drawn with a gray hatch)
 NO_DATA_HATCH = "////"
 HEX_EDGE = "#ffffff"        # thin white gap between hexagons

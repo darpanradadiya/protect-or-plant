@@ -99,7 +99,8 @@ with mid.container(key="lab_mid", gap="small"):
     now, was = sets[n]
     changes = {"kept": sorted(now & was), "added": sorted(now - was), "dropped": sorted(was - now), "list": n}
     st.html(dc.legend_changes(n, {k: len(changes[k]) for k in ("kept", "added", "dropped")}))
-    fig = dc.map_figure(df, out, dc.hover_for(rules), changes=changes)
+    plain = not dc.use_street_map()
+    fig = dc.map_figure(df, out, dc.hover_for(rules), changes=changes, plain=plain)
     st.plotly_chart(fig, height="stretch", key="lab_map", config=dc.MAP_CONFIG,
                     alt="Map of hexagons kept, added and dropped with these cutoffs. The tables on the right list "
                         "the added and dropped ones.")

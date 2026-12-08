@@ -10,8 +10,8 @@ import time
 
 import pytest
 
-from tests.e2e.helpers import (KNOWN_NOISE, SHOTS, SIZES, active_tab, centroid, check_fit, metric, project, settle,
-                               traces, wait_for)
+from tests.e2e.helpers import (KNOWN_NOISE, SHOTS, SIZES, active_tab, centroid, centroid_click, check_fit, metric,
+                               project, settle, traces, wait_for)
 from tests.e2e.server import app_server
 
 pytestmark = pytest.mark.e2e
@@ -56,6 +56,12 @@ def choose(page, key: str, text: str) -> None:
 
 def selected(page) -> str:
     return page.locator(".st-key-sel_hex").get_by_role("combobox").input_value()
+
+
+def map_style(page, chart: str = "explore_map") -> str:
+    """"street" for the CARTO street map, "plain" for the app's own offline style."""
+    return page.evaluate(f"""() => {{ const s = document.querySelector('.st-key-{chart} .js-plotly-plot').layout.map.style;
+      return typeof s === 'string' ? 'street' : s.name; }}""")
 
 
 def watch_errors(page) -> list[str]:
@@ -103,6 +109,15 @@ def test_tour(size, server, browser, results):
     toggle(page, "zone")
     assert "Priority zone" not in names(page)
     done.append("zone toggle")
+
+    assert map_style(page) == "street"  # this machine is online
+    toggle(page, "street_map")
+    assert map_style(page) == "plain"  # tier labels are checked offline, on the Lists layer
+    assert "Plain map" in page.locator(".st-key-pp_map").inner_text()
+    fit("street map off")
+    toggle(page, "street_map")
+    assert map_style(page) == "street"
+    done.append("street map switch")
 
     for label in ["Protect list", "Selected hexagon", "Plant list"]:
         tab(page, ".st-key-pp_panel", label)
@@ -325,3 +340,58 @@ def test_speed(browser, results):
     results["speed"] = times
     assert times["first_load_warm_s"] < 5 and times["filter_change_s"] < 3, times
     assert times["first_load_cold_s"] < 15, times
+
+
+@pytest.mark.parametrize("size", [(1366, 768), (1920, 1080)], ids=lambda s: f"{s[0]}x{s[1]}")
+def test_offline_plain_map(size, browser, results):
+    """No internet at all: the app server reaches nothing outside (a dead proxy) and the browser may load only
+    the app itself. The maps switch to the plain style, keep their tier labels and clicks, and nothing breaks."""
+    w, h = size
+    tag = f"{w}x{h}"
+    dead = "http://127.0.0.1:9"
+    outside: list[str] = []
+
+    def gate(route):
+        url = route.request.url
+        if url.startswith(("http://127.0.0.1", "http://localhost", "data:", "blob:")):
+            route.continue_()
+        else:
+            outside.append(url)
+            route.abort()
+
+    with app_server(env={"HTTPS_PROXY": dead, "HTTP_PROXY": dead, "NO_PROXY": "127.0.0.1,localhost"}) as url:
+        ctx = browser.new_context(viewport={"width": w, "height": h})
+        ctx.route("**/*", gate)
+        page = ctx.new_page()
+        errors = watch_errors(page)
+        glyphs: list[int] = []
+        page.on("response", lambda r: glyphs.append(r.status) if r.url.endswith(".pbf") else None)
+        page.goto(url)
+        page.wait_for_selector(".st-key-explore_map .js-plotly-plot[data-pp-fitted]", timeout=90000)
+        settle(page)
+        check_fit(page)
+        assert map_style(page) == "plain"
+        assert page.locator(".st-key-street_map input").is_disabled()
+        assert "Tier labels" in names(page) and glyphs and set(glyphs) == {200}, glyphs
+        assert "Plain map" in page.locator(".st-key-pp_map").inner_text()
+        page.screenshot(path=SHOTS / f"offline_explore_{tag}.png")
+        press(page, ".st-key-layer", "Heat")
+        assert "Heat" in names(page)
+        press(page, ".st-key-layer", "Lists")
+        centroid_click(page, "X-13")
+        wait_for(page, lambda p: active_tab(p) == "Selected hexagon")
+        assert selected(page).startswith("X-13")
+        check_fit(page)
+        nav(page, "Rules lab")
+        page.wait_for_selector(".st-key-lab_map .js-plotly-plot[data-pp-fitted]", timeout=60000)
+        assert map_style(page, "lab_map") == "plain"
+        check_fit(page)
+        page.screenshot(path=SHOTS / f"offline_rules_{tag}.png")
+        nav(page, "About")
+        check_fit(page)
+        ctx.close()
+    assert not outside, f"requests outside the app: {sorted(set(outside))[:5]}"
+    assert not errors, errors
+    results.setdefault("offline", {})[tag] = {"map_style": "plain", "glyph_status": sorted(set(glyphs)),
+                                               "outside_requests": len(outside), "console_errors": len(errors),
+                                               "map_click": "X-13 opened", "pages_fit": 3}

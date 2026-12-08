@@ -61,7 +61,13 @@ def stability(r) -> str:
 
 
 def residents(r) -> str:
-    return f"{r['population']:,.0f}" if r["has_residents"] else "None"
+    return f"{r['population']:,.0f}" if r["has_residents"] else "0"
+
+
+def pts(x: float) -> str:
+    """A canopy change in points, two decimals, so -0.98 never reads as -1.0. No "-0.00"."""
+    out = f"{x:.2f}"
+    return "0.00" if out == "-0.00" else out
 
 
 def tabularx(spec: str, header: list[str], rows: list[list[str]], size: str = r"\small") -> str:
@@ -90,9 +96,9 @@ def protect_rows(p: pd.DataFrame, full: bool) -> list[list[str]]:
     rows = []
     for _, r in p.iterrows():
         row = [r["hex_id"], esc(r["neighborhood"]), r["tier"], f"{r['canopy_2019_pct']:.1f}",
-               f"{r['change_2019_2024_pts']:.1f}"]
+               pts(r["change_2019_2024_pts"])]
         if full:
-            row.append(f"{r['change_2014_2019_pts']:.1f}")
+            row.append(pts(r["change_2014_2019_pts"]))
         row.append(f"{r['acres_lost']:.1f}")
         if full:
             row.append(SAT[r["satellite_status"]])
@@ -152,6 +158,7 @@ def main() -> None:
 
     # Body table: the sensitivity test.
     sens = pd.read_csv(TAB / "tab_s4_sensitivity.csv")
+    sens = sens.sort_values("list_changed", kind="stable")  # plant rows together, then protect rows
     srows = [[esc(r["scenario"][0].upper() + r["scenario"][1:]), r["list_changed"].capitalize(),
               f"{r['baseline_size']} to {r['scenario_size']}", f"{r['jaccard']:.2f}", str(r["n_added"]),
               str(r["n_dropped"])] for _, r in sens.iterrows()]
@@ -182,7 +189,7 @@ def main() -> None:
     frows = findings_rows()
     (OUT / "appendix_findings.tex").write_text(longtable(
         "B{0.4in}P{0.35in}P{3.1in}L".replace("L", r">{\raggedright\arraybackslash}p{2.6in}"),
-        ["ID", "Step", "What I found", "How I handled it"], frows,
+        ["ID", "Step", "What we found", "How we handled it"], frows,
         f"Condensed findings log ({len(frows)} rows). The full log, with its evidence, is in the project "
         "repository.", "tab:appendix_findings", size=r"\footnotesize"), encoding="utf-8")
     print(f"protect {len(protect)}, plant {len(plant)}, findings {len(frows)}, written to {OUT.relative_to(ROOT)}")

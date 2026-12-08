@@ -1,7 +1,9 @@
 """Shared data, words, map, legend, layout and filter helpers for the dashboard pages.
 
 Colors come from src/plot_style.py and rules from src/rules.py. Nothing here copies them.
-Maps use Plotly with the free CARTO basemap, so no API key or token is needed.
+Maps use Plotly with the free CARTO basemap, so no API key or token is needed. With no internet (or with the Street map
+switch off) the maps use a plain style instead. Its tier label font and empty icon sheet are served by the app itself
+(app/static; the font comes from src/build_glyphs.py), so the plain map needs nothing from the internet.
 
 Layout rule: on screens from 1280x720 to 2560x1440 no page scrolls. The page fills the window
 (CSS window units), long content scrolls inside its own panel, and the base font scales with the window.
@@ -10,9 +12,11 @@ Layout rule: on screens from 1280x720 to 2560x1440 no page scrolls. The page fil
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 import textwrap
+import urllib.parse
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -38,8 +42,14 @@ APP_DATA = DATA / "app"
 DATA_LOG = DATA / "DATA_LOG.csv"
 FINDINGS = ROOT / "reports" / "findings_log.md"
 
-MAP_STYLE = "carto-positron"  # free, no token
+MAP_STYLE = "carto-positron"  # free vector street map, no token
+STREET_MAP_LABEL = "Street map"
+TILE_CHECK_URL = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
+GLYPH_PATH = "app/static/glyphs/{fontstack}/{range}.pbf"  # Streamlit static serving (.streamlit/config.toml)
+SPRITE_PATH = "app/static/sprite/plain"  # an empty icon sheet, so MapLibre never looks for one online
 REPO_URL = "https://github.com/darpanradadiya/protect-or-plant"
+GROUP = "Project Group 2"
+AUTHORS = ["Darpan Radadiya", "Hyun Jin Kim", "Jierong Zhang", "Kuan-Yu Chen"]  # this order everywhere
 HEX_WORDS = "A hexagon is a 62-acre tile. Boston is split into 682 of them."
 
 __all__ = ["BASELINE", "FIELD_CHECK", "Rules", "SQFT_PER_ACRE", "build_lists", "explain_hexagon", "heat_words",
@@ -400,13 +410,77 @@ def _flat(ids, color, hover, **kw) -> go.Choroplethmap:
     return _hex_trace(ids, [0] * len(list(ids)), [[0, color], [1, color]], hover, **kw)
 
 
+@st.cache_data(ttl=300, show_spinner=False)
+def _tiles_reachable() -> bool:
+    try:
+        import requests
+        return requests.head(TILE_CHECK_URL, timeout=2).ok
+    except Exception:  # no internet, a blocked host or a proxy refusal all mean the same thing here
+        return False
+
+
+def street_map_available() -> bool:
+    """Can the free street map load? Checked from the server, at most every 5 minutes.
+
+    POP_BASEMAP=street or POP_BASEMAP=plain skips the check (tests, and demos on a network that blocks the tiles).
+    """
+    force = os.environ.get("POP_BASEMAP", "auto").strip().lower()
+    if force in ("street", "plain"):
+        return force == "street"
+    return _tiles_reachable()
+
+
+def use_street_map() -> bool:
+    """Street tiles when they can load and the Street map switch is on. Otherwise the plain map."""
+    return street_map_available() and bool(st.session_state.get("street_map", True))
+
+
+def static_base(url: str) -> str:
+    """The folder the app is served from, as an absolute URL ending in "/", or "/" when it is unknown.
+
+    Locally that is the site root. Streamlit Community Cloud serves the app under /~/+/, and a bare /app/static
+    there redirects to a sign-in page, so the prefix is kept (and added if the browser URL lacks it)."""
+    try:
+        u = urllib.parse.urlsplit(url or "")
+        if not (u.scheme and u.netloc):
+            return "/"
+        base = urllib.parse.urljoin(f"{u.scheme}://{u.netloc}{u.path or '/'}", ".")  # drop a page name
+        if u.netloc.endswith(".streamlit.app") and "/~/+/" not in base:
+            base = f"{u.scheme}://{u.netloc}/~/+/"
+        return base
+    except Exception:  # noqa: BLE001
+        return "/"
+
+
+def static_url(path: str) -> str:
+    """Absolute URL of a file the app serves itself (app/static), so the plain map needs no internet.
+    MapLibre loads glyphs and sprites by absolute URL."""
+    try:
+        url = st.context.url
+    except Exception:  # no browser context (for example in AppTest)
+        url = ""
+    return static_base(url) + path
+
+
+def plain_style() -> dict:
+    """A MapLibre style with no tiles: a flat background, with glyphs from this app for the tier labels."""
+    # Plotly drops empty objects when it updates a figure, and MapLibre rejects a style with no "sources", so the
+    # style carries one empty data source.
+    empty = {"type": "geojson", "data": {"type": "FeatureCollection", "features": []}}
+    return {"version": 8, "id": "plain", "name": "plain", "sources": {"plain-empty": empty},
+            "glyphs": static_url(GLYPH_PATH),
+            "sprite": static_url(SPRITE_PATH),
+            "layers": [{"id": "plain-bg", "type": "background", "paint": {"background-color": ps.PLAIN_MAP_BG}}]}
+
+
 def map_figure(df: pd.DataFrame, out: pd.DataFrame, hover: pd.Series, layer: str = "Lists", *,
                tiers: list[str] | None = None, neighborhood: str | None = None, zone: bool = False,
-               selected: str | None = None, changes: dict | None = None) -> go.Figure:
+               selected: str | None = None, changes: dict | None = None, plain: bool = False) -> go.Figure:
     """The one map. Every hexagon is always drawn, so the view (fit to Boston) never jumps when filters change.
 
     layer: one of LAYERS. tiers: list:tier codes to color on the Lists layer. neighborhood: dim the others.
     changes: {"kept": ids, "added": ids, "dropped": ids, "list": "plant" or "protect"} for the Rules lab.
+    plain: no street tiles (see use_street_map), so the map also works offline.
     """
     fig = go.Figure()
     screened = df.index[df["in_analysis"]]
@@ -476,7 +550,8 @@ def map_figure(df: pd.DataFrame, out: pd.DataFrame, hover: pd.Series, layer: str
     fig.update_layout(
         # Plotly cannot auto-fit a map that holds choropleth traces, so the figure starts on Boston at a zoom that
         # fits a laptop map box, and FIT_JS (below) refits it to the real box size once it is drawn.
-        map={"style": MAP_STYLE, "center": BOSTON_CENTER, "zoom": BOSTON_ZOOM}, showlegend=False, uirevision="keep",
+        map={"style": plain_style() if plain else MAP_STYLE, "center": BOSTON_CENTER, "zoom": BOSTON_ZOOM},
+        showlegend=False, uirevision="keep",
         margin={"l": 0, "r": 0, "t": 0, "b": 0}, dragmode="pan",
         hoverlabel={"bgcolor": "white", "font": {"size": 13}, "align": "left"},
     )
@@ -523,9 +598,11 @@ def legend_changes(n: str, counts: dict) -> str:
             + "".join(f'<span class="pp-li">{_swatch(c, e, w)}{t}</span>' for c, e, w, t in items) + "</div>")
 
 
-def map_extras_legend(zone: bool, neighborhood: str | None) -> str:
+def map_extras_legend(zone: bool, neighborhood: str | None, plain: bool = False) -> str:
     bits = ['<span class="pp-li"><span class="pp-sw" style="border:3px solid #000;background:transparent"></span>'
             'Black edge: selected hexagon</span>']
+    if plain:
+        bits.append('<span class="pp-li">Plain map: no streets or place names</span>')
     if neighborhood and neighborhood != ALL_NB:
         bits.append(f'<span class="pp-li">Faded: outside {neighborhood}</span>')
     if zone:

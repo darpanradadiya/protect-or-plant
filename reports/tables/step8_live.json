@@ -1,23 +1,10 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-08 16:37",
+ "checked": "2026-12-08 17:59",
  "sizes": {
   "1366x768": {
-   "pages": {
-    "Explore": {
-     "fits": true,
-     "panels": 5
-    },
-    "Rules lab": {
-     "fits": true,
-     "panels": 5
-    },
-    "About": {
-     "fits": true,
-     "panels": 3
-    }
-   },
-   "load_s": 8.0,
+   "pages": {},
+   "load_s": 7.9,
    "numbers": {
     "Hexagons screened": "553",
     "Protect hexagons shown": "35",
@@ -31,9 +18,7 @@
     "Satellite heat",
     "Low income"
    ],
-   "console_errors_app": [],
-   "console_errors_other": 3,
-   "result": "pass"
+   "result": "fail: {'style': 'plain', 'glyphs': ['404 protect-or-plant.streamlit.app/~/+/app/static/glyphs/Open%20Sans%20Regular/0-255.pbf']}"
   },
   "1920x1080": {
    "pages": {
@@ -50,7 +35,7 @@
      "panels": 3
     }
    },
-   "load_s": 7.3,
+   "load_s": 7.9,
    "numbers": {
     "Hexagons screened": "553",
     "Protect hexagons shown": "35",
@@ -69,7 +54,7 @@
    "result": "pass"
   }
  },
- "redeploy_wait_s": 9,
+ "redeploy_wait_s": 12,
  "expected_layers": [
   "Lists",
   "Tree cover",

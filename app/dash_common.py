@@ -45,7 +45,9 @@ FINDINGS = ROOT / "reports" / "findings_log.md"
 MAP_STYLE = "carto-positron"  # free vector street map, no token
 STREET_MAP_LABEL = "Street map"
 TILE_CHECK_URL = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json"
-GLYPH_PATH = "app/static/glyphs/{fontstack}/{range}.pbf"  # Streamlit static serving (.streamlit/config.toml)
+# Streamlit static serving (.streamlit/config.toml). MapLibre needs both tokens. The font name sits in the query
+# string, which the server ignores: a space in the path ("Open Sans Regular") gives 404 on Streamlit Cloud.
+GLYPH_PATH = "app/static/glyphs/{range}.pbf?font={fontstack}"
 SPRITE_PATH = "app/static/sprite/plain"  # an empty icon sheet, so MapLibre never looks for one online
 REPO_URL = "https://github.com/darpanradadiya/protect-or-plant"
 GROUP = "Project Group 2"

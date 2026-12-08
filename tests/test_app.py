@@ -215,7 +215,7 @@ def test_street_map_switch():
     check(at)
     style = map_style(at)
     assert isinstance(style, dict) and style["name"] == "plain"
-    assert style["glyphs"].endswith("app/static/glyphs/{fontstack}/{range}.pbf")
+    assert style["glyphs"].endswith("app/static/glyphs/{range}.pbf?font={fontstack}")
     assert style["sources"], "MapLibre rejects a style with no sources, and Plotly drops empty objects"
     assert "Plain map" in html_text(at)
     at.switch_page("views/rules_lab.py").run()
@@ -261,7 +261,7 @@ def read_pbf(buf: bytes) -> list[tuple[int, int, bytes]]:
 
 def test_plain_map_files():
     """The offline label font parses, holds the tier label characters, and Streamlit serves app/static."""
-    pbf = ROOT / "app" / "static" / "glyphs" / "Open Sans Regular" / "0-255.pbf"
+    pbf = ROOT / "app" / "static" / "glyphs" / "0-255.pbf"
     (_, _, stack), = read_pbf(pbf.read_bytes())
     fields = read_pbf(stack)
     assert fields[0][2] == b"Open Sans Regular" and fields[1][2] == b"0-255"

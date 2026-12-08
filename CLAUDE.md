@@ -89,6 +89,12 @@
 - Present from the .pptx, so the notes show in presenter view. Page through it once in PowerPoint before class, since the renders come from Quick Look. Keep the PDF as a backup.
 - Cite only the report's references.
 
+## Sponsor package (Step 10)
+- submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). It is gitignored. Never commit it.
+- src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/ and review PDFs) plus data/interim, data/processed and the raw files the pipeline reads. The two canopy zips become slim zips with the same member paths. Commit first, then build.
+- src/theme_samples.py builds two theme samples for the 14.2 deck (A light with a slim accent, B bold with a dark title band) into submissions/14.2_Final_Presentation_to_Sponsor/theme_samples.pptx and .pdf. The group picks one before the deck is rebuilt in four parts.
+- package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). Team roles in the plan are for the group to fill in.
+
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.

@@ -1,0 +1,75 @@
+title: Protect or Plant: Project Plan and Timeline
+subtitle: ALY6980 Capstone, Fall 2026. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen. Sponsor: Prof. Roy Wada.
+output: package/Project_Plan_and_Timeline.pdf
+---
+
+# 1. Goals
+
+Our business question: where should Boston protect the tree canopy it has, and where should it plant first to cool hot places?
+
+- **Protect list.** Leafy hexagons that recently lost tree cover. Result: 35 hexagons in two tiers.
+- **Plant list.** Hot hexagons with little tree cover. Result: 66 hexagons in three tiers.
+- **Satellite check.** Are plant list hexagons still hot in the summers of 2024 and 2025? Result: 47 of 66 still look hot.
+- **Dashboard.** A public Streamlit app that planners can use without code. Result: live at https://protect-or-plant.streamlit.app.
+- **Report and presentation.** A LaTeX report and a sponsor presentation built from the same outputs.
+
+This is a screening tool, not a prediction model. Every flagged hexagon has a reason a planner can read in one sentence. We screen 553 of Boston's 682 hexagons. The rest are tiny, water, airport, Harbor Islands or missing heat data.
+
+# 2. Step plan and timeline
+
+We worked one step at a time. Most steps ended with a commit and a review PDF. Each review PDF listed open decisions with options, a recommendation and evidence. Dates and commits come from our git history.
+
+| Step | What we did | Main output | Done | Commits |
+|---|---|---|---|---|
+| 1 | Setup, downloads, raw data inventory | `data/DATA_LOG.csv`, inventory report | 2026-12-07 | 5909343 |
+| 2 | Cleaning and the master hexagon table | `data/processed/hex_master.csv` | 2026-12-07 | a52494e |
+| 3 | Data decisions, findings log, EDA | Findings log, EDA figures | 2026-12-07 | 6eb167b |
+| 4 | Lists, satellite check, sensitivity test | `data/processed/hex_scored.csv` | 2026-12-07 | 8ad223c, 89a59e7, d735c9b |
+| 5 | First dashboard and its tests | `app/`, `tests/test_app.py` | 2026-12-07 | 26a65f3, 834258b, 83caf83, 317b10a |
+| 6 | Final report | `report/protect_or_plant_report.pdf` | 2026-12-08 | e274dbb, d6d3180, 4d51480, dc3b9d3 |
+| 7 | No separate commit or review PDF | None | None | None |
+| 8 | Dashboard redesign: three pages, no page scroll | Live app, browser tests | 2026-12-08 | cd6a608 to ca07d6c (5 commits) |
+| 9 | Final presentation and report update | `presentation/` | 2026-12-08 | 3c8659c, 1e5a703, d3bc8ff |
+| 10 | Group names, report proofread, offline map, launchers, this package | Sponsor package | 2026-12-08 | 04c3da3 and later |
+
+Our git history starts on 7 December 2026. Earlier work, such as our project proposal, the topic choice and the data search, is not in git. So this table shows when each step was finished and committed, not the whole semester.
+
+# 3. Key decisions and how we made them
+
+Each decision below was raised in a step review with options and evidence. The choice was then written into our project rules (`CLAUDE.md`) and, for data issues, into the findings log.
+
+| Step | Decision | Choice | How we decided |
+|---|---|---|---|
+| 2 | Hexagon area unit | Square feet, not acres | Read as square feet, the land adds up to 30,840 acres, which matches Boston |
+| 2 | Heat values of 0 | Missing, not real readings | 37 hexagons are 0 in all six heat fields at once |
+| 3 | Residential weight for population | Residential plus Mixed Use land | Unplaced people fell from 5,726 to 1,996 |
+| 3 | Airport area | Massport parcels in East Boston | Only the connected airfield parcels count; port land such as Conley Terminal stays out |
+| 4 | Where to rank heat | Inside the 553 analysis hexagons | Ranks then compare only hexagons we screen |
+| 4 | Main heat measure | Air temperature | It agreed better with satellite heat: 0.71 against 0.59 for the heat index |
+| 4 | Heat summary | One combined rank of three times of day | Our project proposal planned a 0 to 3 count; a rank keeps more detail |
+| 4 | Equity fields | Context only, never a rule input | Keeps each reason about canopy and heat; the income data is from 2008 to 2012 |
+| 4 | Stable core | Kept in all scenarios but at most one | A 0.8 stability cutoff left 13 core protect hexagons; this rule gives 28 |
+| 4 | Three hexagons not confirmed from space | Keep them, with a field check flag | Street level air and rooftop views can differ; a hypothesis to test |
+| 5 | App accent color | Neutral gray | Green and red mean the two lists, so controls use neither |
+| 8 | Dashboard layout | Three pages, each fits one screen | Redesign goals: no page scroll and no repeated content |
+| 9 | Slide colors | Same as the report and dashboard | One visual language across all three products |
+| 10 | Offline use | Plain map mode and one-click launchers | The sponsor package must run without internet after setup |
+
+# 4. Team roles
+
+**TO BE FILLED IN BY THE GROUP.** This section is left blank on purpose. Each member should write their own role and main contributions. To update this PDF, edit `package/specs/project_plan.md` and run `.venv/bin/python -I src/make_pdf_report.py package/specs/project_plan.md`.
+
+| Member | Role | Main contributions |
+|---|---|---|
+| Darpan Radadiya | (to fill) | (to fill) |
+| Hyun Jin Kim | (to fill) | (to fill) |
+| Jierong Zhang | (to fill) | (to fill) |
+| Kuan-Yu Chen | (to fill) | (to fill) |
+
+# 5. How we kept the work checkable
+
+- Every number in the report is checked against the outputs by `src/check_report.py` (115 claims, 0 mismatches).
+- The dashboard has 36 app tests and 23 browser tests. The browser tests cover five screen sizes, accessibility, keyboard use, speed and offline use.
+- A smoke test checks the live app after every push.
+- All cutoffs live in one file, `src/rules.py`. The dashboard's Rules lab uses the same code as the official lists.
+- The findings log records 59 data issues, each with evidence and how we handled it.

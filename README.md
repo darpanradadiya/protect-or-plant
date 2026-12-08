@@ -161,6 +161,14 @@ Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild i
 
 `demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `check_presentation.py` checks words, font sizes, timing, numbers, citations and layout. `render_slides.py` draws every slide with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
 
+## Sponsor package
+
+`src/build_package.py` builds the course hand-in package in `submissions/14.3_Final_Sponsor_Deliverable/` (not tracked). It holds the report, the code at the current commit, the data, the docs, a project plan, a rubric map and the two launchers. `package/HOW_TO_RUN.md` is its guide. Commit first, then run:
+
+```bash
+.venv/bin/python -I src/build_package.py
+```
+
 ## Review PDFs
 
 Each step has a review PDF in `reports/pdf`, built from a short spec with reportlab (no LaTeX needed):

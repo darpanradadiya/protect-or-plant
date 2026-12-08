@@ -1,4 +1,4 @@
-"""Build the map label font for the plain (offline) map: app/static/glyphs/Open Sans Regular/0-255.pbf.
+"""Build the map label font for the plain (offline) map: app/static/glyphs/0-255.pbf.
 
 Run:  .venv/bin/python -I src/build_glyphs.py
 
@@ -6,9 +6,9 @@ Why: the map prints tier labels (1, 2, 3, A, B) on the hexagons. MapLibre, which
 label font as "glyph" files, and Plotly's plain map style fetches them from the internet. With no internet the
 labels vanish. So the app serves its own glyph file, and the plain style points there.
 
-Plotly only asks for a few font names, and falls back to "Open Sans Regular", so the file sits in a folder with
-that name. The shapes come from DejaVu Sans, a free font that ships with matplotlib, since Open Sans is not on
-this machine. Only printable ASCII (codes 32 to 126) is drawn: the labels need digits and capital letters.
+Plotly only asks for a few font names, and falls back to "Open Sans Regular", so the file carries that name. The
+style puts the name in the URL query string, so the file path has no spaces (Streamlit Cloud gives 404 for them).
+The shapes come from DejaVu Sans, a free font that ships with matplotlib, since Open Sans is not on this machine. Only printable ASCII (codes 32 to 126) is drawn: the labels need digits and capital letters.
 
 Format: a protocol buffer of signed distance field bitmaps, the same layout MapLibre's font server uses:
 24 px glyphs, a 3 px buffer, a radius of 8 px and an edge cutoff of 0.25.
@@ -24,7 +24,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scipy.ndimage import distance_transform_edt
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "app" / "static" / "glyphs" / "Open Sans Regular" / "0-255.pbf"
+OUT = ROOT / "app" / "static" / "glyphs" / "0-255.pbf"
 SIZE, BUFFER, RADIUS, CUTOFF, SCALE = 24, 3, 8, 0.25, 8  # SCALE: draw 8x larger, then sample, for smooth edges
 
 

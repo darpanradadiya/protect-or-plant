@@ -365,7 +365,7 @@ def test_offline_plain_map(size, browser, results):
         page = ctx.new_page()
         errors = watch_errors(page)
         glyphs: list[int] = []
-        page.on("response", lambda r: glyphs.append(r.status) if r.url.endswith(".pbf") else None)
+        page.on("response", lambda r: glyphs.append(r.status) if "/app/static/glyphs/" in r.url else None)
         page.goto(url)
         page.wait_for_selector(".st-key-explore_map .js-plotly-plot[data-pp-fitted]", timeout=90000)
         settle(page)

@@ -1,0 +1,3 @@
+measure,n,moran_i,z_sim,p_sim
+"Final heat rank (air temperature, analysis set)",553,0.9169485378890322,33.82904541821213,0.001
+"Step 3 heat rank (heat index, all hexagons)",553,0.8687026698974216,32.48856976020669,0.001

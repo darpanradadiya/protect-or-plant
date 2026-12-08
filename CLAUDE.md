@@ -58,6 +58,13 @@
 - app/requirements.txt is the lean list for Streamlit Community Cloud. Do not deploy until approved.
 - tests/test_app.py (Streamlit AppTest) must pass after any change to app/ or src/scoring.py.
 
+## Final report (Step 6)
+- report/protect_or_plant_report.tex is compiled with XeLaTeX to report/protect_or_plant_report.pdf. Keep the Draft 3 preamble styles. Only add to them.
+- List values in report tables come from src/report_tables.py (report/tables/*.tex). Never retype them in the .tex file.
+- src/check_report.py must pass after any edit to the report: no em dashes, sentences of 14 words or fewer (15 with a citation), no bold terms in paragraphs, every figure and table referenced, citations and references matching, and every key number matching its output.
+- Cite only Draft 3 references, the annotated bibliography and datasets in data/DATA_LOG.csv. List any new source for approval instead of adding it.
+- The Claude assistance line in Appendix D carries a LaTeX comment, so it can be checked against the course AI policy.
+
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.

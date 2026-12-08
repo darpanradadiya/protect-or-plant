@@ -31,3 +31,16 @@ __pycache__/
 .DS_Store
 .claude/settings.local.json
 .claude/.cc-writes/
+
+# LaTeX build files for the final report
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
+report/*.fls
+report/*.fdb_latexmk
+report/*.xdv
+report/*.synctex.gz
+
+# Earlier course submissions used as report inputs (kept local, not published)
+report/source/

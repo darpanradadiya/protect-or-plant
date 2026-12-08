@@ -88,8 +88,27 @@ Raw data is not in git. The scripts download it again and log every download in 
 | 3 | `src/eda.py` | Exploratory figures and tables. |
 | 4 | `src/build_lists.py` | Protect list, plant list, satellite check and sensitivity test. |
 | 5 | `src/build_app_data.py` | Small map files for the dashboard. |
+| 6 | `src/report_figures.py`, `src/report_tables.py`, `src/check_report.py` | Final report figures and tables, then the report checks. |
 
 All cutoffs live in `src/rules.py`. The list builder is `build_lists(df, rules)` in `src/scoring.py`.
+
+## Final report
+
+The final report is `report/protect_or_plant_report.pdf`. Its source is `report/protect_or_plant_report.tex`. To rebuild it (needs XeLaTeX and the Times New Roman font):
+
+```bash
+.venv/bin/python -I src/report_tables.py
+```
+
+```bash
+cd report && xelatex protect_or_plant_report.tex && xelatex protect_or_plant_report.tex
+```
+
+Then check the text, references and numbers:
+
+```bash
+.venv/bin/python -I src/check_report.py
+```
 
 ## Review PDFs
 

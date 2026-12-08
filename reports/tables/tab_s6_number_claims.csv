@@ -1,0 +1,105 @@
+claim,report,output,source,match
+"Hexagons, all",682,682,step4_results.json n_total,True
+Hexagons in the analysis,553,553,step4_results.json n_analysis,True
+Hexagons left out,129,129,n_total minus n_analysis,True
+Left out: tiny,65,65,eda_results.json excluded_by_reason,True
+Left out: Harbor Islands,51,51,eda_results.json excluded_by_reason,True
+Left out: no heat,37,37,eda_results.json excluded_by_reason,True
+Left out: airport,34,34,eda_results.json excluded_by_reason,True
+Left out: water,5,5,eda_results.json excluded_by_reason,True
+Acres per full hexagon,62,62,"findings log F07 (2,690,977.6 sq ft)",True
+Findings log rows,56,56,reports/findings_log.md,True
+Protect list size,35,35,step4_results.json sizes,True
+Protect Tier A,15,15,step4_results.json sizes,True
+Protect Tier B,20,20,step4_results.json sizes,True
+Plant list size,66,66,step4_results.json sizes,True
+Plant Tier 1,47,47,step4_results.json sizes,True
+Plant Tier 2,16,16,step4_results.json sizes,True
+Plant Tier 3,3,3,step4_results.json sizes,True
+Plant hexagons with no residents,13,13,step4_results.json sizes,True
+Plant hexagons hot at 3 pm,50,50,step4_results.json sizes,True
+Leafy cutoff (%),31.5,31.5,step4_results.json cutoffs,True
+Low canopy cutoff (%),13.0,13.0,step4_results.json cutoffs,True
+Plant still hot,47,47,step4_results.json satellite,True
+Plant mixed,11,11,step4_results.json satellite,True
+Plant unclear at shore,5,5,step4_results.json satellite,True
+Plant not confirmed,3,3,step4_results.json satellite,True
+Plant still hot in both years,45,45,plant_list.csv,True
+Hexagons hot in 2019,111,111,step4_results.json satellite,True
+Hot in 2019 and still hot,78,78,step4_results.json satellite,True
+"Hot in 2019, not confirmed",3,3,step4_results.json,True
+All analysis hexagons still hot,222,222,step4_results.json satellite,True
+"Shoreline label, analysis hexagons",101,101,step4_results.json,True
+Heat rank vs satellite rank,0.71,0.71,step4_results.json rank_agreement,True
+"Field check satellite rank, low",0.29,0.29,plant_list.csv satellite_rank,True
+"Field check satellite rank, high",0.37,0.37,plant_list.csv satellite_rank,True
+Protect core,28,28,step4_results.json stability,True
+Protect borderline,7,7,step4_results.json stability,True
+Plant core,52,52,step4_results.json stability,True
+Plant borderline,14,14,step4_results.json stability,True
+"Borderline protect cover, low (%)",32,32,protect_list.csv,True
+"Borderline protect cover, high (%)",35,35,protect_list.csv,True
+"Borderline protect loss, smallest",1.1,1.1,protect_list.csv,True
+"Borderline protect loss, largest",1.5,1.5,protect_list.csv,True
+"Plant overlap, lowest",0.75,0.75,tab_s4_sensitivity.csv,True
+"Plant overlap, highest",0.88,0.88,tab_s4_sensitivity.csv,True
+"Protect overlap, lowest",0.54,0.54,tab_s4_sensitivity.csv,True
+"Protect overlap, highest",0.81,0.81,tab_s4_sensitivity.csv,True
+Heat index swap: added,9,9,tab_s4_sensitivity.csv,True
+Heat index swap: dropped,10,10,tab_s4_sensitivity.csv,True
+Heat index swap: added in East Boston,7,7,tab_s4_sensitivity.csv + hex_scored,True
+Loss cutoff 1.5: dropped,16,16,tab_s4_sensitivity.csv,True
+Leafy cutoff 75th: dropped,13,13,tab_s4_sensitivity.csv,True
+Scenarios,10,10,tab_s4_sensitivity.csv,True
+Plant scenarios,6,6,tab_s4_sensitivity.csv,True
+Protect scenarios,4,4,tab_s4_sensitivity.csv,True
+Plant in priority zone,26,26,step4_results.json profile,True
+Plant in priority zone (%),39,39,step4_results.json profile,True
+All hexagons in priority zone (%),18,18,step4_results.json profile,True
+Plant outside the zone,40,40,step4_results.json plant_outside_zone,True
+Protect in priority zone,0,0,step4_results.json profile,True
+Plant in heat hours layer (%),71,71,step4_results.json profile,True
+All in heat hours layer (%),27,27,step4_results.json profile,True
+Plant in focus neighborhoods (%),23,23,step4_results.json profile,True
+All in focus neighborhoods (%),35,35,step4_results.json profile,True
+Plant median low income share (%),17.8,17.8,step4_results.json profile,True
+All median low income share (%),21.6,21.6,step4_results.json profile,True
+Protect residents,"28,004","28,004",step4_results.json profile,True
+Plant residents,"61,017","61,017",step4_results.json profile,True
+"Median canopy, analysis hexagons (%)",24.7,24.7,step4_results.json profile,True
+Longest reason (words),29,29,step4_results.json reason_words_max,True
+Protect: Hyde Park,17,17,protect_list.csv,True
+Protect: Mattapan,8,8,protect_list.csv,True
+Protect: West Roxbury,5,5,protect_list.csv,True
+Plant: South Boston,12,12,plant_list.csv,True
+Plant: South Boston Waterfront,12,12,plant_list.csv,True
+Plant: Charlestown,9,9,plant_list.csv,True
+Plant: East Boston,8,8,plant_list.csv,True
+P-28 cover 2019 (%),34,34,protect_list.csv,True
+P-28 loss (points),3.0,3.0,protect_list.csv,True
+P-28 loss (acres),1.9,1.9,protect_list.csv,True
+X-13 hotter than (%),99,99,plant_list.csv,True
+X-13 cover 2024 (%),2.9,2.9,plant_list.csv,True
+Final heat rank Moran's I,0.917,0.917,step6_results.json moran,True
+Step 3 heat rank Moran's I,0.869,0.869,step6_results.json moran,True
+Final hot spots,141,141,step6_results.json lisa,True
+Final hot spots after FDR,120,120,step6_results.json lisa,True
+Final cool spots,166,166,step6_results.json lisa,True
+Final cool spots after FDR,127,127,step6_results.json lisa,True
+Hot spots in both versions,112,112,step6_results.json,True
+Plant hexagons in final hot spots,62,62,step6_results.json,True
+Hexagons with residents,482,482,eda_results.json c7,True
+"Median canopy, group 1 (%)",34.6,34.6,eda_results.json c7,True
+"Median canopy, group 5 (%)",21.2,21.2,eda_results.json c7,True
+"Median heat rank, group 1",0.35,0.35,eda_results.json c7,True
+"Median heat rank, group 5",0.55,0.55,eda_results.json c7,True
+Canopy vs low income share,-0.24,-0.24,eda_results.json c3,True
+Canopy vs surface temperature,-0.59,-0.59,eda_results.json c3,True
+Heat index rank vs satellite,0.59,0.59,eda_results.json c3,True
+Air temperature rank vs satellite,0.71,0.71,eda_results.json c3,True
+Lost cover 2019 to 2024 (1 point dead zone),87,87,eda_results.json c6,True
+Steady 2019 to 2024,274,274,eda_results.json c6,True
+Gained 2019 to 2024,192,192,eda_results.json c6,True
+Canopy change Moran's I,0.27,0.27,tab_c4_morans_i.csv,True
+Dashboard pages,seven,seven,app/views,True
+Dashboard tests,24,24,pytest --collect-only tests/test_app.py,True

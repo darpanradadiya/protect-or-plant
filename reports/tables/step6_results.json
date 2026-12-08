@@ -1,0 +1,115 @@
+{
+  "n_analysis": 553,
+  "map": "reports/figures/fig_s6_map_heat_rank_final.png",
+  "weights": {
+    "n": 553,
+    "islands": [],
+    "min_neighbors": 1,
+    "mean_neighbors": 5.236889692585895,
+    "max_neighbors": 6,
+    "components": 3
+  },
+  "moran": {
+    "Final heat rank (air temperature, analysis set)": {
+      "n": 553,
+      "moran_i": 0.9169485378890322,
+      "z_sim": 33.82904541821213,
+      "p_sim": 0.001
+    },
+    "Step 3 heat rank (heat index, all hexagons)": {
+      "n": 553,
+      "moran_i": 0.8687026698974216,
+      "z_sim": 32.48856976020669,
+      "p_sim": 0.001
+    }
+  },
+  "lisa_map": "reports/figures/fig_s6_lisa_heat_rank_final.png",
+  "lisa": [
+    {
+      "measure": "Final heat rank (air temperature, analysis set)",
+      "cluster": "Hot spot (hot, hot neighbors)",
+      "hexagons": 141,
+      "hexagons_fdr": 120
+    },
+    {
+      "measure": "Final heat rank (air temperature, analysis set)",
+      "cluster": "Hot outlier (hot, cool neighbors)",
+      "hexagons": 0,
+      "hexagons_fdr": 0
+    },
+    {
+      "measure": "Final heat rank (air temperature, analysis set)",
+      "cluster": "Cool spot (cool, cool neighbors)",
+      "hexagons": 166,
+      "hexagons_fdr": 127
+    },
+    {
+      "measure": "Final heat rank (air temperature, analysis set)",
+      "cluster": "Cool outlier (cool, hot neighbors)",
+      "hexagons": 1,
+      "hexagons_fdr": 1
+    },
+    {
+      "measure": "Final heat rank (air temperature, analysis set)",
+      "cluster": "Not significant",
+      "hexagons": 245,
+      "hexagons_fdr": 305
+    },
+    {
+      "measure": "Step 3 heat rank (heat index, all hexagons)",
+      "cluster": "Hot spot (hot, hot neighbors)",
+      "hexagons": 128,
+      "hexagons_fdr": 104
+    },
+    {
+      "measure": "Step 3 heat rank (heat index, all hexagons)",
+      "cluster": "Hot outlier (hot, cool neighbors)",
+      "hexagons": 1,
+      "hexagons_fdr": 0
+    },
+    {
+      "measure": "Step 3 heat rank (heat index, all hexagons)",
+      "cluster": "Cool spot (cool, cool neighbors)",
+      "hexagons": 133,
+      "hexagons_fdr": 99
+    },
+    {
+      "measure": "Step 3 heat rank (heat index, all hexagons)",
+      "cluster": "Cool outlier (cool, hot neighbors)",
+      "hexagons": 0,
+      "hexagons_fdr": 0
+    },
+    {
+      "measure": "Step 3 heat rank (heat index, all hexagons)",
+      "cluster": "Not significant",
+      "hexagons": 291,
+      "hexagons_fdr": 350
+    }
+  ],
+  "hot_spots_final": 141,
+  "hot_spots_old": 128,
+  "hot_spots_both": 112,
+  "cool_spots_final": 166,
+  "plant_in_final_hot_spots": 62,
+  "n_plant": 66,
+  "hot_spots_final_by_neighborhood": {
+    "South Boston": 19,
+    "East Boston": 19,
+    "Charlestown": 17,
+    "Dorchester": 15,
+    "South Boston Waterfront": 12,
+    "Allston": 8,
+    "Fenway": 8,
+    "Back Bay": 7
+  },
+  "cool_spots_final_by_neighborhood": {
+    "West Roxbury": 54,
+    "Hyde Park": 36,
+    "Jamaica Plain": 34,
+    "Roslindale": 16,
+    "Brighton": 11,
+    "Roxbury": 6,
+    "Dorchester": 6,
+    "Mattapan": 3
+  }
+}

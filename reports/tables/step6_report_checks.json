@@ -1,0 +1,91 @@
+{
+  "em_dash_chars": 0,
+  "triple_hyphens": 0,
+  "body_words": 4420,
+  "body_words_without_citations": 4373,
+  "executive_summary_words": 372,
+  "appendix_prose_words": 223,
+  "sentences": 496,
+  "mean_words_per_sentence": 9.3,
+  "long_sentences": [],
+  "bold_or_italic_in_body": [],
+  "labels": 25,
+  "unreferenced_labels": [],
+  "references_without_label": [],
+  "body_figures": 13,
+  "body_tables": 8,
+  "citations": {
+    "references": 21,
+    "references_not_cited": [],
+    "citations_without_reference": []
+  },
+  "number_scan": {
+    "numbers": 430,
+    "unmatched": [],
+    "allowed_non_output_numbers": {
+      "Draft 3 or bibliography (cited facts)": [
+        "10",
+        "90",
+        "46",
+        "909",
+        "920",
+        "150",
+        "70,000",
+        "1.8",
+        "40",
+        "60",
+        "94",
+        "108",
+        "2.6",
+        "8",
+        "1930",
+        "2070"
+      ],
+      "years": [
+        "2005",
+        "2008",
+        "2010",
+        "2012",
+        "2014",
+        "2019",
+        "2020",
+        "2021",
+        "2022",
+        "2024",
+        "2025",
+        "2026"
+      ],
+      "structure: sections, steps, version numbers": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11",
+        "12",
+        "3.12",
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5"
+      ],
+      "times of day in the heat data (6 am, 3 pm, 7 pm)": [
+        "6",
+        "3",
+        "7"
+      ]
+    }
+  },
+  "claims": {
+    "checked": 104,
+    "mismatches": [],
+    "report_value_not_found_in_text": []
+  },
+  "failed": []
+}

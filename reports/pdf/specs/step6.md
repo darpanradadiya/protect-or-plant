@@ -1,0 +1,218 @@
+title: Protect or Plant: Step 6 review (final report in LaTeX)
+subtitle: ALY6980 Capstone, Fall 2026. A Boston tree canopy and heat screening tool at the hexagon level.
+output: reports/pdf/step6_review.pdf
+---
+
+# 1. Summary
+
+Step 6 writes the final report in LaTeX. It reuses the Draft 3 text where it fits and updates it with the real results. The satellite check is now a finished result, not a plan.
+
+- **Report:** `report/protect_or_plant_report.pdf`, 35 pages, 5.2 MB. Source: `report/protect_or_plant_report.tex`, compiled with XeLaTeX in Times New Roman, with the Draft 3 preamble.
+- **Length:** 4,420 body words from the executive summary to the conclusion (4,373 without citations). The executive summary has 372 words and fits on one page.
+- **Body:** 13 figures (12 data figures and the method flowchart) and 8 tables. Appendices hold the full protect list (35 rows), the full plant list (66 rows), a condensed findings log (56 rows) and the run order.
+- **Style:** 496 sentences, 9.3 words on average. None is over 14 words without citations, or over 15 with them. No em dashes, and no bold or italic terms in paragraphs.
+- **Sources:** 21 references, all cited, and every citation has a reference. Every source is from the Draft 3 list, the annotated bibliography or the data log.
+- **Numbers:** 104 key claims match their output field. A scan of 430 numbers in the text found none without a source. One range was wrong and is fixed (Section 3).
+- **New figures:** the final heat rank map and its cluster map (Figures 1 and 2). Moran's I is 0.917 for the final rank, against 0.869 for the Step 3 rank.
+- **GitHub:** the Step 6 work is committed locally in two commits and not pushed yet (Decision 1). The repository is public: https://github.com/darpanradadiya/protect-or-plant.
+- **Deploy:** not deployed. You click Deploy. The seven clicks are in the README and in the summary for the planning chat.
+
+# 2. Decisions needed
+
+## Decision 1. When to push the report to the public repository
+
+The repository is public, and TurnItIn compares submissions with web sources. A public copy of the report could show up as a match to my own report.
+
+- **Option A:** push the code, figures and review PDF now, and keep `report/` local until after grading. The report sits in its own last commit, so this is one command.
+- **Option B:** push everything now.
+- **Option C:** never publish the report. Keep it out of git.
+- **Recommendation:** Option A. The dashboard and code can go live today without the report.
+
+## Decision 2. Draft 3 or Draft 2
+
+The Draft 3 file (`ALY_6980_Project_outline_3_Report_Darpan_Radadiya.pdf`) calls itself "Project Proposal Draft 2: Early Prose" on its title page and in its header. The report calls it Draft 3 in five places, as you did.
+
+- **Options:** keep "Draft 3", change to "Draft 2", or say "my proposal".
+- **Recommendation:** keep "Draft 3" if that is the name the course used for that submission.
+
+## Decision 3. The AI assistance line
+
+Appendix D ends with "Claude (Anthropic) assisted with code and drafting." A LaTeX comment marks it: `% AI-USE NOTE: check the next sentence against the course AI policy before submitting.`
+
+- **Options:** keep the line, expand it with what was assisted, or move it to an acknowledgment.
+- **Recommendation:** check the course policy, then keep or expand it.
+
+## Decision 4. Publisher names for the data log datasets
+
+Five data sets from the data log had no author in Draft 3. I cited them as City of Boston (n.d.-a to n.d.-e), with the Analyze Boston package page as the URL. They are neighborhood boundaries, the City Land Audit, Climate Ready Boston social vulnerability, Parcels 2025 and the Urban Forest Plan layers. I dropped Boston Maps (2024) Parcels 2024, because the project used Parcels 2025.
+
+- **Options:** keep City of Boston, or use the publisher shown on each Analyze Boston page.
+- **Recommendation:** check the five pages before you submit. It takes about five minutes.
+
+## Decision 5. New sources (listed, not added)
+
+The report names two methods without a citation. You asked me to list new sources instead of adding them.
+
+| Source | Why it would help | Where it would go |
+|---|---|---|
+| Anselin (1995), the paper that introduced local Moran's I (Geographical Analysis, 27(2)) | The heat cluster maps use local Moran's I | Section 6.1, Figure 4 |
+| Benjamini and Hochberg (1995), the false discovery rate (Journal of the Royal Statistical Society, Series B, 57(1)) | The cluster counts after correction use it | Section 6.1 |
+| Microsoft Planetary Computer | The Landsat scenes were read through it (data log license notes) | Section 4, Table 2 |
+
+**Recommendation:** add the first two if the course expects method citations. Please verify the details before adding them.
+
+## Decision 6. Additions to the Draft 3 preamble
+
+I kept every Draft 3 style and only added four things.
+
+- `longtable` for the appendix lists, and `xurl` so long reference URLs can break.
+- `\captionsetup{font=bf}`, because the Draft 3 captions are bold.
+- A table of contents on page 2. Draft 3 had none.
+
+**Recommendation:** keep all four. The table of contents helps with a 35-page report.
+
+## Decision 7. Figure count
+
+You asked for about 10 to 12 figures. The body has 13: 12 data figures and the method flowchart. Figure 10 (priority zone bars) shows the same numbers as Table 7.
+
+- **Options:** keep all 13, or drop Figure 10.
+- **Recommendation:** keep all 13. The bars make the equity point faster than the table.
+
+# 3. Checks run and results
+
+| Check | Result |
+|---|---|
+| XeLaTeX compile (two passes) | 0 errors, 0 warnings, 0 overfull and 0 underfull boxes |
+| Body word count | 4,420 words (target 4,000 to 5,000) |
+| Em dashes and triple hyphens | 0 in the report and in the generated tables |
+| Sentences over the limit (body and appendix prose) | 0 of 496. 20 were rewritten during drafting |
+| Bold or italic terms in body paragraphs | 0 |
+| Figures and tables referenced in the text | 25 of 25 labels referenced. No reference without a label |
+| Citations and references | 21 of 21 references cited. 0 citations without a reference |
+| Number scan | 430 numbers. 0 without an output value or a listed reason |
+| Key claims against outputs | 104 of 104 match (`tab_s6_number_claims.csv`) |
+| Dashboard tests | 24 of 24 pass. The `src/eda.py` change did not affect the app |
+| Step 3 outputs after the `src/eda.py` change | Rerun gave the same figures and tables |
+
+All text checks run with `.venv/bin/python -I src/check_report.py`. It exits with an error if any check fails.
+
+**How sentences are counted.** A sentence fails if it has more than 14 words once parenthetical citations are removed, or more than 15 words with them. Tables and captions are left out, as you asked.
+
+**Mismatch found and fixed.** I first wrote that the 7 borderline protect hexagons lost "1.0 to 1.5 points", taken from findings log F52. The list file shows 1.07 to 1.47. The report now says 1.1 to 1.5. F52 describes the band between the two cutoffs, so F58 records the difference.
+
+**Non-output numbers allowed by the scan.** Cited facts from Draft 3 and the bibliography (for example 10 days over 90°F, 909 and 920 acres, 70,000 readings, 94 percent of 108 areas), years, section and step numbers, and the three times of day.
+
+**Not checked automatically.** Wording of non-numeric claims, such as which neighborhoods hold the hot spots. I checked these by hand against `step6_results.json` and the list files.
+
+@pagebreak
+
+# 4. Figures
+
+@figure reports/figures/fig_s6_map_heat_rank_final.png | Final heat rank, the measure the plant list uses (air temperature, ranked inside the 553 analysis hexagons). Notice the hottest band along the harbor, from Charlestown and East Boston to South Boston. | width=0.6
+@figure reports/figures/fig_s6_lisa_heat_rank_final.png | Heat clusters for the final rank. 141 hot spots and 166 cool spots, 248 of the 308 clusters still significant after the false discovery rate correction. 62 of the 66 plant hexagons sit in a hot spot. | width=0.8
+@figure reports/figures/step6_report_flowchart.png | The report's method flowchart, drawn in TikZ to match the Draft 3 style. It now shows six finished steps, with the satellite check before the rule test. | width=0.8
+
+@pagebreak
+
+# 5. Key tables
+
+## Report sections and word counts
+
+| Section | Words |
+|---|---|
+| Executive summary | 372 |
+| 1. Introduction | 240 |
+| 2. Business question and objectives | 172 |
+| 3. Background research | 349 |
+| 4. Data | 482 |
+| 5. Method | 410 |
+| 6. Results | 1,054 |
+| 7. The dashboard | 326 |
+| 8. Discussion | 289 |
+| 9. Limitations | 236 |
+| 10. Recommendations and next steps | 159 |
+| 11. Data governance, ethics and audiences | 227 |
+| 12. Conclusion | 104 |
+| Total | 4,420 |
+
+## Figures and tables in the report body
+
+| Item | Content | Source file |
+|---|---|---|
+| Figure 1 | Method flowchart | TikZ in the report |
+| Figures 2 to 6 | Canopy map, final heat map, heat clusters, income gradient, canopy against surface heat | `fig_c2`, `fig_s6` (2), `fig_c7`, `fig_c3` |
+| Figures 7 to 10 | Lists map, satellite check, sensitivity overlap, priority zone bars | `fig_s4_*` |
+| Figures 11 to 13 | Dashboard: Overview, Rules lab, Hexagon lookup | `step5_app_*` |
+| Tables 1 to 3 | Objectives and results, data sources, rules in plain words | Written in the report |
+| Tables 4 to 7 | Top 10 protect, top 10 plant, sensitivity, who the lists reach | `src/report_tables.py` |
+| Table 8 | LEAP personas and dashboard pages | Written in the report |
+
+## Heat rank spatial statistics (`tab_s6_heat_moran`, `tab_s6_heat_lisa`)
+
+| Measure | Final rank (air, analysis set) | Step 3 rank (heat index, all) |
+|---|---|---|
+| Global Moran's I | 0.917 (z 33.8) | 0.869 (z 32.5) |
+| Hot spots (after correction) | 141 (120) | 128 (104) |
+| Cool spots (after correction) | 166 (127) | 133 (99) |
+| Outliers | 1 cool outlier | 1 hot outlier |
+| Not significant | 245 | 291 |
+
+Hot spots in both versions: 112. Queen neighbors on 553 hexagons, 999 permutations, seed 42.
+
+## Key claims checked (first 20 of 104 rows; 84 rows cut, all match)
+
+| Claim | Report | Output | Source |
+|---|---|---|---|
+| Hexagons in the analysis | 553 | 553 | step4_results.json n_analysis |
+| Hexagons left out | 129 | 129 | n_total minus n_analysis |
+| Protect list size | 35 | 35 | step4_results.json sizes |
+| Plant list size | 66 | 66 | step4_results.json sizes |
+| Plant Tier 1, 2, 3 | 47, 16, 3 | 47, 16, 3 | step4_results.json sizes |
+| Plant still hot in both years | 45 | 45 | plant_list.csv |
+| Hexagons hot in 2019 and still hot | 78 of 111 | 78 of 111 | step4_results.json satellite |
+| Protect core and borderline | 28 and 7 | 28 and 7 | step4_results.json stability |
+| Plant core and borderline | 52 and 14 | 52 and 14 | step4_results.json stability |
+| Plant overlap range | 0.75 to 0.88 | 0.75 to 0.88 | tab_s4_sensitivity.csv |
+| Protect overlap range | 0.54 to 0.81 | 0.54 to 0.81 | tab_s4_sensitivity.csv |
+| Heat index swap, added in East Boston | 7 of 9 | 7 of 9 | tab_s4_sensitivity.csv, hex_scored.csv |
+| Plant in priority zone | 26 (39%) | 26 (39%) | step4_results.json profile |
+| Plant median low income share | 17.8% | 17.8% | step4_results.json profile |
+| All hexagons median low income share | 21.6% | 21.6% | step4_results.json profile |
+| Plant hexagons in final hot spots | 62 | 62 | step6_results.json |
+| Median canopy, low income group 1 and 5 | 34.6% and 21.2% | 34.6% and 21.2% | eda_results.json c7 |
+| Canopy against surface temperature | -0.59 | -0.59 | eda_results.json c3 |
+| Field check satellite ranks | 0.29 to 0.37 | 0.29 to 0.37 | plant_list.csv |
+| Dashboard tests | 24 | 24 | pytest collect, tests/test_app.py |
+
+# 6. Findings log rows
+
+@findings 6
+
+# 7. Rule changes and CLAUDE.md changes
+
+No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src/eda.py` gained a `lisa_map` helper, split out of the Step 3 cluster code so the final rank map uses the same drawing. CLAUDE.md gained a short Final report section:
+
+@include CLAUDE.md#Final report (Step 6)
+
+@pagebreak
+
+# 8. Files created or changed
+
+| File | Change |
+|---|---|
+| `report/protect_or_plant_report.tex` and `.pdf` | New. The final report (35 pages) |
+| `report/tables/*.tex` | New. Seven tables built from the outputs by `src/report_tables.py` |
+| `report/figures/*.png` | New. Copies of the 12 figures the report uses |
+| `report/neu_logo.jpeg` | New. Title page logo |
+| `report/source/` | New, kept out of git. Draft 3 PDF, bibliography PDF and logo |
+| `src/report_figures.py` | New. Final heat rank map, cluster map, Moran's I and `step6_results.json` |
+| `src/report_tables.py` | New. Report tables from the list files and Step 4 tables |
+| `src/check_report.py` | New. Style, reference and number checks, writes `step6_report_checks.json` |
+| `src/eda.py` | Changed. `lisa_map` helper split out. Step 3 outputs unchanged |
+| `reports/figures/fig_s6_*.png`, `step6_report_flowchart.png` | New figures |
+| `reports/tables/tab_s6_*`, `step6_results.json`, `step6_report_checks.json` | New tables and results |
+| `reports/findings_log.md` | Two Step 6 rows (F57, F58) and a new status line |
+| `README.md` | Step 6 scripts and how to rebuild the report |
+| `CLAUDE.md` | Final report section |
+| `.gitignore` | LaTeX build files and `report/source/` |
+| `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This review |

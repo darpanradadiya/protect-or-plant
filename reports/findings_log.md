@@ -5,7 +5,7 @@ This file is updated in every step. Numbers come from `data/interim/master_diagn
 `reports/step2_cleaning_report.md`, `reports/field_map.md`, the Step 3 EDA tables and
 `reports/tables/step4_results.json`.
 
-Status: Steps 1 to 4, including the Step 4 lists and sensitivity test (as of 2026-12-07).
+Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08).
 
 ## Sources and files
 
@@ -117,3 +117,10 @@ Status: Steps 1 to 4, including the Step 4 lists and sensitivity test (as of 202
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
 | F56 | 5 | The dashboard map files are simplified copies of the shapes. | Hexagons simplified by 10 ft, neighborhoods and the priority zone by 15 ft, coordinates rounded to about 1 m. All 682 IDs kept. For analysis hexagons the area changes by at most 0.99 percent (median 0.07 percent). The largest edge shift is 61 ft (W-6, a thin piece of the outline), median 1.9 ft. Files total about 400 KB. | Display only. No number in the app is computed from these shapes. All values come from `hex_scored.csv` and `hex_master.csv`. |
+
+## Final report (Step 6)
+
+| ID | Step | What | Evidence | How handled |
+|---|---|---|---|---|
+| F57 | 6 | The Step 3 heat map and heat clusters use the heat index rank over all hexagons, not the final rank that the plant list uses. | Final rank (air temperature, ranked inside the 553 analysis hexagons): Moran's I 0.917 against 0.869 for the Step 3 rank. Hot spots 141 against 128, and 112 are hot spots in both. 62 of 66 plant hexagons sit in a final hot spot. | Added a final rank map and cluster map (`src/report_figures.py`, `tab_s6_heat_moran`, `tab_s6_heat_lisa`). The report uses them. The Step 3 versions are kept for comparison. |
+| F58 | 6 | F52 gives the borderline protect losses as 1.0 to 1.5 points. That is the band between the two loss cutoffs, not the observed range. | The 7 borderline hexagons lost 1.07 to 1.47 points, with 2019 cover of 32.1 to 34.6 percent (`protect_list.csv`). | The report says 1.1 to 1.5 points. `src/check_report.py` compares this claim with `protect_list.csv`. |

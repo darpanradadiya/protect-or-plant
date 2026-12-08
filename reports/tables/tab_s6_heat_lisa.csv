@@ -1,0 +1,11 @@
+measure,cluster,hexagons,hexagons_fdr
+"Final heat rank (air temperature, analysis set)","Hot spot (hot, hot neighbors)",141,120
+"Final heat rank (air temperature, analysis set)","Hot outlier (hot, cool neighbors)",0,0
+"Final heat rank (air temperature, analysis set)","Cool spot (cool, cool neighbors)",166,127
+"Final heat rank (air temperature, analysis set)","Cool outlier (cool, hot neighbors)",1,1
+"Final heat rank (air temperature, analysis set)",Not significant,245,305
+"Step 3 heat rank (heat index, all hexagons)","Hot spot (hot, hot neighbors)",128,104
+"Step 3 heat rank (heat index, all hexagons)","Hot outlier (hot, cool neighbors)",1,0
+"Step 3 heat rank (heat index, all hexagons)","Cool spot (cool, cool neighbors)",133,99
+"Step 3 heat rank (heat index, all hexagons)","Cool outlier (cool, hot neighbors)",0,0
+"Step 3 heat rank (heat index, all hexagons)",Not significant,291,350

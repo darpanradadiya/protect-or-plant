@@ -388,6 +388,36 @@ def weights(a: gpd.GeoDataFrame):
                            "components": int(w.n_components), "component_neighborhoods": comp_nb}
 
 
+def lisa_map(m, nb, cat: pd.Series, sig_fdr, islands: list, n: int, key: str, main: str, path: Path) -> Path:
+    """Map of local Moran's I clusters. cat = quadrant (1 to 4) where significant, else 0, on the analysis set."""
+    ia = m["in_analysis"]
+    fig, ax = ps.map_axes()
+    geo = m.geometry.to_frame()
+    ps.draw_excluded(ax, geo, ia)
+    full = pd.Series(np.nan, index=m.index)
+    full.loc[cat.index] = cat
+    colors = full.map(lambda q: ps.LISA[key].get(int(q), ps.LISA_NOT_SIG) if pd.notna(q) else None)
+    sel = ia & full.notna()
+    geo.loc[sel].plot(ax=ax, color=colors[sel].tolist(), edgecolor=ps.HEX_EDGE, linewidth=0.15)
+    if islands:
+        geo.loc[islands].plot(ax=ax, facecolor="white", edgecolor="#9a9a9a", hatch="////", linewidth=0.15)
+    ps.draw_outlines(ax, nb)
+    ax.set_xlim(*XLIM)
+    ax.set_ylim(*YLIM)
+    items = [(f"{ps.LISA_LABEL[key][q]} ({int((cat == q).sum())})", {"facecolor": ps.LISA[key][q]})
+             for q in [1, 4, 3, 2]]
+    items.append((f"Not significant ({int((cat == 0).sum())})", {"facecolor": ps.LISA_NOT_SIG}))
+    if islands:
+        items.append(ps.no_data_patch("No neighbors in analysis set", len(islands)))
+    items.append(ps.excluded_patch(int((~ia).sum())))
+    ps.legend_patches(ax, items, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0))
+    ps.scale_bar(ax)
+    n_fdr = int((sig_fdr & (cat > 0).to_numpy()).sum())
+    title(ax, main, f"Pseudo p < {LISA_ALPHA}, {PERMUTATIONS} permutations, queen neighbors, {n} hexagons. "
+                    f"{n_fdr} of {int((cat > 0).sum())} stay significant after FDR correction.")
+    return ps.save(fig, path)
+
+
 def c4_spatial(a: gpd.GeoDataFrame, m: gpd.GeoDataFrame, nb) -> dict:
     aw, w, islands, wdiag = weights(a)
     rows, lisas = [], {}
@@ -421,33 +451,8 @@ def c4_spatial(a: gpd.GeoDataFrame, m: gpd.GeoDataFrame, nb) -> dict:
             lisa_rows.append({"variable": LABEL[c], "cluster": ps.LISA_LABEL[key][q] if q else "Not significant",
                               "hexagons": int((cat == q).sum()),
                               "hexagons_fdr": int(((cat == q) & sig_fdr).sum()) if q else int((~sig_fdr).sum())})
-        # map
-        ia = m["in_analysis"]
-        fig, ax = ps.map_axes()
-        geo = m.geometry.to_frame()
-        ps.draw_excluded(ax, geo, ia)
-        full = pd.Series(np.nan, index=m.index)
-        full.loc[cat.index] = cat
-        colors = full.map(lambda q: ps.LISA[key].get(int(q), ps.LISA_NOT_SIG) if pd.notna(q) else None)
-        sel = ia & full.notna()
-        geo.loc[sel].plot(ax=ax, color=colors[sel].tolist(), edgecolor=ps.HEX_EDGE, linewidth=0.15)
-        if islands:
-            geo.loc[islands].plot(ax=ax, facecolor="white", edgecolor="#9a9a9a", hatch="////", linewidth=0.15)
-        ps.draw_outlines(ax, nb)
-        ax.set_xlim(*XLIM)
-        ax.set_ylim(*YLIM)
-        items = [(f"{ps.LISA_LABEL[key][q]} ({int((cat == q).sum())})", {"facecolor": ps.LISA[key][q]})
-                 for q in [1, 4, 3, 2]]
-        items.append((f"Not significant ({int((cat == 0).sum())})", {"facecolor": ps.LISA_NOT_SIG}))
-        if islands:
-            items.append(ps.no_data_patch("No neighbors in analysis set", len(islands)))
-        items.append(ps.excluded_patch(int((~ia).sum())))
-        ps.legend_patches(ax, items, loc="upper center", ncol=2, bbox_to_anchor=(0.5, 0.0))
-        ps.scale_bar(ax)
-        n_fdr = int((sig_fdr & (cat > 0).to_numpy()).sum())
-        title(ax, main, f"Pseudo p < {LISA_ALPHA}, {PERMUTATIONS} permutations, queen neighbors, {int(w.n)} hexagons. "
-                        f"{n_fdr} of {int((cat > 0).sum())} stay significant after FDR correction.")
-        ps.save(fig, FIG / f"fig_c4_lisa_{'heat_rank_2019' if key == 'heat' else 'canopy_change_1924'}.png")
+        lisa_map(m, nb, cat, sig_fdr, islands, int(w.n), key, main,
+                 FIG / f"fig_c4_lisa_{'heat_rank_2019' if key == 'heat' else 'canopy_change_1924'}.png")
     lt = pd.DataFrame(lisa_rows)
     write_table(lt, "tab_c4_lisa_counts", f"Local Moran's I cluster counts (pseudo p < {LISA_ALPHA}). "
                 "hexagons_fdr = clusters that stay significant after a false discovery rate correction.")

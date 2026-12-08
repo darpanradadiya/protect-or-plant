@@ -6,6 +6,7 @@ Three pages in the top bar: Explore (map and lists), Rules lab and About.
 
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
@@ -16,6 +17,11 @@ if str(APP) not in sys.path:
     sys.path.insert(0, str(APP))
 
 import dash_common as dc  # noqa: E402
+
+# Streamlit Cloud can keep an older copy of dash_common in memory after a push, while this file is new.
+# Reload it when the file on disk is newer than the loaded copy. The views get the same module object.
+if getattr(dc, "LOADED_MTIME", None) != Path(dc.__file__).stat().st_mtime:
+    dc = importlib.reload(dc)
 
 st.set_page_config(page_title="Protect or Plant", page_icon=":material/park:", layout="wide",
                    initial_sidebar_state="collapsed")

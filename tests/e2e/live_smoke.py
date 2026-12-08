@@ -49,7 +49,7 @@ def wake(page) -> None:
 
 def open_app(page, url: str, wait: float) -> tuple[object, float]:
     """Load until the redesigned app (with its header container) is served. Returns the frame and seconds."""
-    start = time.time()
+    start, seen = time.time(), "nothing yet"
     while True:
         page.goto(url, wait_until="domcontentloaded", timeout=120_000)
         deadline = time.time() + 120
@@ -60,13 +60,18 @@ def open_app(page, url: str, wait: float) -> tuple[object, float]:
                 if f.locator(".st-key-pp_header").count():
                     settle(f, timeout=120)
                     return f, time.time() - start
+                if f.locator('[data-testid="stException"]').count():
+                    seen = "app error: " + f.locator('[data-testid="stException"]').first.inner_text()[:300]
+                    print(seen, flush=True)
+                    break
                 if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
-                    break  # the old app is still served
+                    seen = "the old app"
+                    break
             except Exception:  # noqa: BLE001  (frame replaced while loading)
                 pass
             time.sleep(2)
         if time.time() - start > wait:
-            raise TimeoutError(f"redesigned app not served after {wait:.0f} s")
+            raise TimeoutError(f"redesigned app not served after {wait:.0f} s (last seen: {seen})")
         time.sleep(30)
 
 

@@ -73,6 +73,24 @@ def test_three_pages():
     assert [p.stem for p in VIEWS] == ["about", "explore", "rules_lab"]
 
 
+def test_app_reloads_a_stale_dash_common():
+    """After the Step 8 push, Streamlit Cloud ran the new app.py with an old dash_common still in memory
+    (AttributeError: no inject_css). app.py must reload a copy that is older than the file."""
+    import types
+
+    real = sys.modules["dash_common"]
+    stale = types.ModuleType("dash_common")
+    stale.__file__ = real.__file__
+    sys.modules["dash_common"] = stale
+    try:
+        at = AppTest.from_file(str(APP), default_timeout=TIMEOUT).run()
+        assert not at.exception, [e.value for e in at.exception]
+        assert hasattr(sys.modules["dash_common"], "inject_css")
+        assert "Protect or Plant: Boston trees and heat" in html_text(at)
+    finally:
+        sys.modules["dash_common"] = real
+
+
 @pytest.mark.parametrize("page", ["explore", "rules_lab", "about"])
 def test_page_loads_through_navigation(page: str):
     at = app(page)

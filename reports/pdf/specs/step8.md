@@ -51,9 +51,18 @@ The full note is `reports/dashboard_research.md`.
 
 ## Decision 1. The report now describes the old app
 
-The report still says the dashboard "has seven pages" and lists them in Section 7, with two screenshots of the old Overview and Hexagon lookup. The method flowchart and the audience table also name old pages. The report check now flags 2 of 113 claims: "seven" pages (now 3) and 25 dashboard tests (now 29). You asked me not to change the report in this step, so I left it.
+The report still describes the old app in six places:
 
-- **Option A:** update the report in the next step: Section 7 text, the flowchart box, the audience table, two new screenshots and the test count. Then rerun the report checks.
+- the executive summary ("seven pages, including a rules lab and a hexagon lookup")
+- the objectives table (Table 1: "Seven pages, 25 automated tests", and "The public link goes live at deployment", though it is live now)
+- the method flowchart box ("seven pages")
+- Section 7, with its text and three screenshots of the old Overview, Rules lab and Hexagon lookup
+- the LEAP persona table in Section 11, which names old pages such as Overview, map explorer and hexagon lookup
+- the resident sentence before that table ("the lookup page")
+
+The report check now flags 2 of 113 claims: "seven" pages (now 3) and 25 dashboard tests (now 29). You asked me not to change the report in this step, so I left it.
+
+- **Option A:** update all six places in the next step, with new screenshots and the test count. Then rerun the report checks.
 - **Option B:** keep the report on the old app and add a note that the app was redesigned after it was written.
 - **Recommendation:** Option A, together with the presentation, so both show the same app.
 
@@ -95,6 +104,7 @@ The five app issues in Section 6 are not in `reports/findings_log.md`. The log h
 | Browser tour (`tests/e2e/test_e2e.py`) | 5 of 5 screen sizes pass. Each checks 21 page states for fit and runs 13 groups of actions (Section 5) |
 | No page scroll | 0 of 105 states scroll, up, down or sideways (21 states x 5 sizes) |
 | Panels inside the window, no overlap | 105 of 105 states pass |
+| Nothing cut off in the Explore side panel | 65 of 65 Explore states pass (13 per size). After a row click, the full reason and the Full card button are inside the panel |
 | Map click opens the Selected hexagon tab | Pass at every size. The map keeps its zoom |
 | List row click outlines the map | Pass at every size, and the full reason shows under the list |
 | Console errors | 0 at every size |
@@ -102,7 +112,7 @@ The five app issues in Section 6 are not in `reports/findings_log.md`. The log h
 | axe-core 4.14.1, WCAG 2.0 and 2.1 A and AA | 0 violations in 12 runs (3 pages and 3 states, 2 sizes) |
 | Keyboard | Every control reached by Tab, every stop has a visible focus ring, no invisible stops |
 | Speed | All actions well under the limits (Section 5) |
-| Data and rules unchanged | `src/`, `data/` and the scoring rules untouched. The app shows 553, 35 and 66, as before |
+| Data and rules unchanged | `src/rules.py`, `src/scoring.py` and `data/` untouched. The only new file in `src/` builds this PDF's figures and tables. The app shows 553, 35 and 66, as before |
 | Report checks (`src/check_report.py`) | 2 of 113 claims now flagged, both about the old app (Decision 1). The report itself is unchanged |
 
 **Issues fixed during testing.** axe found two serious issues on the first run: Streamlit draws captions at 60 percent opacity (3.1 to 1 contrast), and the hexagon card was a scroll panel with no keyboard access. Both are fixed. The first narrow-window test passed while the layout overlapped, because it compared only two boxes. The test now checks every box, and the layout is fixed. Last, my screenshot review found the side panel cut off at 1280x720. After a row click, the Full card button sat below the panel edge. The tables now shrink to fit, and the tour fails if this happens again.
@@ -199,7 +209,7 @@ None. Step 8 changed only the app, so it found no new data issues. Five app issu
 
 No scoring rule changed. `src/rules.py`, `src/scoring.py` and every data file are untouched.
 
-CLAUDE.md now has a "Dashboard (Step 5, redesigned in Step 8)" section with the three pages, "no page scroll on supported screens", the filter, label, legend and no-repeat rules, and the two test commands:
+CLAUDE.md now has a "Dashboard (Step 5, redesigned in Step 8)" section with the three pages, "no page scroll on supported screens", the filter, label, legend and no-repeat rules, and the test commands, including the live check:
 
 @include CLAUDE.md#Dashboard (Step 5, redesigned in Step 8)
 

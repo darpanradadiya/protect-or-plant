@@ -16,6 +16,7 @@ import textwrap
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+LOADED_MTIME = Path(__file__).stat().st_mtime  # app.py reloads this module when the file is newer (see there)
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 

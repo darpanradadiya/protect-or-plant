@@ -44,6 +44,7 @@ NO_DATA = "#ffffff"         # in the analysis set but no value (drawn with a gra
 NO_DATA_HATCH = "////"
 HEX_EDGE = "#ffffff"        # thin white gap between hexagons
 NEIGHBORHOOD_EDGE = "#4d4d4d"
+UI_ACCENT = NEIGHBORHOOD_EDGE  # dashboard sliders, chips and tabs: neutral, so it never reads as a list color
 ZONE_EDGE = "#000000"       # priority zone outline
 INK = "#222222"             # text
 MUTED = "#6b6b6b"           # secondary text, reference lines

@@ -82,11 +82,11 @@ def test_plant_equity_lens_resorts_but_keeps_members():
 
 def test_lookup_explains_a_listed_hexagon():
     at = run_page(ROOT / "app" / "views" / "hexagon_lookup.py")
-    assert at.success or at.info  # the default hexagon gets a status box
+    assert at.info  # the default hexagon gets a status box
     at.selectbox(key="lookup_hex").set_value("AA-10").run()
     assert not at.exception
     assert at.subheader[0].value.startswith("AA-10")
-    assert any("Plant, Tier 3" in s.value for s in at.success)
+    assert any("Plant, Tier 3" in s.value for s in at.info)
     assert any("Field check suggested" in c.value for c in at.caption)
 
 
@@ -111,3 +111,16 @@ def test_list_filters():
     at.toggle(key="plant_res").set_value(True).run()
     shown = at.dataframe[0].value
     assert 0 < len(shown) < 66 and (shown["Residents"] == "Yes").all()
+
+
+def test_theme_accent_matches_plot_style():
+    import sys
+    import tomllib
+
+    sys.path.insert(0, str(ROOT))
+    from src import plot_style as ps
+
+    config = tomllib.loads((ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8"))
+    accent = config["theme"]["primaryColor"].lower()
+    assert accent == ps.UI_ACCENT.lower()
+    assert accent not in {c.lower() for c in ps.LIST_COLOR.values()}

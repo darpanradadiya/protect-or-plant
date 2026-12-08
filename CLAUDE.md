@@ -53,6 +53,7 @@
 - app/app.py runs the pages in app/views/. Shared data, words and map helpers live in app/dash_common.py.
 - Colors come from src/plot_style.py and cutoffs from src/rules.py. The app never copies them. The Rules lab calls build_lists.
 - Maps use Plotly with the free CARTO basemap. No API keys or tokens.
+- The app accent (sliders, chips, tabs) is plot_style.UI_ACCENT, a neutral gray. Never a list color. tests/test_app.py checks .streamlit/config.toml against it.
 - The app reads only tracked files: data/processed/hex_scored.csv, hex_master.csv and data/app/*.geojson (simplified, display only, built by src/build_app_data.py).
 - app/requirements.txt is the lean list for Streamlit Community Cloud. Do not deploy until approved.
 - tests/test_app.py (Streamlit AppTest) must pass after any change to app/ or src/scoring.py.

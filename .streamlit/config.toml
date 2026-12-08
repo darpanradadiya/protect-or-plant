@@ -2,6 +2,10 @@
 [client]
 toolbarMode = "minimal"   # hide developer menus such as Deploy
 
+[theme]
+# Neutral accent. Must equal src/plot_style.py UI_ACCENT (tests/test_app.py checks it).
+primaryColor = "#4d4d4d"
+
 [browser]
 gatherUsageStats = false
 

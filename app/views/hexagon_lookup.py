@@ -58,7 +58,8 @@ with left:
 
     st.subheader(f"{h} · {r['neighborhood']}")
     if o["list"]:
-        st.success(f"**{dc.list_label(o['list'], o['tier'])}.** {o['reason']}", icon=":material/check_circle:")
+        # Neutral box: green or red would read as a list color.
+        st.info(f"**{dc.list_label(o['list'], o['tier'])}.** {o['reason']}", icon=":material/check_circle:")
         extra = [dc.stability_words(r["stability_label"], r["n_kept"], r["n_scenarios"])]
         if r["field_check"]:
             extra.append("Field check suggested: " + r["field_check_note"])

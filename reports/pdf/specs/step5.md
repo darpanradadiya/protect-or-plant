@@ -10,7 +10,7 @@ Step 5 adds a Streamlit dashboard for a city planner in urban forestry and for c
 - **Run it:** `.venv/bin/streamlit run app/app.py` from the project folder, then open the address it prints (usually http://localhost:8501).
 - **7 pages:** Overview, Map explorer, Protect list, Plant list, Rules lab, Hexagon lookup and About the data.
 - **Same numbers as Step 4:** 553 screened, protect 35 (Tier A 15, B 20), plant 66 (Tier 1 47, Tier 2 16, Tier 3 3). The Rules lab calls `build_lists` from `src/scoring.py` on every slider move.
-- **Tests:** 21 of 21 pass (Streamlit AppTest). Every page loads on its own and through the app menu. A Rules lab slider at 90 shrinks the plant list, and the reset button brings back 35 and 66.
+- **Tests:** 22 of 22 pass (Streamlit AppTest). Every page loads on its own and through the app menu. A Rules lab slider at 90 shrinks the plant list, and the reset button brings back 35 and 66.
 - **Screenshots:** all 7 pages were captured from the running app with Playwright (Section 4). A real click on the lookup map opened the right card.
 - **Small and tracked:** the app reads `hex_scored.csv` (388 KB), `hex_master.csv` (2.0 MB) and three map files in `data/app` (400 KB in all). No API keys or tokens. The basemap is free CARTO tiles.
 - **Not deployed.** `app/requirements.txt` holds the six packages the app needs for Streamlit Community Cloud.
@@ -21,15 +21,16 @@ Step 5 adds a Streamlit dashboard for a city planner in urban forestry and for c
 | # | Decision | Options | Recommendation | Evidence |
 |---|---|---|---|---|
 | 1 | When to deploy to Streamlit Community Cloud | (a) Now, from this repository. (b) After you review the app locally. | (b). Deploy once you have clicked through the pages. | Not deployed, as asked. The lean requirements were checked: all 7 pages load with the pipeline-only packages blocked (Section 3). |
-| 2 | Accent color of sliders, chips and tabs | (a) Keep the default Streamlit red. (b) Set a neutral accent in `.streamlit/config.toml`. | (b). The default red looks like the plant list red, so a red filter chip can read as a plant hexagon. | Figures 3 to 5: red chips next to red plant hexagons. |
-| 3 | Plant Tier 3 color on the app maps | (a) White with an orange edge, as in the report figures. (b) A pale orange fill. | (a), for one look across report and app. Captions explain it. | The legend swatch for Tier 3 is blank because the legend draws fill only (Figure 1). Only 3 hexagons are Tier 3. |
-| 4 | Equity lens default | (a) Off. (b) On. | (a) Off. The lens only re-sorts the plant table. | Equity is not part of any rule. The page says so when the lens is on (Figure 5). |
+| 2 | Plant Tier 3 color on the app maps | (a) White with an orange edge, as in the report figures. (b) A pale orange fill. | (a), for one look across report and app. Captions explain it. | The legend swatch for Tier 3 is blank because the legend draws fill only (Figure 1). Only 3 hexagons are Tier 3. |
+| 3 | Equity lens default | (a) Off. (b) On. | (a) Off. The lens only re-sorts the plant table. | Equity is not part of any rule. The page says so when the lens is on (tested in Section 3). |
+
+**Decided after review.** Accent color: you chose a neutral accent. The default Streamlit red looked like the plant list red. Sliders, filter chips, radio buttons and tabs now use a dark gray, saved as `UI_ACCENT` in `src/plot_style.py` (the neighborhood outline gray, #4d4d4d). A test checks that `.streamlit/config.toml` matches it and that it is not a list color. The lookup status box is now blue instead of green, because green means protect. Figures 3 to 8 show the result.
 
 @pagebreak
 
 # 3. Checks run and results
 
-## Dashboard tests (`tests/test_app.py`, 21 of 21 pass)
+## Dashboard tests (`tests/test_app.py`, 22 of 22 pass)
 
 | Test | What it checks | Result |
 |---|---|---|
@@ -42,8 +43,9 @@ Step 5 adds a Streamlit dashboard for a city planner in urban forestry and for c
 | Hexagon lookup | AA-10 opens as Plant Tier 3 with "Field check suggested" | Pass |
 | Map explorer | All 6 layers draw. Picking Dorchester and the zone outline shows fewer than 553 hexagons | Pass |
 | List filters | Protect Tier A alone shows 15 rows. "Only places with residents" keeps only hexagons with residents | Pass |
+| Theme accent | `.streamlit/config.toml` uses `UI_ACCENT` from `src/plot_style.py`, which is not a list color | Pass |
 
-Run with `.venv/bin/python -m pytest tests` (about 11 seconds).
+Run with `.venv/bin/python -m pytest tests` (about 15 seconds).
 
 ## Other checks
 
@@ -64,7 +66,7 @@ All figures are screenshots of the running app at 1440 px wide.
 @figure reports/figures/step5_app_overview.png | Overview. Five headline numbers, three findings computed live from the data, and both lists on one map. Notice the plant cluster around the harbor and the protect cluster in the leafy south. | width=0.78
 @figure reports/figures/step5_app_map.png | Map explorer, tree cover 2024 layer. One layer at a time, with a neighborhood filter that zooms the map and an optional priority zone outline. | width=0.78
 @figure reports/figures/step5_app_protect.png | Protect list. Reasons wrap so they can be read in full. Filters for tier, stability and neighborhood, and a CSV download of the filtered table. | width=0.78
-@figure reports/figures/step5_app_plant.png | Plant list. Adds the satellite check, residents and field check columns. Note the red filter chips next to the red plant hexagons (Decision 2). | width=0.78
+@figure reports/figures/step5_app_plant.png | Plant list. Adds the satellite check, residents and field check columns. Filter chips use the neutral gray accent, so red and orange appear only on the map. | width=0.78
 @figure reports/figures/step5_app_rules.png | Rules lab at the baseline. Both lists show "same as baseline" and an overlap of 1.00. Moving a slider redraws the map with kept, added and dropped hexagons. | width=0.78
 @figure reports/figures/step5_app_lookup.png | Hexagon lookup for X-13, the top of the plant list. Each rule gets one line with its cutoff and a Yes or No, then the satellite result per year. | width=0.78
 @figure reports/figures/step5_app_lookup_click.png | The same page after a click on the map. Y-13 opened: hot, but tree cover of 15.9 percent is above the 13.0 percent cutoff, so it is not listed. | width=0.78
@@ -113,7 +115,7 @@ All figures are screenshots of the running app at 1440 px wide.
 
 # 7. Rule changes and CLAUDE.md changes
 
-No scoring rule changed. `src/rules.py` is untouched in Step 5. CLAUDE.md gained a short Dashboard section:
+No scoring rule changed. `src/rules.py` is untouched in Step 5. `src/plot_style.py` gained `UI_ACCENT`, the neutral dashboard accent. CLAUDE.md gained a short Dashboard section:
 
 @include CLAUDE.md#Dashboard (Step 5)
 
@@ -121,6 +123,6 @@ No scoring rule changed. `src/rules.py` is untouched in Step 5. CLAUDE.md gained
 
 # 8. Files created or changed
 
-Compared with commit d735c9b (the PDF builder and catch-up PDF). This PDF, `reports/pdf/step5_review.pdf`, is added in the same commit.
+Compared with commit d735c9b (the PDF builder and catch-up PDF). This covers the Step 5 commit (26a65f3) and the accent color change after review. This PDF is updated in the same commit.
 
 @files d735c9b

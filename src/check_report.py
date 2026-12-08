@@ -40,9 +40,9 @@ CIT = r"\([^()]*?" + YEAR + r"\)"
 
 # Numbers in the text that are not project outputs, with the reason they are allowed.
 ALLOWED = {
-    "Draft 3 or bibliography (cited facts)": ["10", "90", "46", "909", "920", "150", "70,000", "1.8", "40", "60",
+    "project proposal or bibliography (cited facts)": ["10", "90", "46", "909", "920", "150", "70,000", "1.8", "40", "60",
                                              "94", "108", "2.6", "8", "1930", "2070"],
-    "years": ["2005", "2008", "2010", "2012", "2014", "2019", "2020", "2021", "2022", "2024", "2025", "2026"],
+    "years": ["1995", "2005", "2008", "2010", "2012", "2014", "2017", "2019", "2020", "2021", "2022", "2024", "2025", "2026"],
     "structure: sections, steps, version numbers": [str(i) for i in range(1, 13)] + ["3.12", "6.1", "6.2", "6.3",
                                                                                       "6.4", "6.5"],
     "times of day in the heat data (6 am, 3 pm, 7 pm)": ["6", "3", "7"],
@@ -132,7 +132,9 @@ def citation_check(tex: str, gen: dict[str, str]) -> dict:
     for item in [re.sub(r"\s+", " ", i).strip() for i in block.split(r"\item")[1:]]:
         m = re.match(r"(.+?)\. \((" + YEAR + r")\)", item)
         author, year = m.group(1), m.group(2)
-        people = re.findall(r"([A-Z][a-zé]+), [A-Z]\.", author + ".")
+        people = re.findall(r"([A-Z][a-zé]+(?:[A-Z][a-zé]+)?), [A-Z]\.", author + ".")  # surnames, McFarland too
+        if people and not re.match(r"[A-Z][A-Za-zé' -]+, [A-Z]\.", author + "."):
+            people = [author.split(", ")[0]] + people  # a group author listed first
         if people:
             name = people[0] if len(people) == 1 else (
                 f"{people[0]} and {people[1]}" if len(people) == 2 else f"{people[0]} et al.")
@@ -144,7 +146,7 @@ def citation_check(tex: str, gen: dict[str, str]) -> dict:
     unknown = []
     for m in re.finditer(r"\(([^()]*?" + YEAR + r")\)", text):
         before = text[max(0, m.start() - 80):m.start()].rstrip()
-        for part in [p.strip() for p in m.group(1).split(";")]:
+        for part in [p.strip().replace(r"\&", "&").replace(" & ", " and ") for p in m.group(1).split(";")]:
             mm = re.match(r"(.+),\s*(" + YEAR + r")$", part)
             if mm:
                 key = (mm.group(1).strip(), mm.group(2))
@@ -271,7 +273,7 @@ def claims() -> list[dict]:
         ("Left out: airport", "34", excl["airport"], "eda_results.json excluded_by_reason"),
         ("Left out: water", "5", excl["water"], "eda_results.json excluded_by_reason"),
         ("Acres per full hexagon", "62", round(2_690_977.6 / 43_560), "findings log F07 (2,690,977.6 sq ft)"),
-        ("Findings log rows", "56", len(re.findall(r"^\| F\d+ ", log, flags=re.M)), "reports/findings_log.md"),
+        ("Findings log rows", "58", len(re.findall(r"^\| F\d+ ", log, flags=re.M)), "reports/findings_log.md"),
         ("Protect list size", "35", s4["sizes"]["protect"], "step4_results.json sizes"),
         ("Protect Tier A", "15", s4["sizes"]["protect_by_tier"]["A"], "step4_results.json sizes"),
         ("Protect Tier B", "20", s4["sizes"]["protect_by_tier"]["B"], "step4_results.json sizes"),
@@ -394,7 +396,7 @@ def claims() -> list[dict]:
         ("Canopy change Moran's I", "0.27", round(moran.loc["Canopy change 2019-2024 (points)", "moran_i"], 2),
          "tab_c4_morans_i.csv"),
         ("Dashboard pages", "seven", {7: "seven"}.get(pages, str(pages)), "app/views"),
-        ("Dashboard tests", "24", tests, "pytest --collect-only tests/test_app.py"),
+        ("Dashboard tests", "25", tests, "pytest --collect-only tests/test_app.py"),
     ]
     out = []
     for claim, report, value, source in rows:

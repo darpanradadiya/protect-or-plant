@@ -63,6 +63,8 @@
 - List values in report tables come from src/report_tables.py (report/tables/*.tex). Never retype them in the .tex file.
 - src/check_report.py must pass after any edit to the report: no em dashes, sentences of 14 words or fewer (15 with a citation), no bold terms in paragraphs, every figure and table referenced, citations and references matching, and every key number matching its output.
 - Cite only Draft 3 references, the annotated bibliography and datasets in data/DATA_LOG.csv. List any new source for approval instead of adding it.
+- Approved and verified on 2026-12-08: Anselin (1995), Benjamini and Hochberg (1995), the Planetary Computer Zenodo record (Microsoft Open Source et al., 2022) and the USGS Landsat 8-9 Collection 2 Level-2 DOI. Dataset publishers and years come from the Analyze Boston CKAN record (package_show).
+- The report calls the earlier submission "my proposal" or "my project proposal", never "Draft 3".
 - The Claude assistance line in Appendix D carries a LaTeX comment, so it can be checked against the course AI policy.
 
 ## Conventions

@@ -14,6 +14,8 @@ APP = Path(__file__).resolve().parent
 if str(APP) not in sys.path:
     sys.path.insert(0, str(APP))
 
+from dash_common import REPO_URL  # noqa: E402
+
 st.set_page_config(page_title="Protect or Plant", page_icon=":material/park:", layout="wide")
 
 PAGES = [
@@ -30,4 +32,5 @@ nav = st.navigation(PAGES)
 with st.sidebar:
     st.markdown("**Protect or Plant**  \nBoston tree canopy and heat, screened tile by tile.")
     st.caption("A screening tool, not a final decision. ALY6980 capstone, Fall 2026.")
+    st.caption(f":material/code: [Source code]({REPO_URL})")
 nav.run()

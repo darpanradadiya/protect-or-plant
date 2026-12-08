@@ -2,7 +2,7 @@
 \setlength{\LTcapwidth}{\textwidth}
 \setlength{\tabcolsep}{4pt}
 \begin{longtable}{B{0.4in}P{0.35in}P{3.1in}>{\raggedright\arraybackslash}p{2.6in}}
-\caption{Condensed findings log (56 rows). The full log, with its evidence, is in the project repository.}\label{tab:appendix_findings}\\
+\caption{Condensed findings log (58 rows). The full log, with its evidence, is in the project repository.}\label{tab:appendix_findings}\\
 \toprule
 ID & Step & What I found & How I handled it \\
 \midrule
@@ -70,5 +70,7 @@ F53 & 4 & The plant list does not lean toward lower income areas or the five hea
 F54 & 4 & No protect hexagon is in the Urban Forest Plan priority zone. & Expected. Noted so the comparison is not read as a gap. \\
 F55 & 4 & The plant reasons are close to the 30 word limit. & Short fixed phrases. \texttt{check\_\allowbreak{}lists} fails loudly if a reason reaches 30 words. \\
 F56 & 5 & The dashboard map files are simplified copies of the shapes. & Display only. No number in the app is computed from these shapes. \\
+F57 & 6 & The Step 3 heat map and heat clusters use the heat index rank over all hexagons, not the final rank that the plant list uses. & Added a final rank map and cluster map (\texttt{src/report\_\allowbreak{}figures.py}, \texttt{tab\_\allowbreak{}s6\_\allowbreak{}heat\_\allowbreak{}moran}, \texttt{tab\_\allowbreak{}s6\_\allowbreak{}heat\_\allowbreak{}lisa}). \\
+F58 & 6 & F52 gives the borderline protect losses as 1.0 to 1.5 points. & The report says 1.1 to 1.5 points. \texttt{src/check\_\allowbreak{}report.py} compares this claim with \texttt{protect\_\allowbreak{}list.csv}. \\
 \end{longtable}
 }

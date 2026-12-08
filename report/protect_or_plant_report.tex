@@ -40,10 +40,10 @@
    \setlength{\itemsep}{6pt}\setlength{\parsep}{0pt}}}
   {\end{list}}
 
-% Additions for the final report. They add to the Draft 3 preamble and change none of its styles.
+% Additions for the final report. They add to the proposal preamble and change none of its styles.
 \usepackage{longtable}
 \usepackage{xurl}  % lets long reference URLs break at any character
-\captionsetup{font=bf}  % bold captions, as in Draft 3
+\captionsetup{font=bf}  % bold captions, as in my proposal
 \newcommand{\numsec}[1]{\section*{#1}\addcontentsline{toc}{section}{#1}}
 \tikzset{
   stepbox/.style={rectangle, rounded corners=2pt, draw=blue!65!black, fill=blue!5, align=center,
@@ -121,11 +121,11 @@ The business question has two parts. Which hexagons should city planners check f
 
 The project had four objectives. The first was a protect list of leafy hexagons that recently lost tree cover. The second was a plant list of hot hexagons with low tree cover. The third was a check of the plant list against recent satellite heat. The fourth was a dashboard that each audience can use.
 
-Draft 3 also set success tests. Table~\ref{tab:objectives} lists each objective and test, and whether it was met. All four objectives were met. One test changed during the work. Draft 3 defined the stable core as holding in 8 of 10 rule versions. But each scenario changes the rules of only one list. So I now count each list's own scenarios. A hexagon is core if it stays in all of them but one. That is 5 of 6 plant scenarios, or 3 of 4 protect scenarios.
+My project proposal also set success tests. Table~\ref{tab:objectives} lists each objective and test, and whether it was met. All four objectives were met. One test changed during the work. My proposal defined the stable core as holding in 8 of 10 rule versions. But each scenario changes the rules of only one list. So I now count each list's own scenarios. A hexagon is core if it stays in all of them but one. That is 5 of 6 plant scenarios, or 3 of 4 protect scenarios.
 
 \begin{table}[H]
 \centering
-\caption{Draft 3 objectives and success tests, and the final result.}
+\caption{Objectives and success tests from my project proposal, and the final result.}
 \label{tab:objectives}
 \small
 \begin{tabularx}{\textwidth}{B{1.9in}LP{1.75in}}
@@ -135,11 +135,11 @@ Objective or test & What I delivered & Met? \\
 1. Protect list & 35 hexagons in two tiers: 15 in Tier A and 20 in Tier B & Yes \\
 2. Plant list & 66 hexagons in three tiers: 47, 16 and 3 & Yes \\
 3. Satellite check & 47 of 66 plant hexagons still hot in 2024 and 2025 data & Yes \\
-4. Dashboard & Seven pages, 24 automated tests, public code on GitHub & Yes. The public link goes live at deployment \\
+4. Dashboard & Seven pages, 25 automated tests, public code on GitHub & Yes. The public link goes live at deployment \\
 One-sentence reason & Every listed hexagon has one, at most 29 words & Yes \\
 Lists hold up when rules change & Core: 52 of 66 plant and 28 of 35 protect hexagons & Mostly. The protect list is more sensitive \\
 Flags, not decisions & Every page calls the lists a screening step & Yes \\
-Handoff test (Draft 3 risks) & The README lists every script in run order & Not yet tested by an outside person \\
+Handoff test (proposal risks) & The README lists every script in run order & Not yet tested by an outside person \\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -184,19 +184,19 @@ Data & What it gives & Source & Role in the tool \\
 \midrule
 Tree canopy & Canopy in 2014, 2019 and 2024, change in each period, land cover and land use & Canopy package (City of Boston Parks and Recreation, 2026b) & Both lists \\
 Heat & Air temperature and heat index at 6 am, 3 pm and 7 pm, July 2019 & Heat Watch, in the canopy package (Museum of Science, Boston, 2019; CAPA Strategies, 2022) & Heat rank for the plant list \\
-Satellite heat & Surface temperature from 6 clear summer scenes in 2024 and 2025 & Landsat Collection 2 (U.S. Geological Survey, n.d.) & Satellite check \\
-Social data & Residents, income and other shares, 2008 to 2012 & Climate Ready Boston (City of Boston, n.d.-c; U.S. Census Bureau, n.d.) & Context only \\
-Priority zones & Urban Forest Plan zones and their indicator layers & City of Boston (n.d.-e) & Comparison only \\
-City land & Land the city owns & City Land Audit (City of Boston, n.d.-b) & Context only \\
-Parcels and owners & Parcel shapes and owner names & Parcels 2025 and property assessment (City of Boston, n.d.-d; City of Boston Assessing Department, n.d.) & Logan Airport area only \\
-Neighborhoods & Neighborhood boundaries & City of Boston (n.d.-a) & Labels and filters \\
+Satellite heat & Surface temperature from 6 clear summer scenes in 2024 and 2025 & Landsat Collection 2 (U.S. Geological Survey, n.d.; Earth Resources Observation and Science Center, 2020), read through the Planetary Computer (Microsoft Open Source et al., 2022) & Satellite check \\
+Social data & Residents, income and other shares, 2008 to 2012 & Climate Ready Boston (Boston Maps, 2017; U.S. Census Bureau, n.d.) & Context only \\
+Priority zones & Urban Forest Plan zones and their indicator layers & Urban Forest Plan (City of Boston Department of Innovation and Technology, 2025) & Comparison only \\
+City land & Land the city owns & City Land Audit (Boston Maps, 2024) & Context only \\
+Parcels and owners & Parcel shapes and owner names & Parcels 2025 and property assessment (Boston Maps, 2025; City of Boston Assessing Department, n.d.) & Logan Airport area only \\
+Neighborhoods & Neighborhood boundaries & Boston Maps (2026) & Labels and filters \\
 Heat layer copy & Second copy of the hexagon heat layer & Boston Maps (2021) & Check only \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
 \subhead{Data quality}
-The data needed careful cleaning before any ranking. I logged 56 issues in a findings log. Appendix C gives a short version. Five issues shaped the results most.
+The data needed careful cleaning before any ranking. I logged 58 issues in a findings log. Appendix C gives a short version. Five issues shaped the results most.
 
 First, the data dictionary has the wrong area unit. It says acres, but the values are square feet. Read as square feet, the 2024 land adds up to 30,840 acres. That matches Boston's land area. A full hexagon is 2,690,977.6 square feet, or 25 hectares. So I treat all areas as square feet and add acre columns. The dictionary also mislabels two heat fields. Its ``average'' heat field is really the 3 pm reading.
 
@@ -250,10 +250,10 @@ The tool ranks and flags hexagons. It is not a prediction model. The heat values
 I joined the canopy, heat and context files on the hexagon key. Then I applied the data rules from Section 4. Automated checks stop the build if a rule breaks.
 
 \subhead{Step 2: Rank heat over the day}
-I ranked hexagons by air temperature at 6 am, 3 pm and 7 pm. Each rank runs from 0 to 1 inside the 553 hexagons. I averaged the three ranks and ranked that average again. A rank of 0.8 means hotter than 80 percent of hexagons. Draft 3 planned a simple 0 to 3 count of hot periods. A combined rank keeps more detail, so I used it instead. Air temperature is the main measure. The heat index is a sensitivity test only. Its rank agreed less with the satellite, 0.59 against 0.71 for air temperature.
+I ranked hexagons by air temperature at 6 am, 3 pm and 7 pm. Each rank runs from 0 to 1 inside the 553 hexagons. I averaged the three ranks and ranked that average again. A rank of 0.8 means hotter than 80 percent of hexagons. My proposal planned a simple 0 to 3 count of hot periods. A combined rank keeps more detail, so I used it instead. Air temperature is the main measure. The heat index is a sensitivity test only. Its rank agreed less with the satellite, 0.59 against 0.71 for air temperature.
 
 \subhead{Step 3: Build the two lists}
-Table~\ref{tab:rules} gives the final rules in plain words. All cutoffs live in one rules file. The same code builds the official lists and the dashboard's rules lab. As in Draft 3, changes under one point count as noise. Income, race and priority zones never enter a rule. They are shown as context only.
+Table~\ref{tab:rules} gives the final rules in plain words. All cutoffs live in one rules file. The same code builds the official lists and the dashboard's rules lab. As in my proposal, changes under one point count as noise. Income, race and priority zones never enter a rule. They are shown as context only.
 
 \begin{table}[H]
 \centering
@@ -310,7 +310,7 @@ Heat follows almost the reverse pattern (Figure~\ref{fig:heat}). The final heat 
 \label{fig:heat}
 \end{figure}
 
-Figure~\ref{fig:lisa} maps the local heat clusters. I found 141 hot spot hexagons and 166 cool spot hexagons. After a false discovery rate correction, 120 hot and 127 cool spots remain. Hot spots fill South Boston, East Boston, Charlestown and Dorchester. Cool spots fill West Roxbury, Hyde Park and Jamaica Plain. Of the 66 plant hexagons, 62 sit inside a hot spot. The older heat index rank shows the same picture. Its Moran's I is 0.869, and 112 hot spots appear in both versions.
+Figure~\ref{fig:lisa} maps the local heat clusters, found with local Moran's I (Anselin, 1995). I found 141 hot spot hexagons and 166 cool spot hexagons. I then applied a false discovery rate correction (Benjamini \& Hochberg, 1995). After it, 120 hot and 127 cool spots remain. Hot spots fill South Boston, East Boston, Charlestown and Dorchester. Cool spots fill West Roxbury, Hyde Park and Jamaica Plain. Of the 66 plant hexagons, 62 sit inside a hot spot. The older heat index rank shows the same picture. Its Moran's I is 0.869, and 112 hot spots appear in both versions.
 
 \begin{figure}[H]
 \centering
@@ -428,7 +428,7 @@ No protect hexagon sits in a priority zone. That is expected. The zones target l
 % ------------------------------------------------------------------
 \numsec{7. The Dashboard}
 
-I built the dashboard in Streamlit, a free Python web tool. The maps use Plotly with free CARTO base maps, so no keys are needed. The code is public on GitHub. The live link will be added after deployment.
+I built the dashboard in Streamlit, a free Python web tool. The maps use Plotly with free CARTO base maps, so no keys are needed. The code, outputs and this report are public in my repository.
 
 \begin{itemize}[leftmargin=0.4in, itemsep=1pt]
 \item Live app: link to be added after deployment.
@@ -474,7 +474,7 @@ The lookup explains one hexagon at a time. It shows each rule, the hexagon's val
 \label{fig:app_lookup}
 \end{figure}
 
-The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Automated tests check the app after every change. There are 24 of them. They load every page, move a rules lab slider and check the list size.
+The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Automated tests check the app after every change. There are 25 of them. They load every page, move a rules lab slider and check the list size.
 
 % ------------------------------------------------------------------
 \numsec{8. Discussion}
@@ -567,19 +567,23 @@ Boston has two tree jobs. It must protect what it has and plant where cover is t
 
 \begin{apareferences}
 \item Alonzo, M., Baker, M. E., Gao, Y., \& Shandas, V. (2021). Spatial configuration and time of day impact the magnitude of urban tree canopy cooling. \textit{Environmental Research Letters, 16}(8), Article 084028. \url{https://doi.org/10.1088/1748-9326/ac12f2}
+\item Anselin, L. (1995). Local indicators of spatial association: LISA. \textit{Geographical Analysis, 27}(2), 93--115. \url{https://doi.org/10.1111/j.1538-4632.1995.tb00338.x}
+\item Benjamini, Y., \& Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. \textit{Journal of the Royal Statistical Society Series B: Statistical Methodology, 57}(1), 289--300. \url{https://doi.org/10.1111/j.2517-6161.1995.tb02031.x}
+\item Boston Maps. (2017). \textit{Climate Ready Boston social vulnerability} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/climate-ready-boston-social-vulnerability}
 \item Boston Maps. (2021). \textit{HEX mean heat index} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/hex-mean-heat-index}
+\item Boston Maps. (2024). \textit{City land audit (public)} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/city-land-audit-public1}
+\item Boston Maps. (2025). \textit{Parcels (2025)} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/parcels-2025}
+\item Boston Maps. (2026). \textit{Boston neighborhood boundaries} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/bpda-neighborhood-boundaries}
 \item CAPA Strategies. (2022). \textit{Sensor data to heat maps: The analysis process}. \url{https://www.capastrategies.com/sensor-data-to-heat-maps-the-analysis-process}
-\item City of Boston. (n.d.-a). \textit{Boston neighborhood boundaries} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/bpda-neighborhood-boundaries}
-\item City of Boston. (n.d.-b). \textit{City land audit (public)} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/city-land-audit-public1}
-\item City of Boston. (n.d.-c). \textit{Climate Ready Boston social vulnerability} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/climate-ready-boston-social-vulnerability}
-\item City of Boston. (n.d.-d). \textit{Parcels 2025} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/parcels-2025}
-\item City of Boston. (n.d.-e). \textit{Urban Forest Plan} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/boston-urban-forest-plan}
 \item City of Boston. (2022). \textit{Heat resilience solutions for Boston}. \url{https://www.boston.gov/departments/climate-resilience/heat-resilience-solutions-boston}
 \item City of Boston Assessing Department. (n.d.). \textit{Property assessment} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/property-assessment}
+\item City of Boston Department of Innovation and Technology. (2025). \textit{Boston Urban Forest Plan} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/boston-urban-forest-plan}
 \item City of Boston Parks and Recreation. (2026a). \textit{Canopy change assessment}. \url{https://www.boston.gov/departments/parks-and-recreation/canopy-change-assessment}
 \item City of Boston Parks and Recreation. (2026b). \textit{Canopy change assessment} [Data set]. Analyze Boston. \url{https://data.boston.gov/dataset/tree-canopy-change-assessment}
+\item Earth Resources Observation and Science Center. (2020). \textit{Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2} [Data set]. U.S. Geological Survey. \url{https://doi.org/10.5066/P9OGBGM6}
 \item Gebru, T., Morgenstern, J., Vecchione, B., Vaughan, J. W., Wallach, H., Daumé III, H., \& Crawford, K. (2021). Datasheets for datasets. \textit{Communications of the ACM, 64}(12), 86--92. \url{https://doi.org/10.1145/3458723}
 \item Hoffman, J. S., Shandas, V., \& Pendleton, N. (2020). The effects of historical housing policies on resident exposure to intra-urban heat: A study of 108 US urban areas. \textit{Climate, 8}(1), Article 12. \url{https://doi.org/10.3390/cli8010012}
+\item Microsoft Open Source, McFarland, M., Emanuele, R., Morris, D., \& Augspurger, T. (2022). \textit{microsoft/\allowbreak{}PlanetaryComputer: October 2022} (Version 2022.10.28) [Computer software]. Zenodo. \url{https://doi.org/10.5281/zenodo.7261897}
 \item Museum of Science, Boston. (2019). \textit{Wicked Hot Boston}. \url{https://www.mos.org/case-study/wicked-hot-boston}
 \item Obermeyer, Z., Powers, B., Vogeli, C., \& Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. \textit{Science, 366}(6464), 447--453. \url{https://doi.org/10.1126/science.aax2342}
 \item Roux Institute. (n.d.). \textit{Analytical LEAP framework}. Northeastern University. \url{https://roux.northeastern.edu/leap}
@@ -614,7 +618,7 @@ Table~\ref{tab:appendix_findings} gives a short version of every data issue I fo
 \newpage
 \numsec{Appendix D. Reproducibility}
 
-Everything in this report can be rebuilt from the code on GitHub. Raw data is not stored in git. The download scripts fetch it again and log each file. Run the scripts from the project folder, in the order of Table~\ref{tab:repro}. Random seeds are fixed, so the cluster tests give the same results each time.
+Everything in this report can be rebuilt from my repository: \url{https://github.com/darpanradadiya/protect-or-plant}. Raw data is not stored in git. The download scripts fetch it again and log each file. Run the scripts from the project folder, in the order of Table~\ref{tab:repro}. Random seeds are fixed, so the cluster tests give the same results each time.
 
 \begin{table}[H]
 \centering

@@ -7,6 +7,8 @@ output: reports/pdf/step6_review.pdf
 
 Step 6 writes the final report in LaTeX. It reuses the Draft 3 text where it fits and updates it with the real results. The satellite check is now a finished result, not a plan.
 
+**Update after approval (2026-12-08):** Step 6 is approved. Section 9 lists the changes made after approval. Its counts replace the ones below.
+
 - **Report:** `report/protect_or_plant_report.pdf`, 35 pages, 5.2 MB. Source: `report/protect_or_plant_report.tex`, compiled with XeLaTeX in Times New Roman, with the Draft 3 preamble.
 - **Length:** 4,420 body words from the executive summary to the conclusion (4,373 without citations). The executive summary has 372 words and fits on one page.
 - **Body:** 13 figures (12 data figures and the method flowchart) and 8 tables. Appendices hold the full protect list (35 rows), the full plant list (66 rows), a condensed findings log (56 rows) and the run order.
@@ -216,3 +218,74 @@ No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src
 | `CLAUDE.md` | Final report section |
 | `.gitignore` | LaTeX build files and `report/source/` |
 | `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This review |
+
+@pagebreak
+
+# 9. Changes after approval (2026-12-08)
+
+Step 6 was approved with seven decisions. This section lists what changed. The counts here replace the ones in Section 1.
+
+| Decision | What changed |
+|---|---|
+| 1. Links | The repository link is now in Section 7 and Appendix D. Section 7 adds: "The code, outputs and this report are public in my repository." The app sidebar has a small "Source code" link, with a new test. The app is not deployed yet, so the live link stays a placeholder and the live Playwright check has not run. |
+| 2. Draft name | All six visible "Draft 3" mentions now say "my proposal" or "my project proposal". Two preamble comments changed too. |
+| 3. AI line | Unchanged. The LaTeX comment stays. |
+| 4. Publishers | The five City of Boston (n.d.-a to n.d.-e) references now use the CKAN publisher and year (table below). |
+| 5. New sources | Four references added after checking them on Crossref, DataCite and the official pages (table below). |
+| 6 and 7 | The four preamble additions and all 13 figures stay. |
+
+## Publisher changes (Analyze Boston CKAN, package_show)
+
+The year is the year of the version I downloaded: the modified date, or the release date if there is none.
+
+| Dataset | Before | After | CKAN fields |
+|---|---|---|---|
+| Boston neighborhood boundaries | City of Boston (n.d.-a) | Boston Maps (2026) | publisher Boston Maps; modified 2026-10-15; released 2023-05-18 |
+| City land audit (public) | City of Boston (n.d.-b) | Boston Maps (2024) | publisher Boston Maps; modified 2024-11-14; released 2023-03-09 |
+| Climate Ready Boston social vulnerability | City of Boston (n.d.-c) | Boston Maps (2017) | publisher Boston Maps; released and modified 2017-09-21 |
+| Parcels (2025) | City of Boston (n.d.-d) | Boston Maps (2025) | publisher Boston Maps; released and modified 2025-09-04 |
+| Boston Urban Forest Plan | City of Boston (n.d.-e) | City of Boston Department of Innovation and Technology (2025) | publisher Department of Innovation and Technology; released 2025-07-24; no modified date. Its organization and contact are Parks and Recreation |
+
+## New references and where they are cited
+
+| Reference (APA) | Verified with | Cited in |
+|---|---|---|
+| Anselin, L. (1995). Local indicators of spatial association: LISA. Geographical Analysis, 27(2), 93-115. https://doi.org/10.1111/j.1538-4632.1995.tb00338.x | Crossref. The original title has an em dash before LISA; a colon replaces it | Section 6.1, the cluster map paragraph (Figure 4) |
+| Benjamini, Y., & Hochberg, Y. (1995). Controlling the false discovery rate: A practical and powerful approach to multiple testing. Journal of the Royal Statistical Society Series B: Statistical Methodology, 57(1), 289-300. https://doi.org/10.1111/j.2517-6161.1995.tb02031.x | Crossref. The journal name is the one Crossref gives | Section 6.1, the false discovery rate sentence |
+| Microsoft Open Source, McFarland, M., Emanuele, R., Morris, D., & Augspurger, T. (2022). microsoft/PlanetaryComputer: October 2022 (Version 2022.10.28) [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.7261897 | The citation on the Planetary Computer About page, and DataCite | Section 4, Table 2 (satellite heat row) |
+| Earth Resources Observation and Science Center. (2020). Landsat 8-9 Operational Land Imager / Thermal Infrared Sensor Level-2, Collection 2 [Data set]. U.S. Geological Survey. https://doi.org/10.5066/P9OGBGM6 | DataCite (registered by USGS), and doi.org sends it to the USGS page. The usgs.gov pages timed out (504) during the check | Section 4, Table 2 (satellite heat row) |
+
+## Other fixes found while checking
+
+- Appendix C had 56 rows, but the findings log has 58. F57 and F58 came after the table was built. I rebuilt it with `src/report_tables.py`, and the text now says 58 issues.
+- The report now says 25 dashboard tests (Table 1 and Section 7), after the new sidebar test.
+- `src/check_report.py` now reads a group author listed first (the Zenodo record), accepts "&" in two-author citations, and allows the years 1995 and 2017.
+- The long Zenodo title caused one overfull box. A line break is now allowed after its slash.
+- The older Boston Maps (2021) HEX mean heat index reference was not changed. The CKAN API has no record with that name, and the page asks for a browser check. Please open its link once before you submit.
+
+## Checks after the changes
+
+| Check | Result |
+|---|---|
+| Compile (XeLaTeX, two passes) | 0 errors, 0 warnings, 0 overfull or underfull boxes, 35 pages |
+| Body words | 4,432 (4,380 without citations); executive summary 372 |
+| Sentences | 496, none over 14 words (15 with a citation) |
+| Dashes, bold or italic in paragraphs | none |
+| Figure and table labels | 25, all referenced |
+| References | 25, all cited; no citation without a reference |
+| Number scan | 433 numbers, 0 without a source |
+| Key claims | 104 of 104 match |
+| Dashboard tests | 25 passed |
+
+## Files changed after approval
+
+| File | Change |
+|---|---|
+| `report/protect_or_plant_report.tex` and `.pdf` | Proposal wording, publishers, four new references, repository link |
+| `report/tables/appendix_findings.tex` | Rebuilt with 58 rows |
+| `app/app.py`, `app/dash_common.py` | "Source code" link in the sidebar (`REPO_URL`) |
+| `tests/test_app.py` | New test for the sidebar link |
+| `src/check_report.py` | Group authors, "&" citations, new years, new counts |
+| `reports/tables/step6_report_checks.json`, `tab_s6_number_claims.csv` | Rerun |
+| `CLAUDE.md` | Approved sources and the "my proposal" wording |
+| `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This section |

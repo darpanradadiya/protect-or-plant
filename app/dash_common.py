@@ -36,6 +36,7 @@ DATA_LOG = DATA / "DATA_LOG.csv"
 HEX_ACRES = 62  # full hexagon: 61.78 acres (25 hectares)
 HEX_WORDS = "A hexagon is a 62-acre tile. Boston is split into 682 of them."
 MAP_STYLE = "carto-positron"  # free, no token
+REPO_URL = "https://github.com/darpanradadiya/protect-or-plant"
 
 __all__ = ["BASELINE", "FIELD_CHECK", "FOCUS_NEIGHBORHOODS", "Rules", "SQFT_PER_ACRE", "build_lists", "explain_hexagon",
            "heat_words", "list_ids", "sat_words", "ps"]

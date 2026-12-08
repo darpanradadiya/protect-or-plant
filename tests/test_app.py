@@ -50,6 +50,12 @@ def test_page_loads_through_navigation(page: Path):
     assert not at.exception, [e.value for e in at.exception]
 
 
+def test_sidebar_links_to_source_code():
+    at = AppTest.from_file(str(APP), default_timeout=TIMEOUT).run()
+    assert not at.exception
+    assert any("[Source code](https://github.com/darpanradadiya/protect-or-plant)" in c.value for c in at.sidebar.caption)
+
+
 def test_overview_headline_numbers():
     at = run_page(ROOT / "app" / "views" / "overview.py")
     assert metric(at, "Hexagons screened") == "553"

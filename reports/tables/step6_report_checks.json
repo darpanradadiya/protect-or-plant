@@ -1,10 +1,10 @@
 {
   "em_dash_chars": 0,
   "triple_hyphens": 0,
-  "body_words": 4420,
-  "body_words_without_citations": 4373,
+  "body_words": 4432,
+  "body_words_without_citations": 4380,
   "executive_summary_words": 372,
-  "appendix_prose_words": 223,
+  "appendix_prose_words": 222,
   "sentences": 496,
   "mean_words_per_sentence": 9.3,
   "long_sentences": [],
@@ -15,15 +15,15 @@
   "body_figures": 13,
   "body_tables": 8,
   "citations": {
-    "references": 21,
+    "references": 25,
     "references_not_cited": [],
     "citations_without_reference": []
   },
   "number_scan": {
-    "numbers": 430,
+    "numbers": 433,
     "unmatched": [],
     "allowed_non_output_numbers": {
-      "Draft 3 or bibliography (cited facts)": [
+      "project proposal or bibliography (cited facts)": [
         "10",
         "90",
         "46",
@@ -42,11 +42,13 @@
         "2070"
       ],
       "years": [
+        "1995",
         "2005",
         "2008",
         "2010",
         "2012",
         "2014",
+        "2017",
         "2019",
         "2020",
         "2021",

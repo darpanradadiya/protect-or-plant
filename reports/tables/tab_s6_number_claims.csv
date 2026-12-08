@@ -8,7 +8,7 @@ Left out: no heat,37,37,eda_results.json excluded_by_reason,True
 Left out: airport,34,34,eda_results.json excluded_by_reason,True
 Left out: water,5,5,eda_results.json excluded_by_reason,True
 Acres per full hexagon,62,62,"findings log F07 (2,690,977.6 sq ft)",True
-Findings log rows,56,56,reports/findings_log.md,True
+Findings log rows,58,58,reports/findings_log.md,True
 Protect list size,35,35,step4_results.json sizes,True
 Protect Tier A,15,15,step4_results.json sizes,True
 Protect Tier B,20,20,step4_results.json sizes,True
@@ -102,4 +102,4 @@ Steady 2019 to 2024,274,274,eda_results.json c6,True
 Gained 2019 to 2024,192,192,eda_results.json c6,True
 Canopy change Moran's I,0.27,0.27,tab_c4_morans_i.csv,True
 Dashboard pages,seven,seven,app/views,True
-Dashboard tests,24,24,pytest --collect-only tests/test_app.py,True
+Dashboard tests,25,25,pytest --collect-only tests/test_app.py,True

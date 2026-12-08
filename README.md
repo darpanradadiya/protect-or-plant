@@ -33,7 +33,7 @@ Streamlit prints a local address (usually http://localhost:8501). Open it in a b
 
 The maps use free CARTO tiles. No API key or token is needed.
 
-To run only the dashboard, the short list in `app/requirements.txt` is enough. Streamlit Community Cloud reads that file because it sits next to the entry file. The app is not deployed yet.
+To run only the dashboard, the short list in `app/requirements.txt` is enough.
 
 ### Pages
 
@@ -52,6 +52,30 @@ To run only the dashboard, the short list in `app/requirements.txt` is enough. S
 ```
 
 The tests load every page with Streamlit's AppTest, move a Rules lab slider and check that the list size changes.
+
+## Deploy on Streamlit Community Cloud
+
+- Live app: (add the link after deploying)
+- Code: (add the GitHub link after the first push)
+
+The repository is already set up for Community Cloud:
+
+- Community Cloud looks for a requirements file next to the entry file first, then at the repository root. So it installs the short list in `app/requirements.txt`, not the full pipeline list.
+- The theme and settings live in `.streamlit/config.toml` at the repository root. That is where Community Cloud reads them.
+- The app runs from the repository root and uses relative paths, so no change is needed.
+- No secrets or API keys are needed.
+
+Deploy steps (about two minutes):
+
+1. Go to https://share.streamlit.io and sign in with GitHub.
+2. Click **Create app** in the upper right.
+3. When asked "Do you already have an app?", click **Yup, I have an app**.
+4. Repository: `darpanradadiya/<repository name>`. Branch: `main`. Main file path: `app/app.py`.
+5. Optional: in **App URL**, pick a short name, for example `protect-or-plant`.
+6. Click **Advanced settings**. Set **Python version** to 3.12, the version the project was built and tested with. Leave **Secrets** empty. Click **Save**.
+7. Click **Deploy**. The first build takes a few minutes.
+
+The Python version cannot be changed after deploying. To change it, delete the app and deploy it again. A push to `main` updates the live app.
 
 ## Rebuild the data
 

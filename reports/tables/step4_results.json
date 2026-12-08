@@ -13,7 +13,7 @@
     "sat_mixed_min": 0.4,
     "shoreline_water_min": 0.01,
     "hot_3pm_top_share": 0.2,
-    "core_min": 0.8
+    "core_max_misses": 1
   },
   "cutoffs": {
     "leafy_canopy_2019_pct": 31.496488658548,
@@ -32,7 +32,8 @@
     "protect order runs 1 to 35 with no gaps",
     "plant order runs 1 to 66 with no gaps",
     "satellite status is set for analysis hexagons only",
-    "build_lists on hex_scored.csv alone reproduces the baseline lists"
+    "build_lists on hex_scored.csv alone reproduces the baseline lists",
+    "field_check is set for 3 hexagons, all on the plant list"
   ],
   "sizes": {
     "protect": 35,
@@ -227,8 +228,8 @@
   ],
   "stability": {
     "protect": {
-      "borderline": 22,
-      "core": 13
+      "core": 28,
+      "borderline": 7
     },
     "plant": {
       "core": 52,
@@ -1079,6 +1080,29 @@
       "plant_2": 16,
       "plant_3": 3,
       "plant_total": 66
+    }
+  ],
+  "field_check": [
+    {
+      "hex_id": "AA-10",
+      "neighborhood": "South Boston Waterfront",
+      "list": "plant",
+      "tier": "3",
+      "reason": "Hotter than 9 in 10 hexagons in July 2019, only 11% tree cover, and not confirmed hot in 2024-2025 satellite data; field check suggested."
+    },
+    {
+      "hex_id": "Y-10",
+      "neighborhood": "Downtown",
+      "list": "plant",
+      "tier": "3",
+      "reason": "Hotter than 9 in 10 hexagons in July 2019, only 8% tree cover, and not confirmed hot in 2024-2025 satellite data; also hot at 3 pm; field check suggested."
+    },
+    {
+      "hex_id": "Y-9",
+      "neighborhood": "Downtown",
+      "list": "plant",
+      "tier": "3",
+      "reason": "Hotter than 9 in 10 hexagons in July 2019, only 8% tree cover, and not confirmed hot in 2024-2025 satellite data; also hot at 3 pm; field check suggested."
     }
   ],
   "rank_agreement": {

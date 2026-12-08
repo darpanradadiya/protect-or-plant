@@ -1,6 +1,6 @@
 # Step 4: protect list, plant list and satellite check
 
-Status: done, 2026-12-07. All numbers use the 553 analysis hexagons (of 682), unless a line says otherwise.
+Status: done, 2026-12-07. Updated after review the same day (core rule, field check). All numbers use the 553 analysis hexagons (of 682), unless a line says otherwise.
 
 ## What this step does
 
@@ -123,7 +123,7 @@ The full sentences are in `plant_list.csv` and the LaTeX table.
 
 - Every listed hexagon has a reason. Each one is under 30 words; the longest is 29.
 - Heat is said as "hotter than k in 10 hexagons", never as a raw rank. Canopy is a whole percent. Loss is in points and acres.
-- "also hot at 3 pm" and "no residents" are added when they apply.
+- "also hot at 3 pm", "no residents" and "field check suggested" are added when they apply.
 - Satellite wording:
 
 | Status | Wording |
@@ -148,7 +148,7 @@ The status is computed for all analysis hexagons.
 | Plant list (66) | 47 | 11 | 5 | 3 |
 
 - Of the 47 still hot plant hexagons, 45 are still hot in both years. The other two are AC-13 (2024 rank 0.58) and X-9 (2025 rank 0.49).
-- Only 3 plant hexagons are not confirmed: AA-10 (South Boston Waterfront), Y-9 and Y-10 (Downtown). None is partial or near water. These are dense downtown blocks. A likely cause is tall buildings: the satellite sees shaded streets and roofs, while the 2019 car traverse measured air at street level. They stay on the list as Tier 3 and need a field check.
+- Only 3 plant hexagons are not confirmed: AA-10 (South Boston Waterfront), Y-9 and Y-10 (Downtown). None is partial or near water. They stay on the list as Tier 3 with `field_check = True`. Heat Watch measured air at street level from a car. Landsat sees roofs and ground from above. Tall downtown buildings can make the two disagree. This is a hypothesis, not a finding.
 - Shoreline caution: the Landsat heat band is collected at 100 m and resampled to 30 m. A 100 m pixel on the shore mixes water and land, which cools the reading. That is why a low satellite rank on a shoreline hexagon counts as "unclear", not "not confirmed".
 - The protect list is mostly cool from space (22 not confirmed, 8 shoreline, 4 mixed, 1 still hot), as expected for leafy hexagons.
 
@@ -180,15 +180,16 @@ One rule changed at a time from the baseline. Jaccard = hexagons on both lists d
 
 ### Stability
 
-Stability = share of that list's scenarios that keep the hexagon. Core = 0.8 or higher.
+Stability = share of that list's scenarios that keep the hexagon. Core = kept in all of that list's scenarios but at most one (5 of 6 for plant, 3 of 4 for protect).
 
 | List | Scenarios | Core | Borderline |
 |---|---|---|---|
 | Plant | 6 | 52 (38 kept in 6 of 6, 14 in 5 of 6) | 14 (6 in 4 of 6, 8 in 3 of 6) |
-| Protect | 4 | 13 (kept in 4 of 4) | 22 (15 in 3 of 4, 7 in 2 of 4) |
+| Protect | 4 | 28 (13 kept in 4 of 4, 15 in 3 of 4) | 7 (kept in 2 of 4) |
 
-- With 4 protect scenarios, core needs all 4, because 3 of 4 is 0.75.
-- The top of the protect list is mostly borderline (7 of the top 10). These hexagons sit near a cutoff. Most have 33 to 37% canopy, just above the leafy line, so the 75th percentile scenario drops them. Others lost less than 1.5 points, so the -1.5 scenario drops them.
+- The first version used a 0.8 stability cutoff. With 4 protect scenarios that meant all 4, and only 13 protect hexagons were core. The review changed the rule to "all but at most one".
+- The protect list is still less stable than the plant list. Its Jaccard values run from 0.54 to 0.81, against 0.75 to 0.88 for the plant list.
+- The 7 borderline protect hexagons sit near both cutoffs: 32 to 35% canopy, just above the leafy line (31.5%), and losses of 1.0 to 1.5 points. Two of them are in the top 10 (N-32 and M-33).
 
 Source: `fig_s4_sensitivity_jaccard.png`, `fig_s4_stability_map.png`.
 
@@ -215,7 +216,7 @@ Source: `tab_s4_validation`, `fig_s4_priority_zone.png`.
 
 ## Checks that fail loudly
 
-`check_lists` stops the run if any of these fail. All 12 passed:
+`check_lists` and the runner stop the run if any of these fail. All 13 passed:
 
 1. The protect and plant lists share no hexagons.
 2. Every listed hexagon is in_analysis.
@@ -229,6 +230,7 @@ Source: `tab_s4_validation`, `fig_s4_priority_zone.png`.
 10. Plant order runs 1 to 66 with no gaps.
 11. Satellite status is set for analysis hexagons only.
 12. `build_lists` on `hex_scored.csv` alone gives the same lists.
+13. `field_check` is set for exactly AA-10, Y-9 and Y-10, all on the plant list.
 
 ## Outputs
 
@@ -240,7 +242,7 @@ Code:
 
 Data (`data/processed/`):
 
-- `hex_scored.csv` and `hex_scored_4326.geojson`: all 682 hexagons with ranks, list, tier, order, reason, stability and satellite status.
+- `hex_scored.csv` and `hex_scored_4326.geojson`: all 682 hexagons with ranks, list, tier, order, reason, stability, satellite status and field check.
 - `hex_scored_columns.csv`: what each column means.
 - `protect_list.csv` and `plant_list.csv`: one row per listed hexagon, in list order.
 
@@ -264,14 +266,16 @@ Tables (`reports/tables/`, CSV plus LaTeX):
 
 All LaTeX tables compile with booktabs and graphicx, with no overfull boxes.
 
-## Decisions for you
+## Decisions made after review
 
-1. **"Contains water" for the shoreline label.** The spec did not set a size. I used at least 1% of the 2024 land cover area (88 hexagons; 179 have any water). With partial hexagons, 149 analysis hexagons count as shoreline. The setting is `shoreline_water_min` in `src/rules.py`.
-2. **Protect core needs 4 of 4.** With 0.8 as the cutoff and 4 scenarios, 3 of 4 counts as borderline. A 0.75 cutoff would make 28 protect hexagons core instead of 13. The plant cutoff is not affected (5 of 6 = 0.83).
-3. **Tier A cutoff stays fixed.** In the loss cutoff scenarios only the 2019-2024 cutoff moves. The 2014-2019 cutoff for Tier A stays at -1.0.
-4. **hot_at_3pm follows the heat measure.** In the heat index scenario the label uses the 3 pm heat index. It never changes list membership.
-5. **Old ranks scenario.** Only the heat and satellite ranks switch to the old ranks. Canopy percentiles stay inside the analysis set, because there were no old canopy percentiles.
-6. **Three Tier 3 downtown hexagons.** Keep them, or flag them for a field check in the dashboard?
+All six Step 4 questions were settled in review. The code and outputs follow these answers.
+
+1. **"Contains water" stays at 1 percent.** The shoreline label only stops us from wrongly calling a hot place cool. It never adds or removes a hexagon; it only moves a low satellite reading from Tier 3 to Tier 2.
+2. **Core rule.** A hexagon is core if it stays on its list in all of that list's scenarios but at most one: 5 of 6 for plant, 3 of 4 for protect.
+3. **Tier A cutoff stays at -1.0 in every scenario.** Tiers set order, not membership, and the 1 point noise reason applies to both periods.
+4. **hot_at_3pm follows the heat measure.** Approved.
+5. **Old ranks scenario as built.** Approved.
+6. **Field check.** `field_check = True` for AA-10, Y-9 and Y-10. Their reasons end with "field check suggested".
 
 ## Limits
 

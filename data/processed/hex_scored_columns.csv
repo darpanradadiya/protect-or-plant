@@ -9,8 +9,11 @@ tier,"Protect: A or B. Plant: 1, 2 or 3"
 order,"Position within the list, 1 = first"
 reason,One-sentence plain-language reason (listed hexagons only)
 stability,Share of that list's sensitivity scenarios that keep the hexagon on the list
-stability_label,core (stability 0.8 or higher) or borderline
+stability_label,core (kept in all of that list's scenarios but at most one) or borderline
+n_kept,Number of that list's sensitivity scenarios that keep the hexagon
 n_scenarios,Number of sensitivity scenarios that change this list's rules
+field_check,Suggested for a field check (see field_check_note)
+field_check_note,Why a field check is suggested
 satellite_status,"still_hot, mixed, unclear_shoreline or not_confirmed (analysis hexagons only)"
 still_hot_both_years,2024 and 2025 satellite ranks both 0.6 or higher
 hot_at_3pm,Top 20 percent of 3 pm air temperature in the analysis set (reason label only)

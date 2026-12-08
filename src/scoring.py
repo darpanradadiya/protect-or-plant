@@ -17,7 +17,7 @@ import numpy as np
 import pandas as pd
 
 from src.common import pct_rank
-from src.rules import BASELINE, SCENARIOS, Rules
+from src.rules import BASELINE, FIELD_CHECK, SCENARIOS, Rules
 
 PERIODS = ("am", "pm", "ev")
 MEASURE_FIELD = {"air": "temp", "hi": "hi"}
@@ -110,7 +110,8 @@ SAT_WORDS = {
 
 def plant_reason(r) -> str:
     sat = "still_hot_both" if (r.satellite_status == "still_hot" and r.still_hot_both_years) else r.satellite_status
-    extras = (["also hot at 3 pm"] if r.hot_at_3pm else []) + ([] if r.has_residents else ["no residents"])
+    extras = ((["also hot at 3 pm"] if r.hot_at_3pm else []) + ([] if r.has_residents else ["no residents"])
+              + (["field check suggested"] if r.field_check else []))
     return _join([heat_words(r.heat_rank), _cover(r.canopy_pct_2024), SAT_WORDS[sat]], extras)
 
 
@@ -153,6 +154,7 @@ def build_lists(df: pd.DataFrame, rules: Rules = BASELINE) -> pd.DataFrame:
     pm = df[cols["pm"]].where(ia)
     out["hot_at_3pm"] = ia & (pm >= pm.quantile(1 - rules.hot_3pm_top_share)).to_numpy()
     out["has_residents"] = ~df["flag_no_residential"].astype(bool)
+    out["field_check"] = df.index.isin(list(FIELD_CHECK))
     shore = df["flag_partial"].astype(bool) | (df["water_share_2024"] >= rules.shoreline_water_min)
     out["shoreline"] = shore & ia
 
@@ -243,6 +245,7 @@ def sensitivity(df: pd.DataFrame, base: Rules = BASELINE, scenarios: dict = SCEN
     """One rule changed at a time. Returns (scenario table, per-hexagon stability).
 
     Stability = share of that list's scenarios that keep a baseline-listed hexagon on the list.
+    Core = missed by at most base.core_max_misses of that list's scenarios.
     """
     b = build_lists(df, base)
     base_sets = {n: list_ids(b, n) for n in LISTS}
@@ -274,8 +277,10 @@ def sensitivity(df: pd.DataFrame, base: Rules = BASELINE, scenarios: dict = SCEN
     stab = []
     for n in LISTS:
         st = keep[n] / max(n_sc[n], 1)
+        misses = n_sc[n] - keep[n]
         stab.append(pd.DataFrame({"list": n, "stability": st, "n_scenarios": n_sc[n],
-                                  "stability_label": np.where(st >= base.core_min, "core", "borderline")}))
+                                  "n_kept": keep[n].astype(int),
+                                  "stability_label": np.where(misses <= base.core_max_misses, "core", "borderline")}))
     stability = pd.concat(stab)
     stability.index.name = "hex_id"
     return table, stability

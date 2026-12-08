@@ -41,8 +41,12 @@
 - Canopy change dead zone: 1.0 point.
 - Equity fields (social vulnerability, priority zones, pz_heat_hours) are context only. They never enter a rule.
 - Protect list: 2019 canopy (2019-2024 file) at or above the 67th percentile, and canopy change 2019-2024 of -1.0 point or less. Tier A also changed -1.0 point or less in 2014-2019 (its own field). Order: Tier A first, then points lost, largest first.
+- The Tier A cutoff stays at -1.0 in every sensitivity scenario. Tiers set order, not membership, and the 1 point noise reason applies to both periods.
 - Plant list: heat rank 0.80 or higher, and canopy 2024 at or below the 20th percentile. Tiers come from the satellite check. Hexagons with no residents stay, but sort last within each tier. Then order by need = mean of heat rank and (1 minus canopy percentile).
 - Satellite check: satellite rank 0.6 or higher = still_hot; 0.4 to under 0.6 = mixed; under 0.4 = unclear_shoreline if partial or at least 1 percent water, otherwise not_confirmed. Plant Tier 1 = still_hot, Tier 2 = mixed or unclear_shoreline, Tier 3 = not_confirmed.
+- "Contains water" = at least 1 percent water. The shoreline label only stops us from wrongly calling a hot place cool.
+- Sensitivity: change one rule at a time. Stability = share of that list's scenarios that keep the hexagon. Core = kept in all of that list's scenarios but at most one (5 of 6 for plant, 3 of 4 for protect). Otherwise borderline.
+- field_check = True for AA-10, Y-9 and Y-10 (FIELD_CHECK in src/rules.py). It is a flag, never a rule input. The street level versus rooftop explanation is a hypothesis, not a finding.
 - Every listed hexagon gets a plain-language reason under 30 words, in everyday words (for example "hotter than 9 in 10 hexagons"), never raw ranks.
 
 ## Conventions
@@ -50,3 +54,8 @@
 - Reusable code in src/. Scripts have clear names. Fix random seeds.
 - Any prose you write (README, reports): plain language, short sentences, no em dashes.
 - Work one step at a time. At the end of each step, stop and write a summary I can paste into my planning chat.
+
+## Review PDF (every step)
+- Keep the markdown reports, figures and tables. Also build one PDF per step with src/make_pdf_report.py (reportlab, no LaTeX needed) from a short spec in reports/pdf/specs/.
+- Save it as reports/pdf/stepN_review.pdf. Keep it under 20 MB. Embed images at about 150 dpi.
+- Sections, in order: 1 Summary with key numbers. 2 Decisions needed, each with options, a recommendation and evidence (numbers and figure references). 3 Checks run and results. 4 Every new figure with a one or two line caption on what to notice. 5 Key tables (shorten long tables and say how many rows were cut). 6 New findings log rows. 7 Rule changes and CLAUDE.md changes. 8 Files created or changed.

@@ -35,7 +35,7 @@ class Rules:
 
     # ---- labels and stability
     hot_3pm_top_share: float = 0.20         # hot_at_3pm = top 20 percent of 3 pm temperature (label only)
-    core_min: float = 0.80                  # stability at or above = core, else borderline
+    core_max_misses: int = 1                # core = stays on its list in all of that list's scenarios but at most this many
 
     def __post_init__(self) -> None:
         if self.heat_measure not in HEAT_MEASURES:
@@ -43,7 +43,7 @@ class Rules:
         if self.rank_basis not in RANK_BASES:
             raise ValueError(f"rank_basis must be one of {RANK_BASES}")
         for name in ["protect_leafy_pctile", "plant_heat_min", "plant_canopy_pctile", "sat_hot_min",
-                     "sat_mixed_min", "shoreline_water_min", "hot_3pm_top_share", "core_min"]:
+                     "sat_mixed_min", "shoreline_water_min", "hot_3pm_top_share"]:
             v = getattr(self, name)
             if not 0 <= v <= 1:
                 raise ValueError(f"{name} must be between 0 and 1 (got {v})")
@@ -51,6 +51,8 @@ class Rules:
             raise ValueError("sat_mixed_min must not be above sat_hot_min")
         if self.protect_loss_max > 0 or self.protect_prior_loss_max > 0:
             raise ValueError("loss cutoffs are changes in points and must be 0 or negative")
+        if self.core_max_misses < 0:
+            raise ValueError("core_max_misses must be 0 or more")
 
     def with_(self, **changes) -> "Rules":
         return replace(self, **changes)
@@ -58,8 +60,18 @@ class Rules:
 
 BASELINE = Rules()
 
+# Hexagons to check in the field. They are plant list hexagons that the satellite does not confirm
+# as hot, away from the shoreline (findings log F51). This is a flag, never a rule input.
+FIELD_CHECK: dict[str, str] = {
+    hex_id: ("Heat Watch measured air at street level from a car. Landsat sees roofs and ground from above. "
+             "Tall downtown buildings can make the two disagree. This is a hypothesis, not a finding.")
+    for hex_id in ("AA-10", "Y-9", "Y-10")
+}
+
 # Sensitivity scenarios: one rule changed at a time. "list" names the list whose rule inputs change.
 # Scenarios that do not touch a list's rule inputs are left out of that list's stability score.
+# The Tier A cutoff (protect_prior_loss_max) stays at -1.0 in every scenario: tiers set order, not
+# membership, and the 1 point noise reason applies to both periods.
 SCENARIOS: dict[str, dict] = {
     "heat index instead of air temperature": {"list": "plant", "changes": {"heat_measure": "hi"}},
     "plant heat cutoff 0.75": {"list": "plant", "changes": {"plant_heat_min": 0.75}},

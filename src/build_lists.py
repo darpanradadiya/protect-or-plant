@@ -29,7 +29,7 @@ from matplotlib.lines import Line2D  # noqa: E402
 
 from src.common import INTERIM, PROCESSED  # noqa: E402
 from src.eda import FIG, FOCUS, TAB, load, title, write_table  # noqa: E402
-from src.rules import BASELINE, SCENARIOS  # noqa: E402
+from src.rules import BASELINE, FIELD_CHECK, SCENARIOS  # noqa: E402
 from src.scoring import INPUT_COLUMNS, build_lists, check_lists, prepare, sensitivity  # noqa: E402
 
 BY_SCENE = INTERIM / "landsat_by_scene.csv"
@@ -70,8 +70,11 @@ SCORED_DOC = [
     ("order", "Position within the list, 1 = first"),
     ("reason", "One-sentence plain-language reason (listed hexagons only)"),
     ("stability", "Share of that list's sensitivity scenarios that keep the hexagon on the list"),
-    ("stability_label", "core (stability 0.8 or higher) or borderline"),
+    ("stability_label", "core (kept in all of that list's scenarios but at most one) or borderline"),
+    ("n_kept", "Number of that list's sensitivity scenarios that keep the hexagon"),
     ("n_scenarios", "Number of sensitivity scenarios that change this list's rules"),
+    ("field_check", "Suggested for a field check (see field_check_note)"),
+    ("field_check_note", "Why a field check is suggested"),
     ("satellite_status", "still_hot, mixed, unclear_shoreline or not_confirmed (analysis hexagons only)"),
     ("still_hot_both_years", "2024 and 2025 satellite ranks both 0.6 or higher"),
     ("hot_at_3pm", "Top 20 percent of 3 pm air temperature in the analysis set (reason label only)"),
@@ -129,10 +132,12 @@ def load_inputs():
 def scored_table(df: pd.DataFrame, out: pd.DataFrame, stab: pd.DataFrame) -> pd.DataFrame:
     s = df.copy()
     for c in ["list", "tier", "order", "reason", "need", "satellite_status", "still_hot_both_years", "hot_at_3pm",
-              "has_residents", "shoreline", "canopy_pctile_2019", "canopy_pctile_2024", "acres_lost"]:
+              "has_residents", "shoreline", "canopy_pctile_2019", "canopy_pctile_2024", "acres_lost", "field_check"]:
         s[c] = out[c]
-    s = s.join(stab[["stability", "stability_label", "n_scenarios"]])
+    s["field_check_note"] = s.index.map(FIELD_CHECK).fillna("")
+    s = s.join(stab[["stability", "stability_label", "n_kept", "n_scenarios"]])
     s["stability_label"] = s["stability_label"].fillna("")
+    s["n_kept"] = s["n_kept"].astype("Int64")
     s["n_scenarios"] = s["n_scenarios"].astype("Int64")
     cols = [c for c, _ in SCORED_DOC if c != "hex_id"]
     missing = [c for c in INPUT_COLUMNS if c not in cols]
@@ -152,7 +157,8 @@ def list_tables(s: pd.DataFrame, out: pd.DataFrame) -> tuple[pd.DataFrame, pd.Da
         "heat_rank": p["heat_rank_air_a"], "hot_at_3pm": p["hot_at_3pm"], "in_priority_zone": p["in_priority_zone"],
         "city_land_share": p["city_land_share"], "has_residents": p["has_residents"],
         "population": p["svi_pop_n"], "satellite_status": p["satellite_status"],
-        "stability": p["stability"], "stability_label": p["stability_label"], "reason": p["reason"]})
+        "stability": p["stability"], "scenarios_kept": p["n_kept"], "n_scenarios": p["n_scenarios"],
+        "stability_label": p["stability_label"], "reason": p["reason"]})
     q = s[s["list"] == "plant"].sort_values("order")
     plant = pd.DataFrame({
         "order": q["order"], "tier": q["tier"], "neighborhood": q["neighborhood"],
@@ -164,8 +170,9 @@ def list_tables(s: pd.DataFrame, out: pd.DataFrame) -> tuple[pd.DataFrame, pd.Da
         "has_residents": q["has_residents"], "population": q["svi_pop_n"], "flag_partial": q["flag_partial"],
         "water_share": q["water_share_2024"], "in_priority_zone": q["in_priority_zone"],
         "pz_heat_hours": q["pz_heat_hours"], "city_land_share": q["city_land_share"],
-        "lowinc_share": q["svi_lowinc_share"], "stability": q["stability"],
-        "stability_label": q["stability_label"], "reason": q["reason"]})
+        "lowinc_share": q["svi_lowinc_share"], "stability": q["stability"], "scenarios_kept": q["n_kept"],
+        "n_scenarios": q["n_scenarios"], "stability_label": q["stability_label"], "field_check": q["field_check"],
+        "reason": q["reason"]})
     return protect, plant
 
 
@@ -455,6 +462,10 @@ def main() -> None:
     if not again[cols].astype(str).equals(out[cols].astype(str)):
         raise RuntimeError("build_lists on hex_scored.csv does not reproduce the baseline lists")
     passed.append("build_lists on hex_scored.csv alone reproduces the baseline lists")
+    fc = s[s["field_check"]]
+    if set(fc.index) != set(FIELD_CHECK) or not (fc["list"] == "plant").all():
+        raise RuntimeError("field_check hexagons must exist and be on the plant list")
+    passed.append(f"field_check is set for {len(fc)} hexagons, all on the plant list")
     g = gpd.GeoDataFrame(s.join(m[["geometry"]]), geometry="geometry", crs=m.crs).to_crs(4326)
     g.reset_index().to_file(SCORED_GEOJSON, driver="GeoJSON")
     pd.DataFrame(SCORED_DOC, columns=["column", "meaning"]).to_csv(SCORED_COLUMNS, index=False)
@@ -492,12 +503,12 @@ def main() -> None:
              f"{n_a} analysis hexagons. Baseline rules. Lines = neighborhoods.", FIG / "fig_s4_lists_map.png")
     s_lab = s.copy()
     stab_label = {(lst, k): f"{lst.capitalize()}, {k}" for lst, k in STAB_STYLE}
-    stab_label[("protect", "core")] = "Protect, core (kept in all 4 scenarios)"
+    stab_label[("protect", "core")] = "Protect, core (kept in 3 or 4 of 4 scenarios)"
     stab_label[("protect", "borderline")] = "Protect, borderline"
     stab_label[("plant", "core")] = "Plant, core (kept in 5 or 6 of 6 scenarios)"
     stab_label[("plant", "borderline")] = "Plant, borderline"
     list_map(m, nb, s_lab, "stability_label", STAB_STYLE, stab_label, "Core and borderline hexagons",
-             "Core = stays on its list in at least 80 percent of that list's sensitivity scenarios.",
+             "Core = stays on its list in all of that list's sensitivity scenarios but at most one.",
              FIG / "fig_s4_stability_map.png")
     satellite_scatter(s, FIG / "fig_s4_satellite_check.png")
     sensitivity_chart(tab, base_sizes, FIG / "fig_s4_sensitivity_jaccard.png")
@@ -537,6 +548,8 @@ def main() -> None:
                   "plant": plant.head(10).reset_index()[["order", "hex_id", "neighborhood", "tier", "reason"]]
                   .to_dict("records")},
         "by_neighborhood": nbt.to_dict("records"),
+        "field_check": s.loc[s["field_check"], ["neighborhood", "list", "tier", "reason"]].reset_index()
+        .to_dict("records"),
         "rank_agreement": {
             "heat_air_a_vs_all_spearman": float(a["heat_rank_air_a"].corr(a["heat_rank_air_all"], method="spearman")),
             "lst_a_vs_all_spearman": float(a["lst_rank_recent_a"].corr(a["lst_rank_recent_all"], method="spearman")),

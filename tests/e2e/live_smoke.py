@@ -13,7 +13,9 @@ Screenshots go to reports/figures/test_runs/live/ (not tracked), results to repo
 from __future__ import annotations
 
 import argparse
+import ast
 import json
+import re
 import sys
 import time
 from pathlib import Path
@@ -31,6 +33,13 @@ SHOTS = ROOT / "reports" / "figures" / "test_runs" / "live"  # not tracked: each
 SIZES = [(1366, 768), (1920, 1080)]
 PLATFORM = ("/api/v1/", "/api/v2/")  # Streamlit Cloud's own calls on the app's host
 EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant hexagons shown": "66"}
+# The map layers in the local code. The live app counts as updated only when it shows the same ones.
+LAYERS = ast.literal_eval(re.search(r"^LAYERS = (\[.*\])$", (ROOT / "app" / "dash_common.py")
+                                    .read_text(encoding="utf-8"), re.M).group(1))
+
+
+def live_layers(frame) -> list[str]:
+    return [t.strip() for t in frame.locator(".st-key-layer").get_by_role("radio").all_inner_texts()]
 
 
 def app_frame(page):
@@ -58,7 +67,7 @@ def look(page, url: str) -> str:
         try:
             if f.locator(".st-key-pp_header").count():
                 settle(f, timeout=120)
-                return "new"
+                return "new" if live_layers(f) == LAYERS else f"old (layers: {', '.join(live_layers(f))})"
             if f.locator('[data-testid="stException"]').count():
                 return "error: " + " ".join(f.locator('[data-testid="stException"]').first.inner_text().split())[:300]
             if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
@@ -121,6 +130,8 @@ def main() -> int:
                 res["load_s"] = round(time.time() - t0, 1)
                 res["numbers"] = {k: metric(frame, k) for k in EXPECTED}
                 assert res["numbers"] == EXPECTED, res["numbers"]
+                res["layers"] = live_layers(frame)
+                assert res["layers"] == LAYERS, res["layers"]
                 for name in ["Explore", "Rules lab", "About"]:
                     if name != "Explore":
                         frame.get_by_test_id("stTopNavLink").filter(has_text=name).click()
@@ -147,6 +158,7 @@ def main() -> int:
             print(tag, res.get("result"), res.get("load_s"), list(res["pages"]))
             ctx.close()
         browser.close()
+    out["expected_layers"] = LAYERS
     TABLES.mkdir(parents=True, exist_ok=True)
     (TABLES / "step8_live.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     return 0 if ok else 1

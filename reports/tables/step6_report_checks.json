@@ -1,11 +1,11 @@
 {
   "em_dash_chars": 0,
   "triple_hyphens": 0,
-  "body_words": 4531,
-  "body_words_without_citations": 4476,
-  "executive_summary_words": 392,
+  "body_words": 4554,
+  "body_words_without_citations": 4499,
+  "executive_summary_words": 398,
   "appendix_prose_words": 231,
-  "sentences": 504,
+  "sentences": 506,
   "mean_words_per_sentence": 9.3,
   "long_sentences": [],
   "bold_or_italic_in_body": [],
@@ -21,7 +21,7 @@
     "citations_without_reference": []
   },
   "number_scan": {
-    "numbers": 445,
+    "numbers": 447,
     "unmatched": [],
     "allowed_non_output_numbers": {
       "project proposal or bibliography (cited facts)": [
@@ -86,7 +86,7 @@
     }
   },
   "claims": {
-    "checked": 114,
+    "checked": 115,
     "mismatches": [],
     "report_value_not_found_in_text": []
   },

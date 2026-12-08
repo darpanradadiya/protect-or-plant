@@ -1,0 +1,51 @@
+# Protect or Plant: Q&A prep
+
+Twelve likely questions, with short answers in my own words. Every number matches the report and the project outputs. `src/check_presentation.py` checks this file too.
+
+## 1. Why hexagons, and not neighborhoods or census tracts?
+
+The city's canopy package already comes in hexagons, so every value lines up. Full hexagons are about 62 acres each, so they are easy to compare. Clipped edge pieces carry a flag. Neighborhoods are too big and differ a lot in size. The cost is that a hexagon is larger than a block. So the tool flags areas, and a site visit picks the blocks.
+
+## 2. Why air temperature and not the heat index?
+
+Both come from the same July 2019 campaign. Air temperature agreed better with the recent satellite data. Its rank correlation was 0.71, against 0.59 for the heat index. So air temperature is the main measure. I kept the heat index as a sensitivity test. Swapping it in adds 9 plant hexagons and drops 10.
+
+## 3. Why rules and not a predictive model?
+
+The heat values already come from a model built on land cover. Predicting them again from land cover would mostly copy that model. Planners also need reasons they can read and defend. A rule like "hot, with few trees" fits in one sentence. Each listed hexagon has a reason of at most 29 words. And the Rules lab shows what happens if a cutoff moves.
+
+## 4. Why is equity not part of the rule?
+
+I wanted the lists to show one thing clearly: canopy and heat. The income data is also old, from 2008 to 2012. If income entered the score, the reason for a flag would blur. So equity stays as context. The equity lens re-sorts the plant list by low income share. I also recommend reading the plant list next to the priority zones. Those zones already weigh equity.
+
+## 5. How old is the data?
+
+Tree cover runs from 2014 to 2024. The heat data is one campaign from July 2019. The satellite check uses six summer scenes from 2024 and 2025. The social data is the oldest, from the 2008 to 2012 survey. That is why it is context only. The tool can rerun when new canopy, heat or census data arrives.
+
+## 6. Why is the protect list less stable?
+
+Many leafy hexagons lost just over 1 point of cover. So a small change in a cutoff moves several of them. A stricter loss cutoff of 1.5 points drops 16 of the 35. Still, 28 of 35 protect hexagons are core. The 15 Tier A hexagons lost cover in both periods. A one-time measurement error is less likely for them.
+
+## 7. What does Moran's I mean, in one sentence?
+
+It measures how alike neighboring hexagons are, where 1 means very alike. Near 0 means no pattern. My heat rank scores 0.917, so heat forms large clusters.
+
+## 8. How would a planner use this tomorrow?
+
+Open the Explore page and pick a neighborhood. Read the plant and protect lists there, with a reason for each hexagon. Download the list as a CSV file. Then plan site visits, starting with Plant Tier 1 and Protect Tier A. On site, look for room to plant and for trees at risk. The tool says where to look, not where to plant.
+
+## 9. What would the city need to adopt it?
+
+Three things. First, a home for the code, on a city server or the city's GitHub. Second, a person to rerun the scripts after each new canopy or heat data. The README lists every step in order. Third, a plantable space layer, so the plant list shows where trees can fit. A handoff test by someone outside the project should come first.
+
+## 10. Why a heat cutoff of 0.80 and the 20th percentile for cover?
+
+They mark the hottest fifth and the barest fifth of the screened hexagons. That keeps the plant list short, at 66 hexagons. I tested other cutoffs in the sensitivity test. With a heat cutoff of 0.75, the list grows to 75. With 0.85, it shrinks to 53. The overlap with the official list stays at 0.80 or more.
+
+## 11. Why do three downtown hexagons look cool from space?
+
+They are AA-10, Y-9 and Y-10, all dense blocks. None is on the shore, so water does not explain it. My hypothesis is street level versus rooftop. Heat Watch measured air at street level from a car. Landsat sees roofs and ground from above. Tall buildings can make the two disagree. That is a hypothesis, not a finding. So I flag them for a field check.
+
+## 12. Why are so few plant hexagons in the five focus neighborhoods?
+
+The plant list follows the 2019 heat, which is worst near the harbor. Only 23 percent of plant hexagons sit in the focus neighborhoods. That compares with 35 percent of all screened hexagons. Lower income hexagons do run hotter than average, but many sit below the cutoff. That is why I recommend reading the list next to the priority zones.

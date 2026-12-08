@@ -62,6 +62,7 @@
 - Every control has a label and a tooltip. Every number has a unit. Legends sit next to the map in plain words. Tiers carry text labels on the map and in legends, never color alone.
 - No repeated content: the screening note appears once (the footer), data dates once (About, Sources and dates).
 - Keep: CSV downloads, the equity lens (off by default, re-sorts only), field check flags and the Source code link.
+- Test screenshots go to reports/figures/test_runs/ (not tracked). Copy one to a tracked folder only when a report or review PDF uses it.
 - Tests: `.venv/bin/python -m pytest tests/test_app.py` (AppTest) must pass after any change to app/ or src/scoring.py. `.venv/bin/python -m pytest tests/e2e` (Playwright at five screen sizes, axe-core, keyboard and speed) must pass after any change to the app layout. Chromium needs `.venv/bin/python -m playwright install chromium` once. After a push to main, `.venv/bin/python -I tests/e2e/live_smoke.py --wait 900` checks the live app at 1366x768 and 1920x1080. Keep no page of the live app open while it redeploys: Streamlit drops old compiled scripts only when no session is connected. app.py reloads dash_common when its file is newer. If an error stays, ask the user to reboot the app (Manage app, Reboot app).
 
 ## Final report (Step 6)
@@ -72,6 +73,15 @@
 - Approved and verified on 2026-12-08: Anselin (1995), Benjamini and Hochberg (1995), the Planetary Computer Zenodo record (Microsoft Open Source et al., 2022) and the USGS Landsat 8-9 Collection 2 Level-2 DOI. Dataset publishers and years come from the Analyze Boston CKAN record (package_show).
 - The report calls the earlier submission "my proposal" or "my project proposal", never "Draft 3".
 - The Claude assistance line in Appendix D carries a LaTeX comment, so it can be checked against the course AI policy.
+
+## Presentation (Step 9)
+- presentation/protect_or_plant_presentation.pptx is built by src/build_presentation.py (python-pptx, 16:9, Arial). Never edit the .pptx by hand. Edit the script and rebuild.
+- 19 main slides, then a Backup divider and 15 backup slides. Planned time 18:00, with a 3-minute live demo on slide 16.
+- Slide figures come from src/slide_figures.py (presentation/figures/slide_*.png). tests/e2e/demo_shots.py rehearses the demo on the live app and saves the demo screenshots.
+- speaker_script.md is built from the slide notes. qa_prep.md is written by hand.
+- src/check_presentation.py must pass after any change to the deck, notes, script or Q&A. It checks dashes, fonts, sizes, word counts, sentence length, timing, numbers, citations and layout.
+- src/render_slides.py renders every slide with macOS Quick Look (outside the sandbox) and writes the deck PDF. Look at the renders after every rebuild. Quick Look hangs on python-pptx notes, so the render copies drop them.
+- Green and red mean the two lists. Cite only the report's references.
 
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.

@@ -1,0 +1,36 @@
+slide,kind,title,body_words,source
+1,main,Protect or Plant: A Screening Tool for Boston's Tree Canopy and Heat,10,
+2,main,"Boston is getting hotter, and the heat is uneven",31,Source: City of Boston (2022).
+3,main,"Two jobs: protect the trees we have, and plant where cover is thin",32,Source: City of Boston Parks and Recreation (2026a).
+4,main,Each audience finds its answer on one dashboard page,28,"Personas: Roux Institute (n.d.), Analytical LEAP framework."
+5,main,553 of Boston's 682 hexagons had data good enough to screen,31,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019); Earth Resources Observation and Science Center (2020); Boston Maps (2017)."
+6,main,I checked the data before trusting it,32,"Source: project findings log, 59 issues, each with evidence and a fix."
+7,main,Six steps turn open city data into two short lists,35,Source: project code (src folder) and outputs. All cutoffs live in src/rules.py.
+8,main,Tree cover and heat mirror each other across Boston,7,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+9,main,Heat clusters around the harbor,20,"Data: Museum of Science, Boston (2019). Methods: Anselin (1995); Benjamini and Hochberg (1995)."
+10,main,Lower income areas have less shade and more heat,17,"Data: Boston Maps (2017); U.S. Census Bureau (n.d.); City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+11,main,Two plain rules decide each list,35,"Source: project rules file, src/rules.py. Cutoffs are percentiles of the 553 hexagons."
+12,main,"35 places to protect in the leafy south, 66 to plant by the harbor",22,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+13,main,Most plant list hexagons are still hot from space,29,"Data: Earth Resources Observation and Science Center (2020), read through Microsoft Open Source et al. (2022)."
+14,main,The plant list holds up; the protect list is less stable,24,"Source: project sensitivity test, 10 scenarios, one rule changed at a time."
+15,main,The tool agrees with the city's priority zones and adds 40 new places,28,Data: City of Boston Department of Innovation and Technology (2025); Boston Maps (2017). Context: Hoffman et al. (2020).
+16,main,"Live demo: where to look first, and why",2,
+17,main,Six limits shape how planners should read the lists,32,Block scale: Ziter et al. (2019).
+18,main,Start site visits where the flags are strongest,34,"Source: project lists, satellite check and priority zone comparison."
+19,main,Thank you. Questions?,5,
+20,divider,Backup,0,
+21,backup,All ten top plant hexagons are Tier 1 and core,80,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+22,backup,All ten top protect hexagons are Tier A,75,Data: City of Boston Parks and Recreation (2026b).
+23,backup,Key data issues and how I handled them,88,"Source: project findings log, 59 issues."
+24,backup,Every rank is a share of the 553 screened hexagons,42,
+25,backup,Moran's I asks whether neighbors are alike,46,Methods: Anselin (1995); Benjamini and Hochberg (1995).
+26,backup,Explore opens on both lists and the plant list,0,
+27,backup,The Heat layer shows the hottest places by the harbor,0,
+28,backup,The tree cover change layer shows the protect list's key input,0,
+29,backup,A list row click outlines the hexagon and shows its reason,0,
+30,backup,The Protect list tab ranks Tier A first,0,
+31,backup,The Selected hexagon card shows each rule with a yes or no,0,
+32,backup,Raising the hot cutoff to 85 percent drops 13 plant hexagons,0,
+33,backup,"About explains the rules, sources, data issues and limits",0,
+34,backup,References (1 of 2),112,
+35,backup,References (2 of 2),142,

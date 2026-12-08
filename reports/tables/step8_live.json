@@ -1,6 +1,6 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-08 14:30",
+ "checked": "2026-12-08 16:04",
  "sizes": {
   "1366x768": {
    "pages": {
@@ -17,12 +17,20 @@
      "panels": 3
     }
    },
-   "load_s": 7.5,
+   "load_s": 7.3,
    "numbers": {
     "Hexagons screened": "553",
     "Protect hexagons shown": "35",
     "Plant hexagons shown": "66"
    },
+   "layers": [
+    "Lists",
+    "Tree cover",
+    "Tree cover change",
+    "Heat",
+    "Satellite heat",
+    "Low income"
+   ],
    "console_errors_app": [],
    "console_errors_other": 4,
    "result": "pass"
@@ -42,15 +50,32 @@
      "panels": 3
     }
    },
-   "load_s": 8.0,
+   "load_s": 10.5,
    "numbers": {
     "Hexagons screened": "553",
     "Protect hexagons shown": "35",
     "Plant hexagons shown": "66"
    },
+   "layers": [
+    "Lists",
+    "Tree cover",
+    "Tree cover change",
+    "Heat",
+    "Satellite heat",
+    "Low income"
+   ],
    "console_errors_app": [],
-   "console_errors_other": 3,
+   "console_errors_other": 4,
    "result": "pass"
   }
- }
+ },
+ "redeploy_wait_s": 8,
+ "expected_layers": [
+  "Lists",
+  "Tree cover",
+  "Tree cover change",
+  "Heat",
+  "Satellite heat",
+  "Low income"
+ ]
 }

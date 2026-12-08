@@ -19,6 +19,7 @@ Exits with status 1 if any check fails.
 
 from __future__ import annotations
 
+import ast
 import json
 import math
 import re
@@ -265,6 +266,8 @@ def claims() -> list[dict]:
     added = sens.loc["heat index instead of air temperature", "added"].split(", ")
     log = (ROOT / "reports" / "findings_log.md").read_text(encoding="utf-8")
     pages = len(list((ROOT / "app" / "views").glob("*.py")))
+    layers = len(ast.literal_eval(re.search(r"^LAYERS = (\[.*\])$", (ROOT / "app" / "dash_common.py")
+                                            .read_text(encoding="utf-8"), re.M).group(1)))
     collect = subprocess.run([sys.executable, "-m", "pytest", "tests/test_app.py", "--collect-only", "-q"],
                              cwd=ROOT, capture_output=True, text=True).stdout
     tests = int(re.search(r"(\d+) tests? collected", collect).group(1))
@@ -420,7 +423,8 @@ def claims() -> list[dict]:
         ("Canopy change Moran's I", "0.27", round(moran.loc["Canopy change 2019-2024 (points)", "moran_i"], 2),
          "tab_c4_morans_i.csv"),
         ("Dashboard pages", "three", {3: "three", 7: "seven"}.get(pages, str(pages)), "app/views"),
-        ("Dashboard app tests", "30", tests, "pytest --collect-only tests/test_app.py"),
+        ("Dashboard map layers", "six", {5: "five", 6: "six"}.get(layers, str(layers)), "app/dash_common.py LAYERS"),
+        ("Dashboard app tests", "32", tests, "pytest --collect-only tests/test_app.py"),
         ("Dashboard browser tests", "21", browser_tests, "pytest --collect-only tests/e2e"),
     ]
     out = []

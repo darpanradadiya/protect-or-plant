@@ -77,3 +77,6 @@ reports/figures/step8_live/*
 !reports/figures/step8_live/explore_1366x768.png
 !reports/figures/step8_live/explore_1920x1080.png
 !reports/figures/step8_live/rules_1920x1080.png
+
+# Step 9: slide renders (rebuild with src/render_slides.py)
+presentation/renders/

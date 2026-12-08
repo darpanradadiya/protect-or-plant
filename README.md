@@ -131,6 +131,34 @@ Then check the text, references and numbers:
 .venv/bin/python -I src/check_report.py
 ```
 
+## Presentation
+
+The final presentation is `presentation/protect_or_plant_presentation.pptx`: 19 main slides, a live demo and 15 backup slides, planned at 18 minutes. Speaker notes are in the deck and in `presentation/speaker_script.md`. Likely questions and answers are in `presentation/qa_prep.md`. `presentation/protect_or_plant_presentation.pdf` is the same deck as a PDF, without notes.
+
+Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild in this order:
+
+```bash
+.venv/bin/python -I src/slide_figures.py
+```
+
+```bash
+.venv/bin/python -I tests/e2e/demo_shots.py
+```
+
+```bash
+.venv/bin/python -I src/build_presentation.py
+```
+
+```bash
+.venv/bin/python -I src/check_presentation.py
+```
+
+```bash
+.venv/bin/python -I src/render_slides.py
+```
+
+`demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `check_presentation.py` checks words, font sizes, timing, numbers, citations and layout. `render_slides.py` draws every slide with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
+
 ## Review PDFs
 
 Each step has a review PDF in `reports/pdf`, built from a short spec with reportlab (no LaTeX needed):

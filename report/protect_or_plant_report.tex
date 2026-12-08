@@ -99,7 +99,7 @@ The lists hold up when the rules change. I changed one rule at a time across 10 
 
 One finding matters for equity. The plant list follows heat, and Boston's heat is worst near the water. So the plant list does not lean toward lower income areas. Its median low income share is 17.8 percent, against 21.6 percent overall. It should sit next to the city's priority zones, not replace them.
 
-A public dashboard shares all of this. It has three pages: Explore, Rules lab and About. Every listed hexagon has a reason a planner can read in one sentence.
+A public dashboard shares all of this. It has three pages: Explore, Rules lab and About. The Explore map has six layers. Every listed hexagon has a reason a planner can read in one sentence.
 
 My main advice is simple. The tool flags places to look, not places to plant. So start site visits at the 47 Tier 1 plant hexagons. Check the 15 Tier A protect hexagons at the same time. Visit the three downtown hexagons to test the satellite gap. Add a plantable space layer before any planting plan.
 
@@ -135,7 +135,7 @@ Objective or test & What I delivered & Met? \\
 1. Protect list & 35 hexagons in two tiers: 15 in Tier A and 20 in Tier B & Yes \\
 2. Plant list & 66 hexagons in three tiers: 47, 16 and 3 & Yes \\
 3. Satellite check & 47 of 66 plant hexagons still hot in 2024 and 2025 data & Yes \\
-4. Dashboard & Three pages that each fit one screen, 30 app tests and 21 browser tests, a live link and public code & Yes \\
+4. Dashboard & Live at \url{https://protect-or-plant.streamlit.app}. Three pages that each fit one screen, six map layers, 32 app tests, 21 browser tests and public code & Yes \\
 One-sentence reason & Every listed hexagon has one, at most 29 words & Yes \\
 Lists hold up when rules change & Core: 52 of 66 plant and 28 of 35 protect hexagons & Mostly. The protect list is more sensitive \\
 Flags, not decisions & Every page calls the lists a screening step & Yes \\
@@ -443,7 +443,7 @@ The dashboard has three pages in a top bar. Each page fits one screen without sc
 \item About. How the lists are made, the rules, sources and dates, data issues and limits.
 \end{enumerate}
 
-Explore is the main page. The map shows one layer at a time. Layers are the lists, tree cover, heat, satellite heat and low income. Filters pick a neighborhood, a list and its tiers. They stay set across tabs and pages. Each tier has a text label on the map, not just a color.
+Explore is the main page. The map shows one of six layers at a time. They show the lists, tree cover, cover change, heat, satellite heat and low income. Tree cover change, from 2019 to 2024, is the protect list's key input. Filters pick a neighborhood, a list and its tiers. They stay set across tabs and pages. Each tier has a text label on the map, not just a color.
 
 \begin{figure}[H]
 \centering
@@ -470,7 +470,7 @@ The rules lab answers a common planner question. What if we used a different cut
 \label{fig:app_rules}
 \end{figure}
 
-The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Each list can be downloaded as a CSV file. Automated tests check the app after every change. There are 30 app tests and 21 browser tests. The browser tests open the app at five screen sizes. They click every control and check that no page scrolls. They also check color contrast and keyboard use.
+The equity lens on the plant list sorts the table by low income share. It never changes who is on the list. Each list can be downloaded as a CSV file. Automated tests check the app after every change. There are 32 app tests and 21 browser tests. The browser tests open the app at five screen sizes. They click every control and check that no page scrolls. They also check color contrast and keyboard use.
 
 % ------------------------------------------------------------------
 \numsec{8. Discussion}
@@ -543,7 +543,7 @@ The Analytical LEAP framework names five data personas (Roux Institute, n.d.). T
 Persona & Who in Boston & What they need & Pages and outputs \\
 \midrule
 Senior leadership & Parks commissioner and climate leaders & Budget choices they can defend & Explore key numbers and map, and this report's executive summary \\
-Consumers & Urban forestry planners & Where to send crews & Explore: both lists, map layers, hexagon cards and CSV downloads \\
+Consumers & Urban forestry planners & Where to look first & Explore: both lists, map layers, hexagon cards and CSV downloads \\
 Curators & City data team behind Analyze Boston & Clean, documented data & The About page, the data log and the findings log \\
 Practitioners & Analysts who maintain the tool & Work they can rerun & Rules lab, plus the code, tests and README on GitHub \\
 Data citizens & City staff who read dashboards & Plain meaning & Explore hexagon cards, with the limits on the About page \\

@@ -54,7 +54,7 @@
 - app/app.py runs three pages from app/views/ in the top bar: Explore (default), Rules lab and About. No sidebar. Shared data, words, map, legend, layout CSS, header, footer and filter helpers live in app/dash_common.py.
 - Colors come from src/plot_style.py and cutoffs from src/rules.py. The app never copies them. The Rules lab calls build_lists.
 - Maps use Plotly with the free CARTO basemap. No API keys or tokens. Plotly cannot auto-fit a map that holds choropleth traces, so FIT_JS in dash_common fits each map to Boston once it has a size.
-- Plain map mode (Step 10): the Street map switch under the Explore map turns the CARTO map off. With no internet the app turns it off by itself and disables it. The plain style has no tiles, keeps one empty data source (MapLibre rejects a style without one) and loads its label font from app/static (Streamlit static serving, built by src/build_glyphs.py). Static URLs keep the /~/+/ prefix on Streamlit Cloud. POP_BASEMAP=plain or street skips the internet check (tests use it).
+- Plain map mode (Step 10): the Street map switch above the Explore map (under Priority zone outline) turns the CARTO map off. With no internet the app turns it off by itself and disables it. The plain style has no tiles, keeps one empty data source (MapLibre rejects a style without one) and loads its label font from app/static (Streamlit static serving, built by src/build_glyphs.py). Static URLs keep the /~/+/ prefix on Streamlit Cloud. POP_BASEMAP=plain or street skips the internet check (tests use it).
 - Run_Dashboard_Mac.command and Run_Dashboard_Windows.bat start the app from the project folder or the sponsor package (project in ./code). They install app/requirements.txt into .venv_app on the first run, which needs internet. The Windows launcher is untested.
 - The app accent (sliders, chips, tabs) is plot_style.UI_ACCENT, a neutral gray. Never a list color. tests/test_app.py checks .streamlit/config.toml against it.
 - The app reads only tracked files: data/processed/hex_scored.csv, hex_master.csv and data/app/*.geojson (simplified, display only, built by src/build_app_data.py).
@@ -71,6 +71,7 @@
 ## Final report (Step 6)
 - report/protect_or_plant_report.tex is compiled with XeLaTeX to report/protect_or_plant_report.pdf. Keep the Draft 3 preamble styles. Only add to them.
 - List values in report tables come from src/report_tables.py (report/tables/*.tex). Never retype them in the .tex file.
+- The report reads figures from report/figures, a tracked copy. After a figure changes in reports/figures, copy it there before recompiling.
 - src/check_report.py must pass after any edit to the report: no em dashes, sentences of 14 words or fewer (15 with a citation), no bold terms in paragraphs, every figure and table referenced, citations and references matching, and every key number matching its output.
 - Cite only Draft 3 references, the annotated bibliography and datasets in data/DATA_LOG.csv. List any new source for approval instead of adding it.
 - Approved and verified on 2026-12-08: Anselin (1995), Benjamini and Hochberg (1995), the Planetary Computer Zenodo record (Microsoft Open Source et al., 2022) and the USGS Landsat 8-9 Collection 2 Level-2 DOI. Dataset publishers and years come from the Analyze Boston CKAN record (package_show).

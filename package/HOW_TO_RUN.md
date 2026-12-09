@@ -33,7 +33,7 @@ You need Python 3.11 or newer. Get it from https://www.python.org/downloads/ if 
 
 The first run needs internet. It installs the dashboard packages into `code/.venv_app`, which takes a few minutes. After that the dashboard runs offline too. Your browser opens at http://localhost:8501. To stop the dashboard, close the terminal window or press Control-C in it.
 
-Without internet the map is plain. It shows the same hexagons, layers and tier labels, but no streets or place names. The Street map switch under the map turns grey. Everything else works as before.
+Without internet the map is plain. It shows the same hexagons, layers and tier labels, but no streets or place names. The Street map switch above the map turns grey. Everything else works as before.
 
 To start it by hand instead, run these from the package folder:
 

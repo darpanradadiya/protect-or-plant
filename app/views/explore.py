@@ -69,7 +69,7 @@ with st.container(key="pp_filters", horizontal=True, vertical_alignment="bottom"
     st.pills("Tiers", dc.tier_options(st.session_state["f_list"]), selection_mode="multi", key="f_tiers",
              format_func=dc.tier_label, persist_state="session",
              help="Plant 1 = still hot from space, 2 = mixed or unclear at the shore, 3 = not confirmed. "
-                  "Protect A = lost tree cover in both periods, B = 2019 to 2024 only.")
+                  "Protect A = lost at least 1 point in both periods. B = lost at least 1 point from 2019 to 2024, but not also from 2014 to 2019.")
     st.button("Reset", key="f_reset", icon=":material/restart_alt:", on_click=dc.reset_explore,
               help="Back to all neighborhoods, both lists, all tiers and the Lists map layer.")
 

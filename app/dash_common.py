@@ -63,8 +63,8 @@ TIERS = {
     ("plant", "1"): (C["plant_dark"], "Plant 1", "still hot from space"),
     ("plant", "2"): (C["plant_light"], "Plant 2", "mixed, or unclear at the shore"),
     ("plant", "3"): ("#ffffff", "Plant 3", "not confirmed from space"),
-    ("protect", "A"): (C["protect_dark"], "Protect A", "lost tree cover in both periods"),
-    ("protect", "B"): (C["protect_light"], "Protect B", "lost tree cover 2019 to 2024 only"),
+    ("protect", "A"): (C["protect_dark"], "Protect A", "lost at least 1 point in both periods"),
+    ("protect", "B"): (C["protect_light"], "Protect B", "lost at least 1 point from 2019 to 2024, but not also from 2014 to 2019"),
 }
 TIER3_EDGE = C["plant_light"]
 TIER_CODES = [f"{lst}:{tier}" for lst, tier in TIERS]

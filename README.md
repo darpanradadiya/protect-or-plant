@@ -33,7 +33,7 @@ Streamlit prints a local address (usually http://localhost:8501). Open it in a b
 - `data/app/*.geojson` (hexagon, neighborhood and priority zone outlines in EPSG:4326)
 - `data/DATA_LOG.csv` and `reports/findings_log.md` (shown on the About page)
 
-The maps use the free CARTO street map. No API key or token is needed. The **Street map** switch under the map turns it off. With no internet the app finds that the street map cannot load, turns the switch off and shows a plain map. The plain map draws the same hexagons and tier labels with no streets or place names. Its label font is served by the app itself from `app/static` (built by `src/build_glyphs.py`). Set `POP_BASEMAP=plain` or `POP_BASEMAP=street` to skip the internet check.
+The maps use the free CARTO street map. No API key or token is needed. The **Street map** switch above the map turns it off. With no internet the app finds that the street map cannot load, turns the switch off and shows a plain map. The plain map draws the same hexagons and tier labels with no streets or place names. Its label font is served by the app itself from `app/static` (built by `src/build_glyphs.py`). Set `POP_BASEMAP=plain` or `POP_BASEMAP=street` to skip the internet check.
 
 To run only the dashboard, the short list in `app/requirements.txt` is enough.
 

@@ -110,7 +110,7 @@ with t_rules:
         f"{abs(R.protect_loss_max):g} point from 2019 to 2024. Smaller changes are treated as noise.\n"
         f"- Tier A also lost at least {abs(R.protect_prior_loss_max):g} point from 2014 to 2019, so the loss repeats. "
         "Tier A comes first, then the largest loss.\n"
-        "- Tier B lost tree cover from 2019 to 2024 only.\n\n"
+        "- Tier B lost at least 1 point from 2019 to 2024, but not also from 2014 to 2019.\n\n"
         f"**Plant list.** Hotter than {100 * R.plant_heat_min:.0f}% of screened hexagons, and tree cover in 2024 of "
         f"{cut['low_canopy_2024_pct']:.1f}% or less (the barest {100 * R.plant_canopy_pctile:.0f}%).\n"
         f"- Tier 1: still hot from space (warmer than {100 * R.sat_hot_min:.0f}% of hexagons in 2024 and 2025).\n"

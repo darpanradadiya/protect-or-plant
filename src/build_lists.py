@@ -48,8 +48,8 @@ TIER_STYLE = {
     ("plant", "2"): {"facecolor": C["plant_light"], "edgecolor": "white"},
     ("plant", "3"): {"facecolor": "white", "edgecolor": C["plant_light"], "hatch": ps.LIST_HATCH},
 }
-TIER_LABEL = {("protect", "A"): "Protect, Tier A (lost cover in both periods)",
-              ("protect", "B"): "Protect, Tier B (lost cover 2019-2024 only)",
+TIER_LABEL = {("protect", "A"): "Protect, Tier A (lost at least 1 point in both periods)",
+              ("protect", "B"): "Protect, Tier B (lost at least 1 point from 2019 to 2024, but not also from 2014 to 2019)",
               ("plant", "1"): "Plant, Tier 1 (still hot in satellite data)",
               ("plant", "2"): "Plant, Tier 2 (mixed or unclear at shoreline)",
               ("plant", "3"): "Plant, Tier 3 (not confirmed by satellite)"}

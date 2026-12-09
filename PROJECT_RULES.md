@@ -109,6 +109,7 @@ These are the rules the team followed in every step. Each rule was decided in a 
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.
+- Commits: no co-author trailers (decided 2026-12-09). Never rewrite git history.
 - All prose (README, reports): plain language, short sentences, no em dashes.
 - Work one step at a time. End each step with a short summary of what changed.
 

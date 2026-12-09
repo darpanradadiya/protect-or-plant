@@ -25,7 +25,7 @@ from docx.oxml.ns import qn
 from docx.shared import Pt, RGBColor, Inches
 from reportlab.lib import colors
 from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import letter
+from reportlab.lib.pagesizes import landscape, letter
 from reportlab.lib.styles import ParagraphStyle
 from reportlab.lib.units import inch
 from reportlab.pdfbase import pdfmetrics
@@ -278,7 +278,8 @@ def _col_widths(rows, width: float, size: float) -> list[float]:
 
 
 def to_pdf(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_before=None, title="", author="",
-           line=1.3):
+           line=1.3, pagesize=letter, col_widths=None):
+    """col_widths: optional table column widths in inches (otherwise measured)."""
     _register()
     ink, muted = colors.HexColor("#" + INK), colors.HexColor("#" + MUTED)
     st = {
@@ -298,7 +299,7 @@ def to_pdf(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_bef
                                  leftIndent=0.25 * inch, bulletIndent=0.08 * inch, textColor=ink),
     }
     story, first, pending = [], True, []
-    width = letter[0] - 2 * inch
+    width = pagesize[0] - 2 * inch
     for kind, val in blocks:
         if kind in ("h1", "h2", "h3"):
             if break_before and kind == "h2" and break_before(val) and not first:
@@ -315,7 +316,7 @@ def to_pdf(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_bef
                 n_c = len(val[0])
                 data = [[Paragraph(("<b>%s</b>" if r == 0 else "%s") % _xml(c), st["cell"]) for c in row]
                         + [""] * (n_c - len(row)) for r, row in enumerate(val)]
-                cw = _col_widths(val, width, body - 1.5)
+                cw = [c * inch for c in col_widths] if col_widths else _col_widths(val, width, body - 1.5)
                 t = Table(data, colWidths=cw, repeatRows=1, hAlign="LEFT")
                 t.setStyle(TableStyle([("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#BBBBBB")),
                                        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#E8E8E8")),
@@ -340,11 +341,11 @@ def to_pdf(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_bef
         canvas.setFont(FONT, 9)
         canvas.setFillColor(muted)
         canvas.drawString(inch, 0.55 * inch, footer)
-        canvas.drawRightString(letter[0] - inch, 0.55 * inch, f"Page {doc.page}")
+        canvas.drawRightString(pagesize[0] - inch, 0.55 * inch, f"Page {doc.page}")
         canvas.restoreState()
 
     path.parent.mkdir(parents=True, exist_ok=True)
-    doc = SimpleDocTemplate(str(path), pagesize=letter, leftMargin=inch, rightMargin=inch, topMargin=0.9 * inch,
+    doc = SimpleDocTemplate(str(path), pagesize=pagesize, leftMargin=inch, rightMargin=inch, topMargin=0.9 * inch,
                             bottomMargin=0.9 * inch, title=title, author=author)
     doc.build(story, onFirstPage=foot, onLaterPages=foot)
 
@@ -460,7 +461,7 @@ def _size(n: int) -> str:
 
 
 def build_upload() -> None:
-    rows = [["Assignment", "Upload these files", "Type", "Who uploads", "Still to do"]]
+    rows = [["Assignment", "Upload these files", "Who uploads", "Still to do"]]
     for key, (folder, title, kind, files) in UPLOADS.items():
         up = SUB / folder / "UPLOAD"
         if up.exists():
@@ -472,9 +473,9 @@ def build_upload() -> None:
             shutil.copy2(SUB / folder / src, dst)
             listed.append(f"{dst.name} ({_size(dst.stat().st_size)})")
             print(f"{dst.relative_to(ROOT)}: {_size(dst.stat().st_size)}")
-        who = "One member for Project Group 2" if kind == "Group" else "Darpan Radadiya"
-        rows.append([f"{key} {title}", "<br/>".join(listed), kind, who, TODO[key]])
-    table = "\n".join("| " + " | ".join(r) + " |" for r in [rows[0], ["---"] * 5] + rows[1:])
+        who = "One group member (group work)" if kind == "Group" else "Darpan Radadiya (individual work)"
+        rows.append([f"{key} {title}", "<br/>".join(listed), who, TODO[key]])
+    table = "\n".join("| " + " | ".join(r) + " |" for r in [rows[0], ["---"] * 4] + rows[1:])
     md = f"""# Submission checklist: Protect or Plant
 
 ALY6980 Capstone, Fall 2026. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen. Built on {date.today().isoformat()}.
@@ -494,7 +495,8 @@ Refresh the UPLOAD folders and this checklist after any rebuild: `.venv/bin/pyth
 """
     (SUB / "SUBMISSION_CHECKLIST.md").write_text(md, encoding="utf-8")
     to_pdf(parse(md), SUB / "SUBMISSION_CHECKLIST.pdf", footer="Protect or Plant | Submission checklist",
-           title="Submission checklist", author="Darpan Radadiya")
+           title="Submission checklist", author="Darpan Radadiya", pagesize=landscape(letter),
+           col_widths=[1.3, 4.3, 1.3, 2.1])
     print(f"{(SUB / 'SUBMISSION_CHECKLIST.pdf').relative_to(ROOT)}: {_size((SUB / 'SUBMISSION_CHECKLIST.pdf').stat().st_size)}")
 
 

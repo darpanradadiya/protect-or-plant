@@ -9,15 +9,15 @@ Our business question: where should Boston protect the tree canopy it has, and w
 
 - **Protect list.** Leafy hexagons that recently lost tree cover. Result: 35 hexagons in two tiers.
 - **Plant list.** Hot hexagons with little tree cover. Result: 66 hexagons in three tiers.
-- **Satellite check.** Are plant list hexagons still hot in the summers of 2024 and 2025? Result: 47 of 66 still look hot.
-- **Dashboard.** A public Streamlit app that planners can use without code. Result: live at https://protect-or-plant.streamlit.app.
+- **Satellite check.** Are plant hexagons still hot in 2024 and 2025? Result: 47 of 66 are.
+- **Dashboard.** A public app for planners, no code needed: https://protect-or-plant.streamlit.app.
 - **Report and presentation.** A LaTeX report and a sponsor presentation built from the same outputs.
 
 This is a screening tool, not a prediction model. Every flagged hexagon has a reason a planner can read in one sentence. We screen 553 of Boston's 682 hexagons. The rest are tiny, water, airport, Harbor Islands or missing heat data.
 
 # 2. Step plan and timeline
 
-We worked one step at a time. Most steps ended with a commit and a review PDF. Each review PDF listed open decisions with options, a recommendation and evidence. Dates and commits come from our git history.
+We worked one step at a time. Most steps ended with a commit and a review PDF of open decisions, each with options, a recommendation and evidence.
 
 | Step | What we did | Main output | Done | Commits |
 |---|---|---|---|---|
@@ -30,9 +30,11 @@ We worked one step at a time. Most steps ended with a commit and a review PDF. E
 | 7 | No separate commit or review PDF | None | None | None |
 | 8 | Dashboard redesign: three pages, no page scroll | Live app, browser tests | 2026-12-08 | cd6a608 to ca07d6c (5 commits) |
 | 9 | Final presentation and report update | `presentation/` | 2026-12-08 | 3c8659c, 1e5a703, d3bc8ff |
-| 10 | Group names, report proofread, offline map, launchers, this package | Sponsor package | 2026-12-08 | 04c3da3 and later |
+| 10 | Group names, proofread, offline map, launchers | Sponsor package | 2026-12-08 | 04c3da3, e51dc46, 4bf38e1 |
+| 11 | Final 20-minute deck, handouts, package refresh | Deck, script, Q&A | 2026-12-08 | 03cf9b7, b9b17c0, a835685, 63ab374 |
+| 12 | Team roles, light backup zip | This plan, both zips | 2026-12-08 | 38e7e13, 4a8a85b and later |
 
-Our git history starts on 7 December 2026. Earlier work, such as our project proposal, the topic choice and the data search, is not in git. So this table shows when each step was finished and committed, not the whole semester.
+Dates and commits come from git, which starts on 7 December 2026. So they show when each step was committed, not the whole semester. Earlier work, such as our project proposal, is not in git.
 
 # 3. Key decisions and how we made them
 

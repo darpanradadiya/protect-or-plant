@@ -390,7 +390,7 @@ def build_142() -> None:
             "ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf", "ProjectGroup2_Speaker_Script.docx",
             "ProjectGroup2_Speaker_Script.pdf", "ProjectGroup2_QA_Prep.pdf", "README.md"}
     for f in DIR_142.iterdir():
-        if f.name not in keep and f.name != ".DS_Store":
+        if f.name not in keep and f.name not in (".DS_Store", "UPLOAD"):  # build_upload owns UPLOAD
             shutil.move(str(f), WORKING / f.name)
     shutil.copy2(PRES / "protect_or_plant_presentation.pptx",
                  DIR_142 / "ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx")

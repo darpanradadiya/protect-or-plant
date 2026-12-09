@@ -2,7 +2,8 @@
 
 ## Project
 - ALY6980 Capstone, Fall 2026. Prof. Roy Wada acts as the sponsor. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen (always this order).
-- Group deliverables (report, dashboard, README, presentation, 14.3 package) name all four and say "we". Individual deliverables (15.1 proposal, 15.2 reflection) name only Darpan Radadiya, and only the reflection says "I".
+- Group deliverables (report, dashboard, README, presentation, 14.3 package) name all four and say "we". Individual deliverables (15.1 proposal, 15.2 reflection) list only Darpan Radadiya as author, and only the reflection says "I". The reflection names teammates only in its work split (Step 12).
+- Team roles (Step 12, four equal parts): Darpan Radadiya code and dashboard (pipeline, app, tests, deployment). Hyun Jin Kim exploratory data analysis. Jierong Zhang data sourcing and quality (data log, findings log, data dictionary). Kuan-Yu Chen report and presentation.
 - A screening tool for Boston tree canopy and heat at the hexagon level (682 hexagons).
 - Output 1: a protect list. Leafy hexagons that recently lost canopy.
 - Output 2: a plant list. Hot hexagons with low canopy.
@@ -99,7 +100,8 @@
 - submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). It is gitignored. Never commit it.
 - src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/ and review PDFs) plus data/interim, data/processed and the raw files the pipeline reads. The final deck PDF sits at the package root. The two canopy zips become slim zips with the same member paths. Commit first, then build.
 - src/theme_samples.py builds two theme samples (A light with a slim accent, B bold with a dark title band). The group picked Theme A (light, slim gray accent bar, thin footer; decided 2026-12-08), and the deck uses it. The samples now sit in submissions/_working.
-- package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). Team roles in the plan are for the group to fill in.
+- package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). The plan's Team roles table was filled in Step 12.
+- build_package.py also builds ProjectGroup2_Protect_or_Plant_Final_Deliverable_NoRawData.zip: the same folder without code/data/raw, in case Canvas rejects the full zip for size. Its HOW_TO_RUN.md (LIGHT_HOW in the script) says the download scripts rebuild the raw data.
 
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.

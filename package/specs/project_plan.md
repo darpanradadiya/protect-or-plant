@@ -57,14 +57,14 @@ Each decision below was raised in a step review with options and evidence. The c
 
 # 4. Team roles
 
-**TO BE FILLED IN BY THE GROUP.** This section is left blank on purpose. Each member should write their own role and main contributions. To update this PDF, edit `package/specs/project_plan.md` and run `.venv/bin/python -I src/make_pdf_report.py package/specs/project_plan.md`.
+We split the project into four equal parts, one for each member.
 
 | Member | Role | Main contributions |
 |---|---|---|
-| Darpan Radadiya | (to fill) | (to fill) |
-| Hyun Jin Kim | (to fill) | (to fill) |
-| Jierong Zhang | (to fill) | (to fill) |
-| Kuan-Yu Chen | (to fill) | (to fill) |
+| Darpan Radadiya | Code and dashboard | Data pipeline, Streamlit app, tests, deployment |
+| Hyun Jin Kim | Exploratory data analysis | Patterns, heat clusters, equity findings |
+| Jierong Zhang | Data sourcing and quality | Data log, findings log, data dictionary |
+| Kuan-Yu Chen | Report and presentation | Writing, slides, sources |
 
 # 5. How we kept the work checkable
 

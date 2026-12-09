@@ -22,6 +22,10 @@ so the code runs unchanged. src/download_boston.py fetches the full zips.
 Left out of code/: presentation/ (the deck PDF sits at the top) and the review PDFs (they sit in docs/review_pdfs).
 Then the folder is zipped as ProjectGroup2_Protect_or_Plant_Final_Deliverable.zip (zip keeps the launcher's
 executable bit).
+
+A lighter backup, ProjectGroup2_Protect_or_Plant_Final_Deliverable_NoRawData.zip, holds the same folder without
+code/data/raw, in case Canvas rejects the full zip for size. Its HOW_TO_RUN.md says the two download scripts
+rebuild the raw data. The dashboard and its tests need no raw data, since data/processed and data/app are included.
 """
 
 from __future__ import annotations
@@ -71,7 +75,28 @@ RAW_FILES = [
 ]
 RAW_GLOBS = ["landsat/*.tif"]
 DOCS = ["data/DATA_LOG.csv", "reports/findings_log.md", "reports/hex_master_dictionary.md", "reports/field_map.md"]
-REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10"]  # no Step 7 review PDF exists
+REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10", "step11"]  # no Step 7 review PDF exists
+NAME_LIGHT = NAME + "_NoRawData"
+# HOW_TO_RUN.md lines that change in the light package: (full package text, light package text).
+LIGHT_HOW = [
+    ("| `code/` | The whole project: code, tests, report source, processed data and the raw files the pipeline reads "
+     "({raw_mb} MB). |",
+     "| `code/` | The whole project: code, tests, report source and processed data. The raw data is left out to keep "
+     "this zip small: the download scripts rebuild it (section 3). |"),
+    ("The raw files are in `code/data/raw`, so you can skip the download scripts. The two canopy zips there are slim "
+     "copies. They hold only the five files the pipeline reads, under the same names. The full city zips are 1.3 GB. "
+     "To fetch every raw file again, run `src/download_boston.py` and `src/download_landsat.py` first (internet "
+     "needed).",
+     "This lighter package has no raw data. The dashboard and its tests do not need it. To rerun the pipeline, first "
+     "rebuild the raw data with the two download scripts (internet needed, about 1.4 GB):\n\n"
+     "```bash\n.venv/bin/python -I src/download_boston.py\n```\n\n"
+     "```bash\n.venv/bin/python -I src/download_landsat.py\n```\n\n"
+     "They fetch every raw file into `code/data/raw`. The city may post newer versions of some files later. The full "
+     "package zip holds the exact raw files we used ({raw_mb} MB)."),
+    ("- This package was built from commit {commit} on {date}.",
+     "- This package was built from commit {commit} on {date}. This is the lighter copy, without raw data."),
+]
+
 EXCLUDE = ["presentation", "reports/pdf/*.pdf"]
 
 
@@ -109,6 +134,33 @@ def copy_untracked_data(code: Path) -> None:
                 out.writestr(src.getinfo(m), src.read(m))
 
 
+def make_zip(folder: str) -> Path:
+    zip_path = OUT_DIR / f"{folder}.zip"
+    zip_path.unlink(missing_ok=True)
+    subprocess.run(["zip", "-r", "-q", "-X", zip_path.name, folder, "-x", "*.DS_Store", "*__pycache__*"],
+                   cwd=OUT_DIR, check=True)
+    return zip_path
+
+
+def build_light(how: str, raw_mb: float, commit: str) -> Path:
+    """The full package folder without code/data/raw, with a HOW_TO_RUN.md that points to the download scripts."""
+    light = OUT_DIR / NAME_LIGHT
+    if light.exists():
+        shutil.rmtree(light)
+    shutil.copytree(PKG, light, symlinks=True,
+                    ignore=lambda d, names: names if Path(d) == PKG / "code" / "data" / "raw" else [])
+    template = (ROOT / "package" / "HOW_TO_RUN.md").read_text(encoding="utf-8")
+    today = date.today().isoformat()
+    for full, lite in LIGHT_HOW:
+        assert template.count(full) == 1, f"HOW_TO_RUN.md changed: {full[:60]}"
+        full_txt = full.replace("{raw_mb}", f"{raw_mb:.0f}").replace("{commit}", commit).replace("{date}", today)
+        assert how.count(full_txt) == 1
+        how = how.replace(full_txt, lite.replace("{raw_mb}", f"{raw_mb:.0f}").replace("{commit}", commit)
+                          .replace("{date}", today))
+    (light / "HOW_TO_RUN.md").write_text(how, encoding="utf-8")
+    return light
+
+
 def build() -> dict:
     commit = git("rev-parse", "--short", "HEAD")
     dirty = [ln for ln in git("status", "--porcelain", "--untracked-files=no").splitlines() if ln.strip()]
@@ -138,15 +190,15 @@ def build() -> dict:
     how = how.replace("{commit}", commit).replace("{date}", date.today().isoformat()).replace("{raw_mb}", f"{raw_mb:.0f}")
     (PKG / "HOW_TO_RUN.md").write_text(how, encoding="utf-8")
 
-    zip_path = OUT_DIR / f"{NAME}.zip"
-    zip_path.unlink(missing_ok=True)
-    subprocess.run(["zip", "-r", "-q", "-X", zip_path.name, NAME, "-x", "*.DS_Store", "*__pycache__*"],
-                   cwd=OUT_DIR, check=True)
+    zip_path = make_zip(NAME)
+    light = build_light(how, raw_mb, commit)
+    light_zip = make_zip(NAME_LIGHT)
     sizes = {p.name: round(mb(p), 1) for p in sorted(PKG.iterdir())}
     sizes.update({f"code/{p.name}": round(mb(p), 1) for p in sorted(code.iterdir()) if mb(p) > 1})
     sizes["code/data/raw"] = round(raw_mb, 1)
     return {"commit": commit, "uncommitted_tracked_changes": dirty, "folder_mb": round(mb(PKG), 1),
-            "zip_mb": round(mb(zip_path), 1), "sizes": sizes}
+            "zip_mb": round(mb(zip_path), 1), "light_folder_mb": round(mb(light), 1),
+            "light_zip_mb": round(mb(light_zip), 1), "sizes": sizes}
 
 
 if __name__ == "__main__":

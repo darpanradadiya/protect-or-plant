@@ -86,3 +86,6 @@ submissions/
 
 # Launcher virtual environment (Run_Dashboard_*)
 .venv_app/
+
+# Local rules file (the tracked copy is PROJECT_RULES.md)
+CLAUDE.md

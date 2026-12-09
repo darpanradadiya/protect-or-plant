@@ -222,23 +222,23 @@ None. Step 8 changed only the app, so it found no new data issues. Eight app iss
 | Streamlit draws a zero-size copy of each button with a tooltip | Two `button` elements per tooltip button in the page. | The copy is hidden (display none) on screens wider than a phone, so the keyboard never lands on it. Tests use the visible one. |
 | Streamlit gives a stretch table a 25rem minimum height | At 1280x720 the plant list hint was cut off. After a row click, the full reason and the Full card button were below the panel edge. The tests passed, because they checked panel boxes only. | CSS lets the two list tables shrink to fill what is left. The tour now fails if the side panel content is cut off, and checks that the Full card button is inside the panel. |
 | After the push, the live app stopped with `AttributeError` at `dc.inject_css()` | Streamlit Cloud ran the new `app.py` with the old `dash_common` module still in memory. The live smoke test caught it. | `app.py` reloads `dash_common` when the file is newer than the loaded copy. A new AppTest test loads a stale copy and checks the fix. Without the fix, the test hits the same error. |
-| After the fix, the live app still ran the first push's `app.py` | The error showed the new source line over the old code: the caret marked 13 characters, the length of `dc.inject_css`. Streamlit keeps compiled scripts until its file watcher sees a change or no session is connected. My live check kept a page open the whole time. | After two minutes with no page open, the live app served the new code. The live check now closes its browser between tries and waits 60 seconds. README and CLAUDE.md say what to do if this happens again. |
+| After the fix, the live app still ran the first push's `app.py` | The error showed the new source line over the old code: the caret marked 13 characters, the length of `dc.inject_css`. Streamlit keeps compiled scripts until its file watcher sees a change or no session is connected. My live check kept a page open the whole time. | After two minutes with no page open, the live app served the new code. The live check now closes its browser between tries and waits 60 seconds. README and PROJECT_RULES.md say what to do if this happens again. |
 | Streamlit Cloud's badge covered the Source code link | The fixed badge in the bottom right corner (about 120 px) sat over the link in the live screenshots. | The footer keeps that corner free. For a few seconds after the first load, the badge opens wider and still covers it. That is the platform's own behavior. |
 | Opening a page by its own URL logs two 404s | Streamlit first asks `/rules/_stcore/health`, then `/_stcore/health`. | Harmless. The browser tests ignore these two paths only. A normal visit through the top bar logs no error. |
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
 No scoring rule changed. `src/rules.py`, `src/scoring.py` and every data file are untouched.
 
-CLAUDE.md now has a "Dashboard (Step 5, redesigned in Step 8)" section with the three pages, "no page scroll on supported screens", the filter, label, legend and no-repeat rules, and the test commands, including the live check:
+PROJECT_RULES.md now has a "Dashboard (Step 5, redesigned in Step 8)" section with the three pages, "no page scroll on supported screens", the filter, label, legend and no-repeat rules, and the test commands, including the live check:
 
-@include CLAUDE.md#Dashboard (Step 5, redesigned in Step 8)
+@include PROJECT_RULES.md#Dashboard (Step 5, redesigned in Step 8)
 
 # 8. Files created or changed
 
 Compared with the last Step 6 commit (dc3b9d3). The list includes every screenshot.
 
-@files dc3b9d3
+@files dc3b9d3 ca07d6c
 
 @pagebreak
 

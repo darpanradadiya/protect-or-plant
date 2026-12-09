@@ -62,7 +62,6 @@ Run with `.venv/bin/python -m pytest tests` (about 19 seconds).
 - **Map click.** Three clicks on the lookup map opened T-26 (Mattapan), M-20 (Jamaica Plain) and Y-13 (South Boston). The clicked hexagon gets a black outline (Figure 7). Rerun after the legend fix: same result.
 - **Map files.** All 682 hexagon IDs are in `data/app/hexagons_4326.geojson`. For screened hexagons the simplified area is within 0.99 percent of the true area (F56).
 - **Plain words.** Reasons and cards use phrases such as "hotter than 9 in 10 hexagons". No raw ranks are shown. The lookup card gives one line per rule with its cutoff and a Yes or No.
-- **Note on the sandbox.** The local server could not open a port inside the coding sandbox, so it ran outside it for the screenshots. This does not affect the app.
 
 @pagebreak
 
@@ -120,11 +119,11 @@ All figures are screenshots of the running app at 1440 px wide.
 
 @findings 5
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
-No scoring rule changed. `src/rules.py` is untouched in Step 5. `src/plot_style.py` gained `UI_ACCENT`, the neutral dashboard accent. CLAUDE.md gained a short Dashboard section:
+No scoring rule changed. `src/rules.py` is untouched in Step 5. `src/plot_style.py` gained `UI_ACCENT`, the neutral dashboard accent. PROJECT_RULES.md gained a short Dashboard section. Step 8 later redesigned it. Its current text:
 
-@include CLAUDE.md#Dashboard (Step 5)
+@include PROJECT_RULES.md#Dashboard (Step 5, redesigned in Step 8)
 
 @pagebreak
 
@@ -132,4 +131,4 @@ No scoring rule changed. `src/rules.py` is untouched in Step 5. `src/plot_style.
 
 Compared with commit d735c9b (the PDF builder and catch-up PDF). This covers the Step 5 commit (26a65f3), the accent color change (834258b) and the final review fixes. This PDF is updated in the same commit.
 
-@files d735c9b
+@files d735c9b 83caf83

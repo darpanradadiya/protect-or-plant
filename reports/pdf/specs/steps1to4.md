@@ -165,11 +165,11 @@ All rows so far, by step.
 
 @pagebreak
 
-# 7. Rule changes and CLAUDE.md
+# 7. Rule changes and PROJECT_RULES.md
 
-Step 3 added the data rules from `heat_rank_2019_air` on. Step 4 added the scoring rules. The Step 4 review added the core rule, the fixed Tier A cutoff, the 1 percent water note, the field check and the review PDF rule. CLAUDE.md as it stands now:
+Step 3 added the data rules from `heat_rank_2019_air` on. Step 4 added the scoring rules. The Step 4 review added the core rule, the fixed Tier A cutoff, the 1 percent water note, the field check and the review PDF rule. PROJECT_RULES.md as it stands now:
 
-@include CLAUDE.md
+@include PROJECT_RULES.md
 
 @pagebreak
 
@@ -193,4 +193,4 @@ Step 3 added the data rules from `heat_rank_2019_air` on. Step 4 added the scori
 
 ## Since the last commit (this PDF)
 
-@files 89a59e7
+@files 89a59e7 d735c9b

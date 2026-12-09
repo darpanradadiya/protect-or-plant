@@ -133,7 +133,7 @@ Each estimate is within 15 percent of its target. Source: `reports/tables/step11
 | 6 | Slide 13 notes | "Group 1" to "group 5" | "Q1" to "Q5", as on the chart |
 | 7 | Slide 17 notes | "My hypothesis is street level versus rooftop" | "Our hypothesis is street level versus rooftop", kept as a hypothesis |
 | 8 | Script header | Darpan's name, 19 main slides, 18 minutes | Project Group 2, 24 main slides, 20 minutes, any member can present any part |
-| 9 | README, CLAUDE.md, HOW_TO_RUN, demo notes | Street map switch "under the map" | "above the map", where it is |
+| 9 | README, PROJECT_RULES.md, HOW_TO_RUN, demo notes | Street map switch "under the map" | "above the map", where it is |
 
 ## Table 4. Layout fixes after the render review
 
@@ -192,14 +192,14 @@ Each estimate is within 15 percent of its target. Source: `reports/tables/step11
 
 None. Step 11 changed wording, slides and packaging only. No new data issue was found.
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
 - No scoring rule changed.
-- CLAUDE.md, Presentation: 20:00 in four parts of 5:00, 24 main slides with an agenda and dividers, demo on slide 21, 17 backup slides. No presenter names outside the title slide. Notes at 130 words a minute, with timed actions and a transition at the end of each part. Nine demo screenshots. Bullets and list numbers do not count toward the 35-word cap. The Quick Look bullet and table workarounds. The handouts builder.
-- CLAUDE.md, Dashboard: the Street map switch sits above the Explore map.
-- CLAUDE.md, Final report: the report reads report/figures, a tracked copy. Copy a changed figure there before recompiling.
-- CLAUDE.md, Sponsor package: Theme A is in use and the samples moved to `submissions/_working`. The final deck PDF sits at the package root.
+- PROJECT_RULES.md, Presentation: 20:00 in four parts of 5:00, 24 main slides with an agenda and dividers, demo on slide 21, 17 backup slides. No presenter names outside the title slide. Notes at 130 words a minute, with timed actions and a transition at the end of each part. Nine demo screenshots. Bullets and list numbers do not count toward the 35-word cap. The Quick Look bullet and table workarounds. The handouts builder.
+- PROJECT_RULES.md, Dashboard: the Street map switch sits above the Explore map.
+- PROJECT_RULES.md, Final report: the report reads report/figures, a tracked copy. Copy a changed figure there before recompiling.
+- PROJECT_RULES.md, Sponsor package: Theme A is in use and the samples moved to `submissions/_working`. The final deck PDF sits at the package root.
 
 # 8. Files created or changed
 
-@files 4bf38e1
+@files 4bf38e1 63ab374

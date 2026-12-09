@@ -32,13 +32,14 @@ We worked one step at a time. Most steps ended with a commit and a review PDF of
 | 9 | Final presentation and report update | `presentation/` | 2026-12-08 | 3c8659c, 1e5a703, d3bc8ff |
 | 10 | Group names, proofread, offline map, launchers | Sponsor package | 2026-12-08 | 04c3da3, e51dc46, 4bf38e1 |
 | 11 | Final 20-minute deck, handouts, package refresh | Deck, script, Q&A | 2026-12-08 | 03cf9b7, b9b17c0, a835685, 63ab374 |
-| 12 | Team roles, light backup zip | This plan, both zips | 2026-12-08 | 38e7e13, 4a8a85b and later |
+| 12 | Team roles, light backup zip | This plan, both zips | 2026-12-08 | 38e7e13, 4a8a85b, 8c1aa05 |
+| 13 | Rules file, final hand-in files | `PROJECT_RULES.md`, upload folders | 2026-12-09 | This step |
 
 Dates and commits come from git, which starts on 7 December 2026. So they show when each step was committed, not the whole semester. Earlier work, such as our project proposal, is not in git.
 
 # 3. Key decisions and how we made them
 
-Each decision below was raised in a step review with options and evidence. The choice was then written into our project rules (`CLAUDE.md`) and, for data issues, into the findings log.
+Each decision below was raised in a step review with options and evidence. The choice was then written into our project rules (`PROJECT_RULES.md`) and, for data issues, into the findings log.
 
 | Step | Decision | Choice | How we decided |
 |---|---|---|---|
@@ -71,7 +72,6 @@ We split the project into four equal parts, one for each member.
 # 5. How we kept the work checkable
 
 - Every number in the report is checked against the outputs by `src/check_report.py` (115 claims, 0 mismatches).
-- The dashboard has 36 app tests and 23 browser tests. The browser tests cover five screen sizes, accessibility, keyboard use, speed and offline use.
-- A smoke test checks the live app after every push.
+- The dashboard has 36 app tests and 23 browser tests. They cover five screen sizes, accessibility, keyboard use, speed and offline use. A smoke test checks the live app after every push.
 - All cutoffs live in one file, `src/rules.py`. The dashboard's Rules lab uses the same code as the official lists.
 - The findings log records 59 data issues, each with evidence and how we handled it.

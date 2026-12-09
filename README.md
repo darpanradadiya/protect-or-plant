@@ -179,6 +179,10 @@ Each step has a review PDF in `reports/pdf`, built from a short spec with report
 .venv/bin/python -I src/make_pdf_report.py reports/pdf/specs/step5.md
 ```
 
+## Project rules
+
+`PROJECT_RULES.md` lists every rule we followed: data, scoring, dashboard, report, presentation and package. Each rule was decided in a step review. All cutoffs also live in `src/rules.py`.
+
 ## Data and licenses
 
 City of Boston data from Analyze Boston (mostly the Open Data Commons PDDL). The tree canopy and Heat Watch hexagon files list no license on the portal. Their data dictionary says there are no restrictions on use and no warranty. Landsat Collection 2 data is public domain (USGS), read through Microsoft Planetary Computer. See `data/DATA_LOG.csv` for each file.

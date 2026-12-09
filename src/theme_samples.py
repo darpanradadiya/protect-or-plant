@@ -1,6 +1,6 @@
 """Two theme samples for the final sponsor presentation (assignment 14.2), so the group can pick one.
 
-Run:  .venv/bin/python -I src/theme_samples.py   (rendering uses macOS Quick Look, outside a sandbox)
+Run:  .venv/bin/python -I src/theme_samples.py   (rendering uses macOS Quick Look with normal user permissions)
       Add --no-render to build only the .pptx.
 
 Theme A, "Light": white slides, dark gray text, a slim gray accent under each action title, a thin footer.

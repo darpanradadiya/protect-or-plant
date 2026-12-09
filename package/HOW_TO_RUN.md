@@ -18,8 +18,8 @@ A screening tool for Boston tree canopy and heat at the hexagon level.
 | `Run_Dashboard_Windows.bat` | Starts the dashboard on Windows. |
 | `Project_Plan_and_Timeline.pdf` | Goals, step plan, dates, key decisions and team roles. |
 | `Rubric_Map.pdf` | One page: where to find the evidence for each grading criterion. |
-| `docs/` | Data log, findings log, data dictionary, field map and the review PDFs for Steps 1 to 11. |
-| `code/` | The whole project: code, tests, report source, processed data and the raw files the pipeline reads ({raw_mb} MB). |
+| `docs/` | Data log, findings log, data dictionary, field map and the review PDFs for Steps 1 to 12. |
+| `code/` | The whole project: code, tests, report source, processed data and the raw files the pipeline reads ({raw_mb} MB). `code/PROJECT_RULES.md` lists every rule we followed. |
 
 ## 1. Open the report
 

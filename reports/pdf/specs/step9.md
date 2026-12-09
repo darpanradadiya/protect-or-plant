@@ -202,17 +202,17 @@ None. Step 9 found no new data issues, and the findings log is for data issues o
 | Quick Look hangs on speaker notes written by python-pptx | Any slide with a notes page hung qlmanage, even a one-slide test deck. The same slides without notes rendered normally | The render copies drop the notes. The real deck keeps them |
 | Quick Look draws automatic list numbers in Times, left of the margin | Seen in the first renders of slides 6, 18 and 24 | List numbers are now plain text runs in Arial |
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
-No scoring rule changed. CLAUDE.md gains a Presentation section and one line in the Dashboard section: "Test screenshots go to reports/figures/test_runs/ (not tracked). Copy one to a tracked folder only when a report or review PDF uses it."
+No scoring rule changed. PROJECT_RULES.md gains a Presentation section and one line in the Dashboard section: "Test screenshots go to reports/figures/test_runs/ (not tracked). Copy one to a tracked folder only when a report or review PDF uses it."
 
-@include CLAUDE.md#Presentation (Step 9)
+@include PROJECT_RULES.md#Presentation (Step 9)
 
 # 8. Files created or changed
 
 Since the Step 8 report update (commit ca07d6c). The 32 removed files are the per-size test screenshots that are no longer tracked.
 
-@files ca07d6c
+@files ca07d6c d3bc8ff
 
 @pagebreak
 
@@ -234,9 +234,9 @@ You accepted all four recommendations in Section 2.
 
 | Decision | Choice | What changed |
 |---|---|---|
-| 1. Heat and canopy colors on slides 8 and 9 | Option A: keep the report colors | Nothing in the deck. CLAUDE.md now says heat and tree cover figures keep the plot_style colors |
+| 1. Heat and canopy colors on slides 8 and 9 | Option A: keep the report colors | Nothing in the deck. PROJECT_RULES.md now says heat and tree cover figures keep the plot_style colors |
 | 2. Speaking time | Option A: keep the notes | Nothing. Rehearse once with a timer. If the run ends under 17 minutes, slow down on slides 10 and 15 |
-| 3. Words on main slides | Option A: up to 35 | Nothing in the deck. CLAUDE.md now gives the 35-word limit |
+| 3. Words on main slides | Option A: up to 35 | Nothing in the deck. PROJECT_RULES.md now gives the 35-word limit |
 | 4. Check in PowerPoint | Option A: page through the .pptx once, present from it | You will check the deck in PowerPoint before class. The PDF is the backup |
 
 ## Live check after the push

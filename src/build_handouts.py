@@ -42,6 +42,7 @@ FONT = "Arial"
 FONT_DIR = Path("/System/Library/Fonts/Supplemental")
 INK, MUTED = "222222", "666666"
 FOOTER = "Protect or Plant | Project Group 2"
+GROUP = "Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen"
 
 # Lines and sentences for the team's own build, left out of the handouts.
 DEV_DROP = [r"^Built from the slide notes by .*$", r"\s*`src/check_presentation\.py` checks this file too\."]
@@ -156,8 +157,11 @@ def _borders(tbl, color="BBBBBB"):
     tblPr.append(el)
 
 
-def to_docx(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_before=None, line=1.15):
+def to_docx(blocks, path: Path, footer: str = FOOTER, body: float = 11, break_before=None, line=1.15,
+            title: str = "", author: str = GROUP):
     doc = Document()
+    cp = doc.core_properties
+    cp.title, cp.author, cp.last_modified_by, cp.comments, cp.keywords = title, author, author, "", ""
     sec = doc.sections[0]
     sec.page_width, sec.page_height = Inches(8.5), Inches(11)
     sec.left_margin = sec.right_margin = Inches(1)
@@ -390,7 +394,8 @@ def build_142() -> None:
     shutil.copy2(PRES / "protect_or_plant_presentation.pdf",
                  DIR_142 / "ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf")
     script = parse((PRES / "speaker_script.md").read_text(), drop=DEV_DROP)
-    to_docx(script, DIR_142 / "ProjectGroup2_Speaker_Script.docx", break_before=is_part)
+    to_docx(script, DIR_142 / "ProjectGroup2_Speaker_Script.docx", break_before=is_part,
+            title="Protect or Plant: speaker script")
     to_pdf(script, DIR_142 / "ProjectGroup2_Speaker_Script.pdf", break_before=is_part,
            title="Protect or Plant: speaker script", author="Project Group 2")
     qa = parse((PRES / "qa_prep.md").read_text(), drop=DEV_DROP)
@@ -410,11 +415,16 @@ def build_152() -> None:
     src = DIR_152 / "Darpan_Radadiya_Individual_Reflection.md"
     blocks = parse(src.read_text())
     to_docx(blocks, DIR_152 / "Darpan_Radadiya_Individual_Reflection.docx", footer="Darpan Radadiya | ALY6980",
-            body=11.5)
+            body=11.5, title="Individual Reflection", author="Darpan Radadiya")
     to_pdf(blocks, DIR_152 / "Darpan_Radadiya_Individual_Reflection.pdf", footer="Darpan Radadiya | ALY6980",
            body=11.5, title="Individual Reflection", author="Darpan Radadiya")
+    peers = parse((DIR_152 / "Darpan_Radadiya_Peer_Evaluations.md").read_text())
+    new_page = lambda h: h in ("Jierong Zhang", "Kuan-Yu Chen")  # one survey per page
+    for out, fn in [(".docx", to_docx), (".pdf", to_pdf)]:
+        fn(peers, DIR_152 / f"Darpan_Radadiya_Peer_Evaluations{out}", footer="Darpan Radadiya | ALY6980",
+           body=11.5, break_before=new_page, title="Peer Evaluations", author="Darpan Radadiya")
     for f in sorted(DIR_152.iterdir()):
-        if f.name != ".DS_Store":
+        if f.is_file() and f.name != ".DS_Store":
             print(f"{f.relative_to(ROOT)}: {f.stat().st_size / 1e3:.0f} KB")
 
 

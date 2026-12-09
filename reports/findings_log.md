@@ -11,7 +11,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
-| F01 | 1 | The hexagon layers are not their own CKAN packages. They exist only inside the two canopy zips. | CKAN search found no hexagon package. The zip listings hold `HEX19_Land_Tree_Metrics`, `HEX19_Heat` and `HEX24_Land_Tree_Metrics` (Step 1 inventory). | Read the three hexagon files straight from the zips. Rule in CLAUDE.md. |
+| F01 | 1 | The hexagon layers are not their own CKAN packages. They exist only inside the two canopy zips. | CKAN search found no hexagon package. The zip listings hold `HEX19_Land_Tree_Metrics`, `HEX19_Heat` and `HEX24_Land_Tree_Metrics` (Step 1 inventory). | Read the three hexagon files straight from the zips. Rule in PROJECT_RULES.md. |
 | F02 | 1 | ArcGIS Hub has copies of the two 2014-2019 hexagon layers. | Same 682 IDs and the same values in every shared numeric column (largest difference 0). | Hub copies are a check only. The build stops if they ever differ. |
 | F03 | 1 | The canopy data dictionary is one Google Doc for both periods. | Only one dictionary link on both CKAN pages. | Saved as PDF and TXT in `data/raw/boston`. |
 | F04 | 1 | There is no hexagon-level land use file. | Neither zip has one. Land use is parcel level only (`ParcelsFY19_LandUse`, `ParcelsFY24_LandUse`). | Residential weight is built from `ParcelsFY24_LandUse` by overlay. |
@@ -22,7 +22,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
-| F07 | 2 | Area units are wrong. The dictionary says acres. The values are square feet. | 2024 land summed over all hexagons is 30,840 acres when read as square feet, which matches Boston's land area. The full hexagon is 2,690,977.6 sq ft = 25 ha, the size the dictionary names. | All areas treated as square feet. Acre twins added (divide by 43,560). Rule in CLAUDE.md. |
+| F07 | 2 | Area units are wrong. The dictionary says acres. The values are square feet. | 2024 land summed over all hexagons is 30,840 acres when read as square feet, which matches Boston's land area. The full hexagon is 2,690,977.6 sq ft = 25 ha, the size the dictionary names. | All areas treated as square feet. Acre twins added (divide by 43,560). Rule in PROJECT_RULES.md. |
 | F08 | 2 | `Mean_p2_T_` and `Mean_p2_HI` are called the average of all three times. They are the afternoon (3 pm) reading. | In all 645 valid hexagons the p2 value is higher than both the morning and the evening value, so it cannot be their average. | Renamed `heat_pm_temp_f_2019` and `heat_pm_hi_f_2019`. |
 | F09 | 2 | `Mean_ev_T_` and `Mean_ev_HI` are labeled "morning (7 pm)". | 7 pm is evening, and the values sit between the morning and afternoon values. | Renamed `heat_ev_*` (evening). |
 | F10 | 2 | Canopy percent (`CC_XXXX`) is said to use total area. It uses land area (water excluded). | Recomputed canopy / land area matches to 10 decimal places in every hexagon. | Documented in the field map. Canopy percent is canopy share of land. |
@@ -32,7 +32,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
-| F12 | 2 | The 2019 canopy baseline differs between the two assessments. | Citywide they agree (8,221 vs 8,223 acres; 26.62 vs 26.66 percent). Per hexagon the gap reaches 19.4 points. 30 hexagons differ by more than 1 point, mostly Harbor Islands and edge pieces. Inside the analysis set only 9 differ by more than 1 point (largest 2.1). | Never compute change across assessments. Each period uses its own change field. 2019 is stored twice: `canopy_pct_2019` (2014-2019 file) and `canopy_pct_2019_1924` (2019-2024 file). Rule in CLAUDE.md. |
+| F12 | 2 | The 2019 canopy baseline differs between the two assessments. | Citywide they agree (8,221 vs 8,223 acres; 26.62 vs 26.66 percent). Per hexagon the gap reaches 19.4 points. 30 hexagons differ by more than 1 point, mostly Harbor Islands and edge pieces. Inside the analysis set only 9 differ by more than 1 point (largest 2.1). | Never compute change across assessments. Each period uses its own change field. 2019 is stored twice: `canopy_pct_2019` (2014-2019 file) and `canopy_pct_2019_1924` (2019-2024 file). Rule in PROJECT_RULES.md. |
 | F13 | 2 | The source stores 0 where a ratio is undefined. | Relative change with zero start canopy: 38 hexagons per period. Canopy percent with zero land: 1 hexagon (2019) and 2 (2024). | Set to missing. |
 | F14 | 2 | `LandArea` (2014-2019) does not match total minus water in 22 hexagons. | Largest gap 6.4 acres. 19 of the 22 contain water, so a different water mask was likely used. | Documented. Canopy percent for 2014 and 2019 uses `LandArea`, so it stays internally consistent. |
 | F15 | 2 | The land cover total differs from the polygon area by more than 1 percent in a few hexagons. | 8 hexagons in 2019, 2 in 2024. All small or shoreline pieces. | Documented. Land cover shares use the land cover total, so they stay consistent. |
@@ -47,7 +47,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 | F19 | 2 | Heat value 0 means missing. | 37 hexagons are 0 in all six heat fields at once. No hexagon has only some periods missing. | Zeros set to missing. `flag_heat_missing`. These hexagons are left out. |
 | F20 | 2 | The Heat Watch campaign did not cover the Harbor Islands. | 34 of the 51 Harbor Islands hexagons have no heat. The other 3 missing are tiny or partial West Roxbury edge pieces (A-24, A-25, D-29). | Harbor Islands get `special_area = harbor_islands` and are left out. |
 | F21 | 2 | Heat index and air temperature ranks agree less than expected. | Rank correlation 0.90 between `heat_rank_2019` and the air temperature version. | `heat_rank_2019` keeps the heat index. `heat_rank_2019_air` added as a Step 4 sensitivity test. |
-| F22 | 2 | A second July 2019 heat product is inside the priority zone data. | The `heat_hours` indicator is from the 2022 Heat Resilience Plan model (Klimaat), not Heat Watch. | `pz_heat_hours` is comparison only and never mixed with Heat Watch. Rule in CLAUDE.md. |
+| F22 | 2 | A second July 2019 heat product is inside the priority zone data. | The `heat_hours` indicator is from the 2022 Heat Resilience Plan model (Klimaat), not Heat Watch. | `pz_heat_hours` is comparison only and never mixed with Heat Watch. Rule in PROJECT_RULES.md. |
 
 ## Satellite (Landsat)
 
@@ -61,7 +61,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
-| F26 | 2 | `TotChild` is labeled children under 5. It matches children under 18. | Citywide it is 16.9 percent of the population. Boston's under-5 share is about 5 percent and its under-18 share is about 17 percent. | Stored as `children_n_u18` and `children_share_u18` with a note. Rule in CLAUDE.md. |
+| F26 | 2 | `TotChild` is labeled children under 5. It matches children under 18. | Citywide it is 16.9 percent of the population. Boston's under-5 share is about 5 percent and its under-18 share is about 17 percent. | Stored as `children_n_u18` and `children_share_u18` with a note. Rule in PROJECT_RULES.md. |
 | F27 | 2 | `LEP` (limited English) looks too high. | Citywide it is 38.7 percent, about twice the usual share for Boston. It may count everyone who speaks another language at home. | Dropped from the master table in Step 3. |
 | F28 | 2 | The social vulnerability data is old. | ACS 2008-2012 on 2010 census tracts. | Used as is. The report must say how old it is. |
 | F29 | 2 | Some people cannot be placed in a hexagon. | Tracts with people but no residential land. With Residential only (Step 2): 5,726 people in 5 tracts. With Residential plus Mixed Use (Step 3): 1,996 people in 4 tracts, mostly South Boston tract 060700 (1,893). | Left out on purpose. The count is reported (0.3 percent of 617,603). |
@@ -72,7 +72,7 @@ Status: Steps 1 to 6, including the Step 6 final report checks (as of 2026-12-08
 | ID | Step | What | Evidence | How handled |
 |---|---|---|---|---|
 | F31 | 2 | The priority zone layer and the environmental justice layer have invalid geometry. | Geometry validity check failed on both layers. | Repaired with `make_valid` before the overlay. |
-| F32 | 2 | City Land Audit has records with a city agency in care and custody but a non-city owner. | 11 records (BPS 6, MOH 2, PMD 1, PWD 1, BPD 1). Possibly leased. | Dropped, because the owner is not the city. Rule in CLAUDE.md. |
+| F32 | 2 | City Land Audit has records with a city agency in care and custody but a non-city owner. | 11 records (BPS 6, MOH 2, PMD 1, PWD 1, BPD 1). Possibly leased. | Dropped, because the owner is not the city. Rule in PROJECT_RULES.md. |
 | F33 | 2 | The open space layer includes water. | 32 hexagons would have an open space share above 1 of their land. | Capped at 1. Context only. Kept separate from city land. |
 | F34 | 2 | Small neighborhoods almost disappear at the hexagon scale. | Chinatown is a separate area in the boundary file but is the largest overlap for only 2 hexagons. Leather District is never the largest overlap. | Reported. See the Step 3 Chinatown check (F41). |
 

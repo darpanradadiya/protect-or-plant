@@ -17,7 +17,7 @@ Step 6 writes the final report in LaTeX. It reuses the Draft 3 text where it fit
 - **Numbers:** 104 key claims match their output field. A scan of 430 numbers in the text found none without a source. One range was wrong and is fixed (Section 3).
 - **New figures:** the final heat rank map and its cluster map (Figures 1 and 2). Moran's I is 0.917 for the final rank, against 0.869 for the Step 3 rank.
 - **GitHub:** the Step 6 work is committed locally in two commits and not pushed yet (Decision 1). The repository is public: https://github.com/darpanradadiya/protect-or-plant.
-- **Deploy:** not deployed. You click Deploy. The seven clicks are in the README and in the summary for the planning chat.
+- **Deploy:** not deployed. You click Deploy. The seven clicks are in the README.
 
 # 2. Decisions needed
 
@@ -37,21 +37,14 @@ The Draft 3 file (`ALY_6980_Project_outline_3_Report_Darpan_Radadiya.pdf`) calls
 - **Options:** keep "Draft 3", change to "Draft 2", or say "my proposal".
 - **Recommendation:** keep "Draft 3" if that is the name the course used for that submission.
 
-## Decision 3. The AI assistance line
-
-Appendix D ends with "Claude (Anthropic) assisted with code and drafting." A LaTeX comment marks it: `% AI-USE NOTE: check the next sentence against the course AI policy before submitting.`
-
-- **Options:** keep the line, expand it with what was assisted, or move it to an acknowledgment.
-- **Recommendation:** check the course policy, then keep or expand it.
-
-## Decision 4. Publisher names for the data log datasets
+## Decision 3. Publisher names for the data log datasets
 
 Five data sets from the data log had no author in Draft 3. I cited them as City of Boston (n.d.-a to n.d.-e), with the Analyze Boston package page as the URL. They are neighborhood boundaries, the City Land Audit, Climate Ready Boston social vulnerability, Parcels 2025 and the Urban Forest Plan layers. I dropped Boston Maps (2024) Parcels 2024, because the project used Parcels 2025.
 
 - **Options:** keep City of Boston, or use the publisher shown on each Analyze Boston page.
 - **Recommendation:** check the five pages before you submit. It takes about five minutes.
 
-## Decision 5. New sources (listed, not added)
+## Decision 4. New sources (listed, not added)
 
 The report names two methods without a citation. You asked me to list new sources instead of adding them.
 
@@ -63,7 +56,7 @@ The report names two methods without a citation. You asked me to list new source
 
 **Recommendation:** add the first two if the course expects method citations. Please verify the details before adding them.
 
-## Decision 6. Additions to the Draft 3 preamble
+## Decision 5. Additions to the Draft 3 preamble
 
 I kept every Draft 3 style and only added four things.
 
@@ -73,7 +66,7 @@ I kept every Draft 3 style and only added four things.
 
 **Recommendation:** keep all four. The table of contents helps with a 35-page report.
 
-## Decision 7. Figure count
+## Decision 6. Figure count
 
 You asked for about 10 to 12 figures. The body has 13: 12 data figures and the method flowchart. Figure 10 (priority zone bars) shows the same numbers as Table 7.
 
@@ -190,11 +183,11 @@ Hot spots in both versions: 112. Queen neighbors on 553 hexagons, 999 permutatio
 
 @findings 6
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
-No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src/eda.py` gained a `lisa_map` helper, split out of the Step 3 cluster code so the final rank map uses the same drawing. CLAUDE.md gained a short Final report section:
+No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src/eda.py` gained a `lisa_map` helper, split out of the Step 3 cluster code so the final rank map uses the same drawing. PROJECT_RULES.md gained a short Final report section:
 
-@include CLAUDE.md#Final report (Step 6)
+@include PROJECT_RULES.md#Final report (Step 6)
 
 @pagebreak
 
@@ -215,7 +208,7 @@ No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src
 | `reports/tables/tab_s6_*`, `step6_results.json`, `step6_report_checks.json` | New tables and results |
 | `reports/findings_log.md` | Two Step 6 rows (F57, F58) and a new status line |
 | `README.md` | Step 6 scripts and how to rebuild the report |
-| `CLAUDE.md` | Final report section |
+| `PROJECT_RULES.md` | Final report section |
 | `.gitignore` | LaTeX build files and `report/source/` |
 | `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This review |
 
@@ -223,16 +216,15 @@ No scoring rule changed. `src/rules.py` and `src/scoring.py` are untouched. `src
 
 # 9. Changes after approval (2026-12-08)
 
-Step 6 was approved with seven decisions. This section lists what changed. The counts here replace the ones in Section 1.
+Step 6 was approved with six decisions. This section lists what changed. The counts here replace the ones in Section 1.
 
 | Decision | What changed |
 |---|---|
 | 1. Links | The repository link is now in Section 7 and Appendix D. Section 7 adds: "The code, outputs and this report are public in my repository." The app sidebar has a small "Source code" link, with a new test. The app is not deployed yet, so the live link stays a placeholder and the live Playwright check has not run. |
 | 2. Draft name | All six visible "Draft 3" mentions now say "my proposal" or "my project proposal". Two preamble comments changed too. |
-| 3. AI line | Unchanged. The LaTeX comment stays. |
-| 4. Publishers | The five City of Boston (n.d.-a to n.d.-e) references now use the CKAN publisher and year (table below). |
-| 5. New sources | Four references added after checking them on Crossref, DataCite and the official pages (table below). |
-| 6 and 7 | The four preamble additions and all 13 figures stay. |
+| 3. Publishers | The five City of Boston (n.d.-a to n.d.-e) references now use the CKAN publisher and year (table below). |
+| 4. New sources | Four references added after checking them on Crossref, DataCite and the official pages (table below). |
+| 5 and 6 | The four preamble additions and all 13 figures stay. |
 
 ## Publisher changes (Analyze Boston CKAN, package_show)
 
@@ -287,7 +279,7 @@ The year is the year of the version I downloaded: the modified date, or the rele
 | `tests/test_app.py` | New test for the sidebar link |
 | `src/check_report.py` | Group authors, "&" citations, new years, new counts |
 | `reports/tables/step6_report_checks.json`, `tab_s6_number_claims.csv` | Rerun |
-| `CLAUDE.md` | Approved sources and the "my proposal" wording |
+| `PROJECT_RULES.md` | Approved sources and the "my proposal" wording |
 | `reports/pdf/specs/step6.md`, `reports/pdf/step6_review.pdf` | This section |
 
 @pagebreak

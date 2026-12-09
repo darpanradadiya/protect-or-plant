@@ -75,14 +75,15 @@ RAW_FILES = [
 ]
 RAW_GLOBS = ["landsat/*.tif"]
 DOCS = ["data/DATA_LOG.csv", "reports/findings_log.md", "reports/hex_master_dictionary.md", "reports/field_map.md"]
-REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10", "step11"]  # no Step 7 review PDF exists
+REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10", "step11", "step12"]  # no Step 7 review PDF exists
 NAME_LIGHT = NAME + "_NoRawData"
 # HOW_TO_RUN.md lines that change in the light package: (full package text, light package text).
 LIGHT_HOW = [
     ("| `code/` | The whole project: code, tests, report source, processed data and the raw files the pipeline reads "
-     "({raw_mb} MB). |",
+     "({raw_mb} MB). `code/PROJECT_RULES.md` lists every rule we followed. |",
      "| `code/` | The whole project: code, tests, report source and processed data. The raw data is left out to keep "
-     "this zip small: the download scripts rebuild it (section 3). |"),
+     "this zip small: the download scripts rebuild it (section 3). `code/PROJECT_RULES.md` lists every rule we "
+     "followed. |"),
     ("The raw files are in `code/data/raw`, so you can skip the download scripts. The two canopy zips there are slim "
      "copies. They hold only the five files the pipeline reads, under the same names. The full city zips are 1.3 GB. "
      "To fetch every raw file again, run `src/download_boston.py` and `src/download_landsat.py` first (internet "
@@ -97,7 +98,7 @@ LIGHT_HOW = [
      "- This package was built from commit {commit} on {date}. This is the lighter copy, without raw data."),
 ]
 
-EXCLUDE = ["presentation", "reports/pdf/*.pdf"]
+EXCLUDE = ["presentation", "reports/pdf/*.pdf", ".gitignore", ".gitattributes", ".github", "*.gitkeep"]  # no git metadata
 
 
 def git(*args: str) -> str:
@@ -121,7 +122,7 @@ def export_code(dest: Path) -> None:
 
 def copy_untracked_data(code: Path) -> None:
     for sub in ["data/interim", "data/processed"]:
-        shutil.copytree(ROOT / sub, code / sub, dirs_exist_ok=True)
+        shutil.copytree(ROOT / sub, code / sub, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".gitkeep", ".DS_Store"))
     for rel in RAW_FILES + [str(p.relative_to(RAW)) for g in RAW_GLOBS for p in sorted(RAW.glob(g))]:
         dst = code / "data" / "raw" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)

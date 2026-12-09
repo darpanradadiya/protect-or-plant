@@ -129,6 +129,28 @@ def inline(text: str) -> str:
 
 
 # ---------------------------------------------------------------- building blocks
+
+def renamed_since(paths: list[str]) -> dict[str, str]:
+    """Paths the repo now ignores, mapped to the name git sees them renamed to.
+
+    A file that was later kept under a new tracked name shows under that name.
+    """
+    def run(*a: str) -> subprocess.CompletedProcess:
+        return subprocess.run(["git", "-C", str(ROOT), *a], capture_output=True, text=True)
+
+    ignored = run("check-ignore", "--no-index", *paths).stdout.split() if paths else []
+    out = {}
+    for f in ignored:
+        last = run("log", "-1", "--format=%H", "--", f).stdout.strip()
+        if not last:
+            continue
+        base = last if run("cat-file", "-e", f"{last}:{f}").returncode == 0 else f"{last}^"
+        for ln in run("diff", "--cached", "-M", "--name-status", "--diff-filter=R", base).stdout.splitlines():
+            parts = ln.split("\t")
+            if len(parts) == 3 and parts[1] == f:
+                out[f] = parts[2]
+    return out
+
 class Builder:
     def __init__(self, spec: Path):
         register_fonts()
@@ -338,7 +360,8 @@ class Builder:
                                        capture_output=True, text=True).stdout.splitlines()
             items += [("added", f) for f in untracked]
         out_pdf = self.meta.get("output", "")
-        items = sorted({(s, f) for s, f in items if f != out_pdf}, key=lambda x: x[1])
+        new_name = renamed_since([f for _, f in items])
+        items = sorted({(s, new_name.get(f, f)) for s, f in items if f != out_pdf}, key=lambda x: x[1])
         if not items:
             self.story.append(Paragraph("No files changed.", self.S["body"]))
             return

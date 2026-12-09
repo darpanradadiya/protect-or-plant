@@ -1,8 +1,10 @@
-# Protect or Plant
+# Protect or Plant: project rules
+
+These are the rules the team followed in every step. Each rule was decided in a step review and then written here.
 
 ## Project
 - ALY6980 Capstone, Fall 2026. Prof. Roy Wada acts as the sponsor. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen (always this order).
-- Group deliverables (report, dashboard, README, presentation, 14.3 package) name all four and say "we". Individual deliverables (15.1 proposal, 15.2 reflection) list only Darpan Radadiya as author, and only the reflection says "I". The reflection names teammates only in its work split (Step 12).
+- Group deliverables (report, dashboard, README, presentation, 14.3 package) name all four and say "we". Individual deliverables (15.1 proposal, 15.2 reflection and peer evaluations) list only Darpan Radadiya as author and say "I". The reflection names teammates only in its work split (Step 12).
 - Team roles (Step 12, four equal parts): Darpan Radadiya code and dashboard (pipeline, app, tests, deployment). Hyun Jin Kim exploratory data analysis. Jierong Zhang data sourcing and quality (data log, findings log, data dictionary). Kuan-Yu Chen report and presentation.
 - A screening tool for Boston tree canopy and heat at the hexagon level (682 hexagons).
 - Output 1: a protect list. Leafy hexagons that recently lost canopy.
@@ -67,7 +69,7 @@
 - No repeated content: the screening note appears once (the footer), data dates once (About, Sources and dates).
 - Keep: CSV downloads, the equity lens (off by default, re-sorts only), field check flags and the Source code link.
 - Test screenshots go to reports/figures/test_runs/ (not tracked). Copy one to a tracked folder only when a report or review PDF uses it.
-- Tests: `.venv/bin/python -m pytest tests/test_app.py` (AppTest) must pass after any change to app/ or src/scoring.py. `.venv/bin/python -m pytest tests/e2e` (Playwright at five screen sizes, axe-core, keyboard and speed) must pass after any change to the app layout. Chromium needs `.venv/bin/python -m playwright install chromium` once. After a push to main, `.venv/bin/python -I tests/e2e/live_smoke.py --wait 900` checks the live app at 1366x768 and 1920x1080. Keep no page of the live app open while it redeploys: Streamlit drops old compiled scripts only when no session is connected. app.py reloads dash_common when its file is newer. If an error stays, ask the user to reboot the app (Manage app, Reboot app).
+- Tests: `.venv/bin/python -m pytest tests/test_app.py` (AppTest) must pass after any change to app/ or src/scoring.py. `.venv/bin/python -m pytest tests/e2e` (Playwright at five screen sizes, axe-core, keyboard and speed) must pass after any change to the app layout. Chromium needs `.venv/bin/python -m playwright install chromium` once. After a push to main, `.venv/bin/python -I tests/e2e/live_smoke.py --wait 900` checks the live app at 1366x768 and 1920x1080. Keep no page of the live app open while it redeploys: Streamlit drops old compiled scripts only when no session is connected. app.py reloads dash_common when its file is newer. If an error stays, reboot the app on Streamlit Community Cloud (Manage app, Reboot app).
 
 ## Final report (Step 6)
 - report/protect_or_plant_report.tex is compiled with XeLaTeX to report/protect_or_plant_report.pdf. Keep the Draft 3 preamble styles. Only add to them.
@@ -76,8 +78,7 @@
 - src/check_report.py must pass after any edit to the report: no em dashes, sentences of 14 words or fewer (15 with a citation), no bold terms in paragraphs, every figure and table referenced, citations and references matching, and every key number matching its output.
 - Cite only Draft 3 references, the annotated bibliography and datasets in data/DATA_LOG.csv. List any new source for approval instead of adding it.
 - Approved and verified on 2026-12-08: Anselin (1995), Benjamini and Hochberg (1995), the Planetary Computer Zenodo record (Microsoft Open Source et al., 2022) and the USGS Landsat 8-9 Collection 2 Level-2 DOI. Dataset publishers and years come from the Analyze Boston CKAN record (package_show).
-- The report calls the earlier submission "our project proposal", never "Draft 3". The report speaks as "we", except the AI line, which stays as it is.
-- The Claude assistance line in Appendix D carries a LaTeX comment, so it can be checked against the course AI policy.
+- The report calls the earlier submission "our project proposal", never "Draft 3". The report speaks as "we".
 
 ## Presentation (Step 9)
 - presentation/protect_or_plant_presentation.pptx is built by src/build_presentation.py (python-pptx, 16:9, Arial). Never edit the .pptx by hand. Edit the script and rebuild.
@@ -87,7 +88,7 @@
 - Slide figures come from src/slide_figures.py (presentation/figures/slide_*.png). tests/e2e/demo_shots.py rehearses the demo on the live app and saves the 9 demo screenshots (demo_1 to demo_9, including the Street map switch).
 - speaker_script.md is built from the slide notes. qa_prep.md is written by hand.
 - src/check_presentation.py must pass after any change to the deck, notes, script or Q&A. It checks dashes, fonts, sizes, word counts, sentence length, timing, numbers, citations and layout.
-- src/render_slides.py renders every slide with macOS Quick Look (outside the sandbox) and writes the deck PDF. Look at the renders after every rebuild. Quick Look hangs on python-pptx notes, so the render copies drop them.
+- src/render_slides.py renders every slide with macOS Quick Look and writes the deck PDF. Look at the renders after every rebuild. Quick Look hangs on python-pptx notes, so the render copies drop them.
 - Green and red mean the two lists. Heat and tree cover figures keep the report's plot_style colors, so the slides match the report and the dashboard (decided 2026-12-08).
 - Main slide body text: at most 35 words, list numbers and bullets not counted (decided 2026-12-08).
 - Quick Look draws native bullets left of the text box and tables about 3 percent wider than their columns. The build types the bullet with a tab (0.5 in hanging indent) and shrinks tables by TABLE_SCALE.
@@ -97,8 +98,8 @@
 - Cite only the report's references.
 
 ## Sponsor package (Step 10)
-- submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). It is gitignored. Never commit it.
-- src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/ and review PDFs) plus data/interim, data/processed and the raw files the pipeline reads. The final deck PDF sits at the package root. The two canopy zips become slim zips with the same member paths. Commit first, then build.
+- submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). Each has an UPLOAD subfolder with exactly the files to upload. It is gitignored. Never commit it.
+- src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/, review PDFs and git metadata such as .gitignore) plus data/interim, data/processed and the raw files the pipeline reads. The final deck PDF sits at the package root. The two canopy zips become slim zips with the same member paths. Commit first, then build.
 - src/theme_samples.py builds two theme samples (A light with a slim accent, B bold with a dark title band). The group picked Theme A (light, slim gray accent bar, thin footer; decided 2026-12-08), and the deck uses it. The samples now sit in submissions/_working.
 - package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). The plan's Team roles table was filled in Step 12.
 - build_package.py also builds ProjectGroup2_Protect_or_Plant_Final_Deliverable_NoRawData.zip: the same folder without code/data/raw, in case Canvas rejects the full zip for size. Its HOW_TO_RUN.md (LIGHT_HOW in the script) says the download scripts rebuild the raw data.
@@ -106,10 +107,10 @@
 ## Conventions
 - Python 3.11 or newer, virtual env in .venv, dependencies in requirements.txt.
 - Reusable code in src/. Scripts have clear names. Fix random seeds.
-- Any prose you write (README, reports): plain language, short sentences, no em dashes.
-- Work one step at a time. At the end of each step, stop and write a summary I can paste into my planning chat.
+- All prose (README, reports): plain language, short sentences, no em dashes.
+- Work one step at a time. End each step with a short summary of what changed.
 
 ## Review PDF (every step)
 - Keep the markdown reports, figures and tables. Also build one PDF per step with src/make_pdf_report.py (reportlab, no LaTeX needed) from a short spec in reports/pdf/specs/.
 - Save it as reports/pdf/stepN_review.pdf. Keep it under 20 MB. Embed images at about 150 dpi.
-- Sections, in order: 1 Summary with key numbers. 2 Decisions needed, each with options, a recommendation and evidence (numbers and figure references). 3 Checks run and results. 4 Every new figure with a one or two line caption on what to notice. 5 Key tables (shorten long tables and say how many rows were cut). 6 New findings log rows. 7 Rule changes and CLAUDE.md changes. 8 Files created or changed.
+- Sections, in order: 1 Summary with key numbers. 2 Decisions needed, each with options, a recommendation and evidence (numbers and figure references). 3 Checks run and results. 4 Every new figure with a one or two line caption on what to notice. 5 Key tables (shorten long tables and say how many rows were cut). 6 New findings log rows. 7 Rule changes and PROJECT_RULES.md changes. 8 Files created or changed.

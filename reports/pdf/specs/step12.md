@@ -10,7 +10,7 @@ Step 12 fills the reflection placeholders and the team roles, and adds a lighter
 - **15.2 reflection.** The four placeholders now hold Darpan's own text, inserted as written (Table 1). Six edits smoothed seven nearby sentences, so they match the new work split (Table 2). **The reflection has 974 words of text, or 994 with the title and headings.** No placeholder remains. Every sentence has 14 words or fewer, and there are no em dashes. The Word and PDF copies were rebuilt.
 - **14.3 team roles.** The project plan's Team roles table is filled in, one equal part per member (Figure 1). The plan PDF was rebuilt, and so was the package.
 - **Two zips.** The full zip is **168.6 MB**. The new backup without raw data is **99.6 MB** (Table 3). Its guide says the two download scripts rebuild the raw data.
-- **Ship.** One commit with the plan, the package builder and CLAUDE.md, then this review. Nothing in `submissions/` is tracked. No app change, so no live check.
+- **Ship.** One commit with the plan, the package builder and PROJECT_RULES.md, then this review. Nothing in `submissions/` is tracked. No app change, so no live check.
 
 # 2. Decisions needed
 
@@ -97,12 +97,12 @@ Both come from commit 38e7e13. The full zip grew by 2.5 MB since Step 11, becaus
 
 None. Step 12 changed text and packaging only.
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
 - No scoring rule changed.
-- CLAUDE.md, Project: individual deliverables list only Darpan Radadiya as author. The reflection names teammates only in its work split. A new line records the four team roles.
-- CLAUDE.md, Sponsor package: the plan's Team roles table is filled in. `build_package.py` also builds the no-raw-data zip, and its guide text lives in `LIGHT_HOW` in the script.
+- PROJECT_RULES.md, Project: individual deliverables list only Darpan Radadiya as author. The reflection names teammates only in its work split. A new line records the four team roles.
+- PROJECT_RULES.md, Sponsor package: the plan's Team roles table is filled in. `build_package.py` also builds the no-raw-data zip, and its guide text lives in `LIGHT_HOW` in the script.
 
 # 8. Files created or changed
 
-@files 63ab374
+@files 63ab374 4a8a85b

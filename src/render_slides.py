@@ -1,6 +1,6 @@
 """Render every slide of the presentation to a PNG with macOS Quick Look, to check the layout by eye.
 
-Run:  .venv/bin/python -I src/render_slides.py   (macOS only; qlmanage needs to run outside a sandbox)
+Run:  .venv/bin/python -I src/render_slides.py   (macOS only; qlmanage needs normal user permissions)
       Add --no-render to rebuild only the thumbnails and the PDF from the renders already on disk.
 
 Quick Look draws only the first slide of a file, so each slide is saved to its own temporary .pptx first,

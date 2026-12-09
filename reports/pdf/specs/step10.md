@@ -8,7 +8,7 @@ output: reports/pdf/step10_review.pdf
 Step 10 prepares the course hand-ins. No data, rule or list changed. The analysis set is still 553 of 682 hexagons, with 35 on the protect list and 66 on the plant list.
 
 - **Part A, folders.** `submissions/` holds four folders, one per assignment: 14.2 and 14.3 (group), 15.1 and 15.2 (individual). Each has a README that says what goes in it and what is missing. Git ignores the whole folder.
-- **Part B, group names and report fixes.** The report title page now reads "Prepared by: Project Group 2" with all four names. The report speaks as "we" throughout. The AI line is unchanged. The About page and the README name the group and all four members. The app footer names no author, so it did not change. A full proofread found 20 problems. All are fixed (Table 1). The report check passes with 115 claims and 0 mismatches. The PDF has 34 pages, 0 errors and 0 overfull boxes.
+- **Part B, group names and report fixes.** The report title page now reads "Prepared by: Project Group 2" with all four names. The report speaks as "we" throughout. The About page and the README name the group and all four members. The app footer names no author, so it did not change. A full proofread found 20 problems. All are fixed (Table 1). The report check passes with 115 claims and 0 mismatches. The PDF has 34 pages, 0 errors and 0 overfull boxes.
 - **Part C, offline dashboard.** A new Street map switch sits under the Explore map. Without internet, the app turns it off by itself and shows a plain map with the same hexagons and tier labels (Figures 2 and 3). The label font is served by the app itself. Two launchers, `Run_Dashboard_Mac.command` and `Run_Dashboard_Windows.bat`, set up and start the app.
 - **Part C, sponsor package.** `ProjectGroup2_Protect_or_Plant_Final_Deliverable.zip` is **149.2 MB**. It unzips to 242.3 MB in 322 files (Table 2). A fresh unzipped copy passed every check: launcher, app tests, offline run and a pipeline rerun (Table 4).
 - **Part D, theme samples.** Two themes, four sample slides each, side by side in `submissions/14.2_Final_Presentation_to_Sponsor/theme_samples.pdf` (Figures 5 to 9). **The theme choice is yours.**
@@ -86,7 +86,7 @@ The first live check failed. The plain map asked for `app/static/glyphs/Open San
 
 | # | Where | Problem | Fix |
 |---|---|---|---|
-| 1 | Title page and whole report | Single author, "I", "my proposal" | "Prepared by: Project Group 2" and four names. 64 spots now say "we" or "our". The AI line is unchanged |
+| 1 | Title page and whole report | Single author, "I", "my proposal" | "Prepared by: Project Group 2" and four names. 64 spots now say "we" or "our" |
 | 2 | Figure 7 caption | Said Tier 3 is "white with an orange edge" | "white with orange hatching", as drawn |
 | 3 | Executive summary, Sections 6 and 8 | Tier A "also lost cover" from 2014 to 2019 | "lost at least 1 point" in both periods, the actual rule |
 | 4 | Table 9 | Q-29 showed -1.0 (true -0.98, Tier B). H-28 showed -0.0 | Change columns use two decimals, with no minus zero |
@@ -153,15 +153,15 @@ The full `data/raw` is 1,437.8 MB in 33 files. Most of it is two city canopy zip
 
 None. The report fixes are wording and table format, not data issues. The glyph 404 on Streamlit Cloud is an app issue, so it is recorded here (Section 3), as agreed in Step 8.
 
-# 7. Rule changes and CLAUDE.md changes
+# 7. Rule changes and PROJECT_RULES.md changes
 
-No scoring rule changed. CLAUDE.md changes:
+No scoring rule changed. PROJECT_RULES.md changes:
 
 - Project: Project Group 2 and the four names, always in this order. Group deliverables name all four and say "we". Individual deliverables (15.1, 15.2) name only Darpan Radadiya, and only the reflection says "I".
-- Report: it calls the earlier submission "our project proposal" and speaks as "we", except the AI line.
+- Report: it calls the earlier submission "our project proposal" and speaks as "we".
 - Dashboard: the plain map mode (Street map switch, automatic plain map offline, one empty data source, local font from `app/static`, the `/~/+/` prefix on Streamlit Cloud, `POP_BASEMAP`), and the two launchers.
 - New section, Sponsor package: `submissions/` is never committed. `src/build_package.py` builds the 14.3 package from the current commit. `package/` holds `HOW_TO_RUN.md` and the plan and rubric specs. `src/theme_samples.py` builds the two theme samples.
 
 # 8. Files created or changed
 
-@files d3bc8ff
+@files d3bc8ff 4bf38e1

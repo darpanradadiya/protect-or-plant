@@ -7,7 +7,7 @@ Quick Look draws only the first slide of a file, so each slide is saved to its o
 without its speaker notes (Quick Look hangs on notes written by python-pptx).
 Quick Look uses Apple's own Office renderer, not PowerPoint, so small differences are possible.
 Writes presentation/renders/slide_NN.png (not tracked; rebuild any time) and a contact sheet, contact.png.
-Slide thumbnails for the review PDF go to reports/figures/step9/slides_NN_MM.png, six slides to a sheet.
+Slide thumbnails for the review PDF go to reports/figures/step11/slides_NN_MM.png, six slides to a sheet.
 It also writes presentation/protect_or_plant_presentation.pdf, one slide per page at 150 dpi, for anyone who
 cannot open the .pptx. The PDF has no speaker notes: those are in presentation/speaker_script.md.
 """
@@ -30,7 +30,7 @@ from pptx import Presentation  # noqa: E402
 DECK = ROOT / "presentation" / "protect_or_plant_presentation.pptx"
 OUT = ROOT / "presentation" / "renders"
 PDF = ROOT / "presentation" / "protect_or_plant_presentation.pdf"
-THUMBS = ROOT / "reports" / "figures" / "step9"
+THUMBS = ROOT / "reports" / "figures" / "step11"
 WIDTH = 2000  # pixels; 150 dpi on a 13.33 inch slide
 
 
@@ -109,7 +109,7 @@ def pdf(paths: list[Path]) -> Path:
     ims = [Image.open(p).convert("RGB") for p in paths]
     dpi = ims[0].size[0] / 13.333
     ims[0].save(PDF, "PDF", resolution=dpi, save_all=True, append_images=ims[1:], quality=90,
-                title="Protect or Plant presentation", author="Darpan Radadiya")
+                title="Protect or Plant presentation", author="Project Group 2")
     return PDF
 
 

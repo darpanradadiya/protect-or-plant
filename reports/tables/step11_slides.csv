@@ -1,0 +1,43 @@
+slide,kind,title,body_words,source
+1,title,Protect or Plant,31,
+2,agenda,"Four parts, about 5 minutes each, ending with a live demo",32,
+3,part,The question,29,
+4,main,"Boston is getting hotter, and the heat is uneven",31,Sources: City of Boston (2022). Tree cooling: Alonzo et al. (2021).
+5,main,"Two jobs: protect trees, and plant where cover is thin",32,Source: City of Boston Parks and Recreation (2026a).
+6,main,Each audience finds its answer on one dashboard page,28,"Personas: Roux Institute (n.d.), Analytical LEAP framework."
+7,main,553 of 682 hexagons had data good enough to screen,31,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019); Earth Resources Observation and Science Center (2020); Boston Maps (2017)."
+8,part,Data and method,28,
+9,main,We checked the data before trusting it,31,"Source: project findings log, 59 issues, each with evidence and a fix."
+10,main,Six steps turn open city data into two short lists,35,Source: project code (src folder) and outputs. All cutoffs live in src/rules.py.
+11,main,Tree cover and heat mirror each other across Boston,7,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+12,main,Heat clusters around the harbor,20,"Data: Museum of Science, Boston (2019). Methods: Anselin (1995); Benjamini and Hochberg (1995)."
+13,main,Lower income areas have less shade and more heat,18,"Data: Boston Maps (2017); U.S. Census Bureau (n.d.); City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+14,part,Results,27,
+15,main,Two plain rules decide each list,35,"Source: project rules file, src/rules.py. Cutoffs are percentiles of the 553 hexagons."
+16,main,"Protect 35 places in the leafy south, plant 66 by the harbor",35,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+17,main,47 of 66 plant hexagons are still hot from space,34,"Data: Earth Resources Observation and Science Center (2020), read through Microsoft Open Source et al. (2022)."
+18,main,The plant list holds up; the protect list is less stable,29,"Source: project sensitivity test, 10 scenarios, one rule changed at a time."
+19,main,The tool agrees with priority zones and adds 40 new places,28,Data: City of Boston Department of Innovation and Technology (2025); Boston Maps (2017). Context: Hoffman et al. (2020).
+20,part,Demo and advice,26,
+21,main,"Live demo: where to look first, and why",2,
+22,main,Six limits shape how planners should read the lists,32,Block scale: Ziter et al. (2019).
+23,main,Start site visits where the flags are strongest,34,"Source: project lists, satellite check and priority zone comparison."
+24,main,Thank you. Questions?,6,
+25,divider,Backup,10,
+26,backup,All ten top plant hexagons are Tier 1 and core,80,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+27,backup,All ten top protect hexagons are Tier A,75,Data: City of Boston Parks and Recreation (2026b).
+28,backup,Most plant hexagons are still hot in the satellite data,0,"Data: Earth Resources Observation and Science Center (2020); Museum of Science, Boston (2019)."
+29,backup,Key data issues and how we handled them,88,"Source: project findings log, 59 issues."
+30,backup,Every rank is a share of the 553 screened hexagons,42,
+31,backup,Moran's I asks whether neighbors are alike,46,Methods: Anselin (1995); Benjamini and Hochberg (1995).
+32,backup,Explore opens on both lists and the plant list,0,
+33,backup,The Heat layer shows the hottest places by the harbor,0,
+34,backup,The tree cover change layer shows where trees were lost,0,
+35,backup,"With Street map off, the plain map works with no internet",0,
+36,backup,A list row click outlines the hexagon and shows its reason,0,
+37,backup,The Protect list tab ranks Tier A first,0,
+38,backup,The Selected hexagon card shows each rule with a yes or no,0,
+39,backup,Raising the hot cutoff to 85 percent drops 13 plant hexagons,0,
+40,backup,"About explains the rules, sources, data issues and limits",0,
+41,backup,References (1 of 2),143,
+42,backup,References (2 of 2),142,

@@ -3,13 +3,14 @@
 Run:  .venv/bin/python -I tests/e2e/demo_shots.py [--url URL]
 Not collected by pytest. Needs internet access for the live app (the default URL).
 
-It follows the demo script in presentation/speaker_script.md (slide 16), with the same clicks, at 1366x768:
+It follows the demo script in presentation/speaker_script.md (slide 21), with the same clicks, at 1366x768:
 1. Explore, as it opens: the top line and the four numbers.
 2. Map layer Heat, then Tree cover change, then back to Lists.
-3. Plant list tab: click the X-13 row. The map outlines it and its reason shows under the list.
-4. Protect list tab (for the backup slides), then a click on P-28 on the map: the Selected hexagon card.
-5. Rules lab: hot cutoff to 85 percent. Hexagons are dropped. Then Reset.
-6. About.
+3. The Street map switch off: the plain map (what the app shows with no internet). Then back on.
+4. Plant list tab: click the X-13 row. The map outlines it and its reason shows under the list.
+5. Protect list tab (for the backup slides), then a click on P-28 on the map: the Selected hexagon card.
+6. Rules lab: hot cutoff to 85 percent. Hexagons are dropped. Then Reset.
+7. About.
 Each step checks that the app did what the script says. Screenshots go to presentation/figures/demo_*.png
 (the slides use them as backups if the live app is slow). Results go to reports/tables/step9_demo.json.
 """
@@ -29,7 +30,7 @@ if str(ROOT) not in sys.path:
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 from tests.e2e.helpers import TABLES, active_tab, centroid, metric, project, settle, traces, wait_for  # noqa: E402
-from tests.e2e.live_smoke import URL, app_frame, look  # noqa: E402
+from tests.e2e.live_smoke import URL, app_frame, look, map_style  # noqa: E402
 
 OUT = ROOT / "presentation" / "figures"
 SIZE = (1366, 768)
@@ -85,7 +86,20 @@ def main() -> int:
             shot(name, f"layer {layer}")
         press(".st-key-layer", "Lists")
 
-        # 3. Plant list: click the X-13 row (the first row)
+        # 3. Street map off: the plain map. Then back on.
+        switch = f.locator(".st-key-street_map [data-testid='stCheckbox'] label").first
+        assert map_style(f) == "street", map_style(f)
+        switch.click()
+        settle(f, timeout=120)
+        wait_for(f, lambda fr: map_style(fr) == "plain")
+        time.sleep(2)  # let the plain style draw its labels
+        shot("4_plain_map", "Street map off: plain map")
+        switch.click()
+        settle(f, timeout=120)
+        wait_for(f, lambda fr: map_style(fr) == "street")
+        log["steps"]["4b_street_on"] = "Street map back on"
+
+        # 4. Plant list: click the X-13 row (the first row)
         assert active_tab(f) == "Plant list"
         grid = f.locator(".st-key-plant_table [data-testid='stDataFrame']").bounding_box()
         first = f.locator(".st-key-plant_table [data-testid='glide-cell-1-0']").text_content()
@@ -96,20 +110,20 @@ def main() -> int:
         assert [t["locations"] for t in traces(f) if t["name"] == "Selected"] == [["X-13"]]
         reason = f.locator(".st-key-plant_detail").inner_text()
         assert "X-13" in reason, reason
-        shot("4_x13_row", "X-13 row: outlined on the map, full reason under the list")
+        shot("5_x13_row", "X-13 row: outlined on the map, full reason under the list")
 
-        # 4. Protect list tab, then P-28 on the map
+        # 5. Protect list tab, then P-28 on the map
         f.locator(".st-key-pp_panel").get_by_role("tab", name="Protect list", exact=True).click()
         settle(f)
-        shot("5_protect_tab", "Protect list tab")
+        shot("6_protect_tab", "Protect list tab")
         x, y = project(f, centroid("P-28"))
         click(x, y)
         wait_for(f, lambda fr: active_tab(fr) == "Selected hexagon")
         card = f.locator(".st-key-pp_card").inner_text()
         assert "P-28" in card or "Protect A" in card, card[:200]
-        shot("6_p28_card", "P-28 card: " + " ".join(card.split())[:160])
+        shot("7_p28_card", "P-28 card: " + " ".join(card.split())[:160])
 
-        # 5. Rules lab: hot cutoff to 85, then Reset
+        # 6. Rules lab: hot cutoff to 85, then Reset
         f.get_by_test_id("stTopNavLink").filter(has_text="Rules lab").click()
         settle(f)
         slider = f.locator(".st-key-lab_heat").get_by_role("slider")
@@ -120,17 +134,17 @@ def main() -> int:
         settle(f)
         n85 = metric(f, "Plant list, hexagons")
         mid = f.locator(".st-key-lab_mid").inner_text()
-        shot("7_rules_85", f"hot cutoff 85: plant list {n85} hexagons")
+        shot("8_rules_85", f"hot cutoff 85: plant list {n85} hexagons")
         log["rules_85"] = {"plant_hexagons": n85, "panel": " ".join(mid.split())[:300]}
         f.get_by_role("button", name="Reset to the official cutoffs").click()
         settle(f)
         assert metric(f, "Plant list, hexagons") == "66"
-        log["steps"]["7b_reset"] = "Reset: plant list back to 66"
+        log["steps"]["8b_reset"] = "Reset: plant list back to 66"
 
-        # 6. About
+        # 7. About
         f.get_by_test_id("stTopNavLink").filter(has_text="About").click()
         settle(f)
-        shot("8_about", "About page")
+        shot("9_about", "About page")
         browser.close()
     log["result"] = "pass"
     TABLES.mkdir(parents=True, exist_ok=True)

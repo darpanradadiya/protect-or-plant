@@ -1,19 +1,21 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-08 16:27",
+ "checked": "2026-12-08 20:29",
  "size": "1366x768",
  "steps": {
   "1_explore": "four numbers: {'Hexagons screened': '553', 'Protect hexagons shown': '35', 'Plant hexagons shown': '66', 'People in shown hexagons': '89,021'}",
   "2_heat": "layer Heat",
   "3_change": "layer Tree cover change",
-  "4_x13_row": "X-13 row: outlined on the map, full reason under the list",
-  "5_protect_tab": "Protect list tab",
-  "6_p28_card": "P-28 card: Protect A: lost tree cover in both periods. 34% tree cover in 2019, lost 3.0 points (1.9 acres) by 2024, and also lost cover from 2014 to 2019. Core, kept in 3 ",
-  "7_rules_85": "hot cutoff 85: plant list 53 hexagons",
-  "7b_reset": "Reset: plant list back to 66",
-  "8_about": "About page"
+  "4_plain_map": "Street map off: plain map",
+  "4b_street_on": "Street map back on",
+  "5_x13_row": "X-13 row: outlined on the map, full reason under the list",
+  "6_protect_tab": "Protect list tab",
+  "7_p28_card": "P-28 card: Protect A: lost at least 1 point in both periods. 34% tree cover in 2019, lost 3.0 points (1.9 acres) by 2024, and also lost cover from 2014 to 2019. Core, kept",
+  "8_rules_85": "hot cutoff 85: plant list 53 hexagons",
+  "8b_reset": "Reset: plant list back to 66",
+  "9_about": "About page"
  },
- "load_s": 8.7,
+ "load_s": 8.8,
  "rules_85": {
   "plant_hexagons": "53",
   "panel": "Show changes for Plant list Protect list Kept on the plant list (53) Added (0) Dropped, white with a dark edge (13) Not screened \u00a9 OpenStreetMap contributors \u00a9 CARTO"

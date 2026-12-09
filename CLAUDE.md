@@ -80,20 +80,25 @@
 
 ## Presentation (Step 9)
 - presentation/protect_or_plant_presentation.pptx is built by src/build_presentation.py (python-pptx, 16:9, Arial). Never edit the .pptx by hand. Edit the script and rebuild.
-- 19 main slides, then a Backup divider and 15 backup slides. Planned time 18:00, with a 3-minute live demo on slide 16.
-- Slide figures come from src/slide_figures.py (presentation/figures/slide_*.png). tests/e2e/demo_shots.py rehearses the demo on the live app and saves the demo screenshots.
+- 20:00 in four parts of 5:00: The question, Data and method, Results, Demo and advice (Step 11). 24 main slides: title, agenda on slide 2, a Theme A divider before each part ("Part 2 of 4"), and a 3-minute live demo on slide 21. Then a Backup divider and 17 backup slides.
+- No presenter names on the dividers or in the script. Any member can present any part. Names appear only on the title slide.
+- Notes: about 130 words a minute, Darpan's voice with "we", sentences under 15 words. Notes start with "Target time: m:ss. Starts at m:ss." Actions sit in [brackets] on their own lines, and demo actions end with (N s), counted apart from speech. Each part ends with [Transition] and a "Next, Part N" sentence. Every slide must land within 15 percent of its target.
+- Slide figures come from src/slide_figures.py (presentation/figures/slide_*.png). tests/e2e/demo_shots.py rehearses the demo on the live app and saves the 9 demo screenshots (demo_1 to demo_9, including the Street map switch).
 - speaker_script.md is built from the slide notes. qa_prep.md is written by hand.
 - src/check_presentation.py must pass after any change to the deck, notes, script or Q&A. It checks dashes, fonts, sizes, word counts, sentence length, timing, numbers, citations and layout.
 - src/render_slides.py renders every slide with macOS Quick Look (outside the sandbox) and writes the deck PDF. Look at the renders after every rebuild. Quick Look hangs on python-pptx notes, so the render copies drop them.
 - Green and red mean the two lists. Heat and tree cover figures keep the report's plot_style colors, so the slides match the report and the dashboard (decided 2026-12-08).
-- Main slide body text: at most 35 words, list numbers not counted (decided 2026-12-08). Notes may run under the target time, since demo clicks and pauses fill the gap.
+- Main slide body text: at most 35 words, list numbers and bullets not counted (decided 2026-12-08).
+- Quick Look draws native bullets left of the text box and tables about 3 percent wider than their columns. The build types the bullet with a tab (0.5 in hanging indent) and shrinks tables by TABLE_SCALE.
+- src/render_slides.py also writes thumbnail sheets to reports/figures/step11 for the review PDF.
+- src/build_handouts.py 14.2 fills submissions/14.2_Final_Presentation_to_Sponsor (deck and PDF copies, speaker script docx and pdf, Q&A pdf, README). src/build_handouts.py 15.2 turns the reflection markdown into docx and pdf.
 - Present from the .pptx, so the notes show in presenter view. Page through it once in PowerPoint before class, since the renders come from Quick Look. Keep the PDF as a backup.
 - Cite only the report's references.
 
 ## Sponsor package (Step 10)
 - submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). It is gitignored. Never commit it.
-- src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/ and review PDFs) plus data/interim, data/processed and the raw files the pipeline reads. The two canopy zips become slim zips with the same member paths. Commit first, then build.
-- src/theme_samples.py builds two theme samples for the 14.2 deck (A light with a slim accent, B bold with a dark title band) into submissions/14.2_Final_Presentation_to_Sponsor/theme_samples.pptx and .pdf. The group picked Theme A (light, slim gray accent bar, thin footer; decided 2026-12-08). The deck will be rebuilt in Theme A, in four parts.
+- src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/ and review PDFs) plus data/interim, data/processed and the raw files the pipeline reads. The final deck PDF sits at the package root. The two canopy zips become slim zips with the same member paths. Commit first, then build.
+- src/theme_samples.py builds two theme samples (A light with a slim accent, B bold with a dark title band). The group picked Theme A (light, slim gray accent bar, thin footer; decided 2026-12-08), and the deck uses it. The samples now sit in submissions/_working.
 - package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). Team roles in the plan are for the group to fill in.
 
 ## Conventions

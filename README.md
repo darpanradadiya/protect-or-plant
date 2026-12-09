@@ -135,7 +135,7 @@ Then check the text, references and numbers:
 
 ## Presentation
 
-The final presentation is `presentation/protect_or_plant_presentation.pptx`: 19 main slides, a live demo and 15 backup slides, planned at 18 minutes. Speaker notes are in the deck and in `presentation/speaker_script.md`. Likely questions and answers are in `presentation/qa_prep.md`. `presentation/protect_or_plant_presentation.pdf` is the same deck as a PDF, without notes.
+The final presentation is `presentation/protect_or_plant_presentation.pptx`. It runs 20 minutes in four parts of about 5 minutes: The question, Data and method, Results, and Demo and advice. It has 24 main slides, with an agenda and a divider before each part, a 3-minute live demo on slide 21, and 17 backup slides. Any group member can present any part. Speaker notes are in the deck and in `presentation/speaker_script.md`, written for about 130 words a minute, with demo actions timed in brackets. Likely questions and answers are in `presentation/qa_prep.md`. `presentation/protect_or_plant_presentation.pdf` is the same deck as a PDF, without notes.
 
 Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild in this order:
 
@@ -159,11 +159,13 @@ Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild i
 .venv/bin/python -I src/render_slides.py
 ```
 
-`demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `check_presentation.py` checks words, font sizes, timing, numbers, citations and layout. `render_slides.py` draws every slide with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
+`demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `check_presentation.py` checks words, font sizes, timing by slide and by part, the agenda and dividers, numbers, citations and layout. `render_slides.py` draws every slide with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
+
+`src/build_handouts.py 14.2` fills the presentation hand-in folder in `submissions/` (not tracked): the deck, its PDF, the speaker script as Word and PDF, the Q&A as PDF, and a README.
 
 ## Sponsor package
 
-`src/build_package.py` builds the course hand-in package in `submissions/14.3_Final_Sponsor_Deliverable/` (not tracked). It holds the report, the code at the current commit, the data, the docs, a project plan, a rubric map and the two launchers. `package/HOW_TO_RUN.md` is its guide. Commit first, then run:
+`src/build_package.py` builds the course hand-in package in `submissions/14.3_Final_Sponsor_Deliverable/` (not tracked). It holds the report, the presentation PDF, the code at the current commit, the data, the docs, a project plan, a rubric map and the two launchers. `package/HOW_TO_RUN.md` is its guide. Commit first, then run:
 
 ```bash
 .venv/bin/python -I src/build_package.py

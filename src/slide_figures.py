@@ -6,15 +6,15 @@ and keep legends to a few large items. Saved at 200 dpi to presentation/figures/
 Run after build_lists.py and report_figures.py:  .venv/bin/python -I src/slide_figures.py
 
 Writes presentation/figures/:
-- slide_analysis_set.png   screened and left out hexagons (slide 5)
-- slide_canopy_map.png     tree cover 2024 (slide 8)
-- slide_heat_map.png       final heat rank (slide 8)
-- slide_lisa.png           local heat clusters of the final heat rank (slide 9)
-- slide_income.png         median tree cover and heat rank by low income group, bar version (slide 10)
-- slide_lists_map.png      the two lists by tier (slide 12)
-- slide_satellite.png      the satellite check of the plant list (slide 13)
-- slide_sensitivity.png    overlap with the baseline list, one rule changed at a time (slide 14)
-- slide_priority.png       plant list against all screened hexagons, priority layers (slide 15)
+- slide_analysis_set.png   screened and left out hexagons (slide 7)
+- slide_canopy_map.png     tree cover 2024 (slide 11)
+- slide_heat_map.png       final heat rank (slide 11)
+- slide_lisa.png           local heat clusters of the final heat rank (slide 12)
+- slide_income.png         median tree cover and heat rank by low income group, bar version (slide 13)
+- slide_lists_map.png      the two lists by tier (slide 16)
+- slide_satellite.png      the satellite check of the plant list (backup)
+- slide_sensitivity.png    overlap with the baseline list, one rule changed at a time (slide 18)
+- slide_priority.png       plant list against all screened hexagons, priority layers (slide 19)
 """
 
 from __future__ import annotations
@@ -185,7 +185,7 @@ def lists_map(m, nb, s) -> Path:
 def income_bars(s6: dict) -> Path:
     t = pd.DataFrame(s6["income"]["groups"])
     cut = s6["income"]["plant_heat_cutoff"]
-    labels = [f"{k}\n{r}" for k, r in zip(range(1, 6), t["low income share (%)"])]
+    labels = [f"Q{k}\n{r}" for k, r in zip(range(1, 6), t["low income share (%)"])]  # Q1 to Q5, as in the report
     fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.0))
     colors = [BAR_GRAY] * 4 + [ps.INK]
     for ax, col, ylab, fmt, top in [

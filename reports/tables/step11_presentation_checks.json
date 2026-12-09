@@ -1,0 +1,397 @@
+{
+ "slides": 42,
+ "main_slides": 24,
+ "backup_slides": 17,
+ "per_slide": [
+  {
+   "slide": 1,
+   "kind": "title",
+   "title": "Protect or Plant",
+   "body_words": 31,
+   "source": ""
+  },
+  {
+   "slide": 2,
+   "kind": "agenda",
+   "title": "Four parts, about 5 minutes each, ending with a live demo",
+   "body_words": 32,
+   "source": ""
+  },
+  {
+   "slide": 3,
+   "kind": "part",
+   "title": "The question",
+   "body_words": 29,
+   "source": ""
+  },
+  {
+   "slide": 4,
+   "kind": "main",
+   "title": "Boston is getting hotter, and the heat is uneven",
+   "body_words": 31,
+   "source": "Sources: City of Boston (2022). Tree cooling: Alonzo et al. (2021)."
+  },
+  {
+   "slide": 5,
+   "kind": "main",
+   "title": "Two jobs: protect trees, and plant where cover is thin",
+   "body_words": 32,
+   "source": "Source: City of Boston Parks and Recreation (2026a)."
+  },
+  {
+   "slide": 6,
+   "kind": "main",
+   "title": "Each audience finds its answer on one dashboard page",
+   "body_words": 28,
+   "source": "Personas: Roux Institute (n.d.), Analytical LEAP framework."
+  },
+  {
+   "slide": 7,
+   "kind": "main",
+   "title": "553 of 682 hexagons had data good enough to screen",
+   "body_words": 31,
+   "source": "Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019); Earth Resources Observation and Science Center (2020); Boston Maps (2017)."
+  },
+  {
+   "slide": 8,
+   "kind": "part",
+   "title": "Data and method",
+   "body_words": 28,
+   "source": ""
+  },
+  {
+   "slide": 9,
+   "kind": "main",
+   "title": "We checked the data before trusting it",
+   "body_words": 31,
+   "source": "Source: project findings log, 59 issues, each with evidence and a fix."
+  },
+  {
+   "slide": 10,
+   "kind": "main",
+   "title": "Six steps turn open city data into two short lists",
+   "body_words": 35,
+   "source": "Source: project code (src folder) and outputs. All cutoffs live in src/rules.py."
+  },
+  {
+   "slide": 11,
+   "kind": "main",
+   "title": "Tree cover and heat mirror each other across Boston",
+   "body_words": 7,
+   "source": "Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+  },
+  {
+   "slide": 12,
+   "kind": "main",
+   "title": "Heat clusters around the harbor",
+   "body_words": 20,
+   "source": "Data: Museum of Science, Boston (2019). Methods: Anselin (1995); Benjamini and Hochberg (1995)."
+  },
+  {
+   "slide": 13,
+   "kind": "main",
+   "title": "Lower income areas have less shade and more heat",
+   "body_words": 18,
+   "source": "Data: Boston Maps (2017); U.S. Census Bureau (n.d.); City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+  },
+  {
+   "slide": 14,
+   "kind": "part",
+   "title": "Results",
+   "body_words": 27,
+   "source": ""
+  },
+  {
+   "slide": 15,
+   "kind": "main",
+   "title": "Two plain rules decide each list",
+   "body_words": 35,
+   "source": "Source: project rules file, src/rules.py. Cutoffs are percentiles of the 553 hexagons."
+  },
+  {
+   "slide": 16,
+   "kind": "main",
+   "title": "Protect 35 places in the leafy south, plant 66 by the harbor",
+   "body_words": 35,
+   "source": "Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+  },
+  {
+   "slide": 17,
+   "kind": "main",
+   "title": "47 of 66 plant hexagons are still hot from space",
+   "body_words": 34,
+   "source": "Data: Earth Resources Observation and Science Center (2020), read through Microsoft Open Source et al. (2022)."
+  },
+  {
+   "slide": 18,
+   "kind": "main",
+   "title": "The plant list holds up; the protect list is less stable",
+   "body_words": 29,
+   "source": "Source: project sensitivity test, 10 scenarios, one rule changed at a time."
+  },
+  {
+   "slide": 19,
+   "kind": "main",
+   "title": "The tool agrees with priority zones and adds 40 new places",
+   "body_words": 28,
+   "source": "Data: City of Boston Department of Innovation and Technology (2025); Boston Maps (2017). Context: Hoffman et al. (2020)."
+  },
+  {
+   "slide": 20,
+   "kind": "part",
+   "title": "Demo and advice",
+   "body_words": 26,
+   "source": ""
+  },
+  {
+   "slide": 21,
+   "kind": "main",
+   "title": "Live demo: where to look first, and why",
+   "body_words": 2,
+   "source": ""
+  },
+  {
+   "slide": 22,
+   "kind": "main",
+   "title": "Six limits shape how planners should read the lists",
+   "body_words": 32,
+   "source": "Block scale: Ziter et al. (2019)."
+  },
+  {
+   "slide": 23,
+   "kind": "main",
+   "title": "Start site visits where the flags are strongest",
+   "body_words": 34,
+   "source": "Source: project lists, satellite check and priority zone comparison."
+  },
+  {
+   "slide": 24,
+   "kind": "main",
+   "title": "Thank you. Questions?",
+   "body_words": 6,
+   "source": ""
+  },
+  {
+   "slide": 25,
+   "kind": "divider",
+   "title": "Backup",
+   "body_words": 10,
+   "source": ""
+  },
+  {
+   "slide": 26,
+   "kind": "backup",
+   "title": "All ten top plant hexagons are Tier 1 and core",
+   "body_words": 80,
+   "source": "Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019)."
+  },
+  {
+   "slide": 27,
+   "kind": "backup",
+   "title": "All ten top protect hexagons are Tier A",
+   "body_words": 75,
+   "source": "Data: City of Boston Parks and Recreation (2026b)."
+  },
+  {
+   "slide": 28,
+   "kind": "backup",
+   "title": "Most plant hexagons are still hot in the satellite data",
+   "body_words": 0,
+   "source": "Data: Earth Resources Observation and Science Center (2020); Museum of Science, Boston (2019)."
+  },
+  {
+   "slide": 29,
+   "kind": "backup",
+   "title": "Key data issues and how we handled them",
+   "body_words": 88,
+   "source": "Source: project findings log, 59 issues."
+  },
+  {
+   "slide": 30,
+   "kind": "backup",
+   "title": "Every rank is a share of the 553 screened hexagons",
+   "body_words": 42,
+   "source": ""
+  },
+  {
+   "slide": 31,
+   "kind": "backup",
+   "title": "Moran's I asks whether neighbors are alike",
+   "body_words": 46,
+   "source": "Methods: Anselin (1995); Benjamini and Hochberg (1995)."
+  },
+  {
+   "slide": 32,
+   "kind": "backup",
+   "title": "Explore opens on both lists and the plant list",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 33,
+   "kind": "backup",
+   "title": "The Heat layer shows the hottest places by the harbor",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 34,
+   "kind": "backup",
+   "title": "The tree cover change layer shows where trees were lost",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 35,
+   "kind": "backup",
+   "title": "With Street map off, the plain map works with no internet",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 36,
+   "kind": "backup",
+   "title": "A list row click outlines the hexagon and shows its reason",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 37,
+   "kind": "backup",
+   "title": "The Protect list tab ranks Tier A first",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 38,
+   "kind": "backup",
+   "title": "The Selected hexagon card shows each rule with a yes or no",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 39,
+   "kind": "backup",
+   "title": "Raising the hot cutoff to 85 percent drops 13 plant hexagons",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 40,
+   "kind": "backup",
+   "title": "About explains the rules, sources, data issues and limits",
+   "body_words": 0,
+   "source": ""
+  },
+  {
+   "slide": 41,
+   "kind": "backup",
+   "title": "References (1 of 2)",
+   "body_words": 143,
+   "source": ""
+  },
+  {
+   "slide": 42,
+   "kind": "backup",
+   "title": "References (2 of 2)",
+   "body_words": 142,
+   "source": ""
+  }
+ ],
+ "failures": [],
+ "parts": [
+  {
+   "part": 1,
+   "name": "The question",
+   "slides": "1 to 7",
+   "starts": "0:00",
+   "target_s": 300,
+   "spoken_words": 660,
+   "action_s": 0,
+   "estimated_s": 305
+  },
+  {
+   "part": 2,
+   "name": "Data and method",
+   "slides": "8 to 13",
+   "starts": "5:00",
+   "target_s": 300,
+   "spoken_words": 618,
+   "action_s": 0,
+   "estimated_s": 286
+  },
+  {
+   "part": 3,
+   "name": "Results",
+   "slides": "14 to 19",
+   "starts": "10:00",
+   "target_s": 300,
+   "spoken_words": 678,
+   "action_s": 0,
+   "estimated_s": 313
+  },
+  {
+   "part": 4,
+   "name": "Demo and advice",
+   "slides": "20 to 24",
+   "starts": "15:00",
+   "target_s": 300,
+   "spoken_words": 542,
+   "action_s": 44,
+   "estimated_s": 293
+  }
+ ],
+ "timing": {
+  "total_target_s": 1200,
+  "total_target": "20:00",
+  "demo_target_s": 180,
+  "estimated_s": 1197,
+  "spoken_words": 2498,
+  "action_s": 44,
+  "wpm": 130
+ },
+ "qa_questions": 12,
+ "number_scan": {
+  "unmatched": [],
+  "deck_allowed": {
+   "20": "talk length in minutes; demo fallback: wait no more than 20 seconds",
+   "10": "open the app 10 minutes early",
+   "130": "words a minute the notes are written for",
+   "12": "number of Q&A"
+  }
+ },
+ "claims": {
+  "checked": 62,
+  "mismatches": []
+ },
+ "hexagon_ids": {
+  "X-13": true,
+  "P-28": true,
+  "AA-10": true,
+  "Y-9": true,
+  "Y-10": true
+ },
+ "citations": {
+  "cited": [
+   "Alonzo, M., Baker, M. E., Gao, Y., & Shandas, V (2021)",
+   "Anselin, L (1995)",
+   "Benjamini, Y., & Hochberg, Y (1995)",
+   "Boston Maps (2017)",
+   "City of Boston (2022)",
+   "City of Boston Department of Innovation and Technology (2025)",
+   "City of Boston Parks and Recreation (2026a)",
+   "City of Boston Parks and Recreation (2026b)",
+   "Earth Resources Observation and Science Center (2020)",
+   "Hoffman, J. S., Shandas, V., & Pendleton, N (2020)",
+   "Microsoft Open Source, McFarland, M., Emanuele, R., Morris, D., & Augspurger, T (2022)",
+   "Museum of Science, Boston (2019)",
+   "Roux Institute (n.d.)",
+   "U.S. Census Bureau (n.d.)",
+   "Ziter, C. D., Pedersen, E. J., Kucharik, C. J., & Turner, M. G (2019)"
+  ],
+  "listed": 15,
+  "cited_not_listed": [],
+  "listed_not_cited": []
+ },
+ "passed": true
+}

@@ -38,6 +38,9 @@ EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant h
 LAYERS = ast.literal_eval(re.search(r"^LAYERS = (\[.*\])$", (ROOT / "app" / "dash_common.py")
                                     .read_text(encoding="utf-8"), re.M).group(1))
 NEW_MARK = ".st-key-street_map"  # the newest control (Step 10): the live app must show it too
+# The newest words (Step 11): the Protect B legend text in the local code. The live app must show the same.
+NEW_TEXT = re.search(r'\("protect", "B"\): \(C\["protect_light"\], "Protect B", "([^"]+)"\)',
+                     (ROOT / "app" / "dash_common.py").read_text(encoding="utf-8")).group(1)
 
 
 def map_style(frame) -> str:
@@ -96,7 +99,10 @@ def look(page, url: str) -> str:
                 settle(f, timeout=120)
                 if live_layers(f) != LAYERS:
                     return f"old (layers: {', '.join(live_layers(f))})"
-                return "new" if f.locator(NEW_MARK).count() else "old (no street map switch)"
+                if not f.locator(NEW_MARK).count():
+                    return "old (no street map switch)"
+                legend = " ".join(f.locator(".pp-legend").first.inner_text().split())
+                return "new" if NEW_TEXT in legend else "old (legend wording)"
             if f.locator('[data-testid="stException"]').count():
                 return "error: " + " ".join(f.locator('[data-testid="stException"]').first.inner_text().split())[:300]
             if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():

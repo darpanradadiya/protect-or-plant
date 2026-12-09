@@ -8,6 +8,7 @@ Layout of ProjectGroup2_Protect_or_Plant_Final_Deliverable/:
     Run_Dashboard_Mac.command          one-click launchers (they find the project in ./code)
     Run_Dashboard_Windows.bat
     Protect_or_Plant_Final_Report.pdf  report/protect_or_plant_report.pdf
+    Protect_or_Plant_Final_Presentation.pdf  presentation/protect_or_plant_presentation.pdf (the 14.2 deck)
     Project_Plan_and_Timeline.pdf      package/ (built by src/make_pdf_report.py from package/specs/)
     Rubric_Map.pdf
     docs/                              data log, findings log, data dictionary, field map, review PDFs
@@ -18,7 +19,7 @@ Raw data: only the files the pipeline reads (RAW_FILES), plus the source data di
 (1.3 GB) become slim zips with only the five members the pipeline reads, at the same paths and member names,
 so the code runs unchanged. src/download_boston.py fetches the full zips.
 
-Left out of code/: presentation/ (the 14.2 deliverable) and the review PDFs (they sit in docs/review_pdfs).
+Left out of code/: presentation/ (the deck PDF sits at the top) and the review PDFs (they sit in docs/review_pdfs).
 Then the folder is zipped as ProjectGroup2_Protect_or_Plant_Final_Deliverable.zip (zip keeps the launcher's
 executable bit).
 """
@@ -70,7 +71,7 @@ RAW_FILES = [
 ]
 RAW_GLOBS = ["landsat/*.tif"]
 DOCS = ["data/DATA_LOG.csv", "reports/findings_log.md", "reports/hex_master_dictionary.md", "reports/field_map.md"]
-REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9"]  # no Step 7 review PDF exists
+REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10"]  # no Step 7 review PDF exists
 EXCLUDE = ["presentation", "reports/pdf/*.pdf"]
 
 
@@ -121,6 +122,8 @@ def build() -> dict:
     for f in ["Run_Dashboard_Mac.command", "Run_Dashboard_Windows.bat"]:
         shutil.copy2(ROOT / f, PKG / f)
     shutil.copy2(ROOT / "report" / "protect_or_plant_report.pdf", PKG / "Protect_or_Plant_Final_Report.pdf")
+    shutil.copy2(ROOT / "presentation" / "protect_or_plant_presentation.pdf",
+                 PKG / "Protect_or_Plant_Final_Presentation.pdf")
     for f in ["Project_Plan_and_Timeline.pdf", "Rubric_Map.pdf"]:
         shutil.copy2(ROOT / "package" / f, PKG / f)
     docs = PKG / "docs"

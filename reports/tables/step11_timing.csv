@@ -1,0 +1,25 @@
+slide,part,kind,title,start_s,target_s,spoken_words,action_s,estimated_s
+1,1,title,Protect or Plant,0,30,65,0,30
+2,1,agenda,"Four parts, about 5 minutes each, ending with a live demo",30,20,45,0,21
+3,1,part,The question,50,10,20,0,9
+4,1,main,"Boston is getting hotter, and the heat is uneven",60,80,173,0,80
+5,1,main,"Two jobs: protect trees, and plant where cover is thin",140,70,153,0,71
+6,1,main,Each audience finds its answer on one dashboard page,210,40,87,0,40
+7,1,main,553 of 682 hexagons had data good enough to screen,250,50,117,0,54
+8,2,part,Data and method,300,10,19,0,9
+9,2,main,We checked the data before trusting it,310,65,135,0,62
+10,2,main,Six steps turn open city data into two short lists,375,65,127,0,59
+11,2,main,Tree cover and heat mirror each other across Boston,440,50,103,0,48
+12,2,main,Heat clusters around the harbor,490,50,105,0,48
+13,2,main,Lower income areas have less shade and more heat,540,60,129,0,60
+14,3,part,Results,600,10,22,0,10
+15,3,main,Two plain rules decide each list,610,60,139,0,64
+16,3,main,"Protect 35 places in the leafy south, plant 66 by the harbor",670,50,119,0,55
+17,3,main,47 of 66 plant hexagons are still hot from space,720,60,121,0,56
+18,3,main,The plant list holds up; the protect list is less stable,780,55,123,0,57
+19,3,main,The tool agrees with priority zones and adds 40 new places,835,65,154,0,71
+20,4,part,Demo and advice,900,10,20,0,9
+21,4,main,"Live demo: where to look first, and why",910,180,276,44,171
+22,4,main,Six limits shape how planners should read the lists,1090,45,105,0,48
+23,4,main,Start site visits where the flags are strongest,1135,50,110,0,51
+24,4,main,Thank you. Questions?,1185,15,31,0,14

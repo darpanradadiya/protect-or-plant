@@ -12,7 +12,7 @@ and plant lists. Figures keep the report's plot_style colors. Tiers carry text l
 Four slides per theme: title (group, course, sponsor, date, QR code to the live app), a section divider
 ("Part 2 of 4"), a chart slide (the lists map) and a number slide (the satellite check).
 
-Writes, in submissions/14.2_Final_Presentation_to_Sponsor/ (not tracked):
+Writes, in submissions/_working/ (not tracked; Theme A was picked on 2026-12-08):
 - theme_samples.pptx   the eight slides, A1 to A4 then B1 to B4
 - theme_samples.pdf    the renders, Theme A and Theme B side by side: an overview page, then one page per slide
 Copies of the renders and of the PDF pages go to reports/figures/step10/ for the review PDF.
@@ -39,7 +39,7 @@ from pptx.util import Inches, Pt  # noqa: E402
 
 from src import plot_style as ps  # noqa: E402
 
-OUT = ROOT / "submissions" / "14.2_Final_Presentation_to_Sponsor"
+OUT = ROOT / "submissions" / "_working"
 DECK = OUT / "theme_samples.pptx"
 PDF = OUT / "theme_samples.pdf"
 SHOTS = ROOT / "reports" / "figures" / "step10"

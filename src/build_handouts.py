@@ -2,7 +2,8 @@
 
 Run:
     .venv/bin/python -I src/build_handouts.py 14.2   # final presentation folder (deck, script, Q&A, README)
-    .venv/bin/python -I src/build_handouts.py 15.2   # reflection draft (Word and PDF) from its markdown
+    .venv/bin/python -I src/build_handouts.py 15.2   # reflection and peer evaluations (Word and PDF) from markdown
+    .venv/bin/python -I src/build_handouts.py upload # fill each folder's UPLOAD subfolder, write the checklist
 
 The converter reads a small markdown subset: # headings, paragraphs, | tables |, - bullets, **bold** and `code`.
 A line in [square brackets] is a stage direction: it prints in gray italics. "Target time:" lines print small.
@@ -249,7 +250,7 @@ def _xml(text: str) -> str:
     for t, b in runs(text):
         t = t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
         out.append(f"<b>{t}</b>" if b else t)
-    return "".join(out)
+    return "".join(out).replace("&lt;br/&gt;", "<br/>")  # a table cell may hold line breaks
 
 
 def _col_widths(rows, width: float, size: float) -> list[float]:
@@ -370,6 +371,8 @@ The talk runs 20 minutes in four parts: The question, Data and method, Results, 
 There are {n_main} main slides and {n_backup} backup slides. The live demo takes 3 minutes on slide 21.
 Any group member can present any part.
 
+The UPLOAD subfolder holds exactly what gets uploaded: the deck and its PDF. The script and Q&A stay here.
+
 The recording (MP4) comes later. It will be added to this folder after we record the talk.
 
 Built on {today} from the current project files.
@@ -428,6 +431,73 @@ def build_152() -> None:
             print(f"{f.relative_to(ROOT)}: {f.stat().st_size / 1e3:.0f} KB")
 
 
+# ---------------------------------------------------------------- upload folders and checklist
+UPLOADS = {  # assignment: (folder, title, group or individual, [(source in folder, name in UPLOAD or None)])
+    "14.2": ("14.2_Final_Presentation_to_Sponsor", "Final Presentation to Sponsor", "Group", [
+        ("ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx", None),
+        ("ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf", None)]),
+    "14.3": ("14.3_Final_Sponsor_Deliverable", "Final Sponsor Deliverable", "Group", [
+        ("ProjectGroup2_Protect_or_Plant_Final_Deliverable.zip", None),
+        ("ProjectGroup2_Protect_or_Plant_Final_Deliverable/Protect_or_Plant_Final_Report.pdf",
+         "ProjectGroup2_Protect_or_Plant_Final_Report.pdf")]),
+    "15.1": ("15.1_Individual_Project_Proposal", "Individual Project Proposal", "Individual", [
+        ("Darpan_Radadiya_Individual_Project_Proposal.pdf", None)]),
+    "15.2": ("15.2_Reflection_and_Peer_Evaluations", "Reflection and Peer Evaluations", "Individual", [
+        ("Darpan_Radadiya_Individual_Reflection.pdf", None), ("Darpan_Radadiya_Peer_Evaluations.pdf", None)]),
+}
+TODO = {
+    "14.2": "Record the 20-minute talk and add the recording as the course asks. Page through the deck once in "
+            "PowerPoint first.",
+    "14.3": "Agree who uploads. If Canvas rejects the full zip for size, upload the NoRawData zip instead. It sits "
+            "one folder above UPLOAD.",
+    "15.1": "Upload the PDF.",
+    "15.2": "Upload both PDFs. If Canvas has its own peer survey form, enter the same ratings there.",
+}
+
+
+def _size(n: int) -> str:
+    return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{n / 1e3:.0f} KB"
+
+
+def build_upload() -> None:
+    rows = [["Assignment", "Upload these files", "Type", "Who uploads", "Still to do"]]
+    for key, (folder, title, kind, files) in UPLOADS.items():
+        up = SUB / folder / "UPLOAD"
+        if up.exists():
+            shutil.rmtree(up)
+        up.mkdir(parents=True)
+        listed = []
+        for src, name in files:
+            dst = up / (name or Path(src).name)
+            shutil.copy2(SUB / folder / src, dst)
+            listed.append(f"{dst.name} ({_size(dst.stat().st_size)})")
+            print(f"{dst.relative_to(ROOT)}: {_size(dst.stat().st_size)}")
+        who = "One member for Project Group 2" if kind == "Group" else "Darpan Radadiya"
+        rows.append([f"{key} {title}", "<br/>".join(listed), kind, who, TODO[key]])
+    table = "\n".join("| " + " | ".join(r) + " |" for r in [rows[0], ["---"] * 5] + rows[1:])
+    md = f"""# Submission checklist: Protect or Plant
+
+ALY6980 Capstone, Fall 2026. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen. Built on {date.today().isoformat()}.
+
+Each assignment folder has an UPLOAD subfolder. It holds exactly the files to upload, nothing else.
+
+{table}
+
+## Not for upload
+
+- 14.2: the speaker script and the Q&A prep. They help the presenters.
+- 14.3: the NoRawData zip (a backup) and the two unzipped folders (for checking).
+- 15.1: the LaTeX working folder.
+- 15.2: the markdown sources and the Word copies.
+
+Refresh the UPLOAD folders and this checklist after any rebuild: `.venv/bin/python -I src/build_handouts.py upload`.
+"""
+    (SUB / "SUBMISSION_CHECKLIST.md").write_text(md, encoding="utf-8")
+    to_pdf(parse(md), SUB / "SUBMISSION_CHECKLIST.pdf", footer="Protect or Plant | Submission checklist",
+           title="Submission checklist", author="Darpan Radadiya")
+    print(f"{(SUB / 'SUBMISSION_CHECKLIST.pdf').relative_to(ROOT)}: {_size((SUB / 'SUBMISSION_CHECKLIST.pdf').stat().st_size)}")
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "14.2"
-    {"14.2": build_142, "15.2": build_152}[which]()
+    {"14.2": build_142, "15.2": build_152, "upload": build_upload}[which]()

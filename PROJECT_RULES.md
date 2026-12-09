@@ -93,12 +93,14 @@ These are the rules the team followed in every step. Each rule was decided in a 
 - Main slide body text: at most 35 words, list numbers and bullets not counted (decided 2026-12-08).
 - Quick Look draws native bullets left of the text box and tables about 3 percent wider than their columns. The build types the bullet with a tab (0.5 in hanging indent) and shrinks tables by TABLE_SCALE.
 - src/render_slides.py also writes thumbnail sheets to reports/figures/step11 for the review PDF.
-- src/build_handouts.py 14.2 fills submissions/14.2_Final_Presentation_to_Sponsor (deck and PDF copies, speaker script docx and pdf, Q&A pdf, README). src/build_handouts.py 15.2 turns the reflection markdown into docx and pdf.
+- src/build_handouts.py 14.2 fills submissions/14.2_Final_Presentation_to_Sponsor (deck and PDF copies, speaker script docx and pdf, Q&A pdf, README). src/build_handouts.py 15.2 turns the reflection and peer evaluation markdown into docx and pdf. src/build_handouts.py upload copies the final files into each UPLOAD folder and writes submissions/SUBMISSION_CHECKLIST.md and .pdf.
 - Present from the .pptx, so the notes show in presenter view. Page through it once in PowerPoint before class, since the renders come from Quick Look. Keep the PDF as a backup.
 - Cite only the report's references.
 
 ## Sponsor package (Step 10)
 - submissions/ holds the four course folders (14.2, 14.3, 15.1, 15.2). Each has an UPLOAD subfolder with exactly the files to upload. It is gitignored. Never commit it.
+- The 15.1 proposal source sits in submissions/15.1_Individual_Project_Proposal/working. Compile it with XeLaTeX (two passes). Its check_proposal.py must pass: no dashes, sentences of 14 words or fewer (15 with a citation), citations matching both ways, at least 2,000 body words and no 8-word run shared with the group report.
+- The report, proposal and deck carry their title and authors in the file properties.
 - src/build_package.py builds the 14.3 package and zip from the current commit: git archive (without presentation/, review PDFs and git metadata such as .gitignore) plus data/interim, data/processed and the raw files the pipeline reads. The final deck PDF sits at the package root. The two canopy zips become slim zips with the same member paths. Commit first, then build.
 - src/theme_samples.py builds two theme samples (A light with a slim accent, B bold with a dark title band). The group picked Theme A (light, slim gray accent bar, thin footer; decided 2026-12-08), and the deck uses it. The samples now sit in submissions/_working.
 - package/ holds HOW_TO_RUN.md and the specs for the project plan and rubric map PDFs (src/make_pdf_report.py). The plan's Team roles table was filled in Step 12.

@@ -828,6 +828,11 @@ def write_script(d: Deck) -> None:
 def main() -> None:
     d = build()
     OUT.mkdir(parents=True, exist_ok=True)
+    cp = d.prs.core_properties  # replace the python-pptx template's file properties
+    group = "Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen"
+    cp.title, cp.subject = "Protect or Plant", "ALY6980 final presentation to the sponsor"
+    cp.author = cp.last_modified_by = group
+    cp.comments = cp.keywords = cp.category = ""
     d.prs.save(DECK)
     write_script(d)
     main_n = sum(m["start"] is not None for m in d.meta)

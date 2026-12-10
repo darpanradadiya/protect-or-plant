@@ -51,7 +51,7 @@ Step 15 fixes the Alonzo et al. (2021) lines in the group report and rebuilds th
 
 # 4. Figures
 
-@figure reports/figures/step15/report_alonzo_before_after.png | Figure 1. The report's Alonzo et al. (2021) paragraph before and after. Yellow marks the changed words. The page layout did not move. | width=0.95
+@figure reports/figures/step15/report_alonzo_before_after.png | The report's Alonzo et al. (2021) paragraph before and after. Yellow marks the changed words. The page layout did not move. | width=0.95
 
 # 5. Key tables
 
@@ -67,7 +67,7 @@ Step 15 fixes the Alonzo et al. (2021) lines in the group report and rebuilds th
 
 | Location | Hits | What they are |
 |---|---|---|
-| 14.3 unzipped full folder, `code/data/raw/boston/fy2026-property-assessment-data_rev.csv` | 82 | Owner first names such as Claude and Claudette |
+| 14.3 unzipped full folder, `code/data/raw/boston/fy2026-property-assessment-data_rev.csv` | 82 | Owner first names in the city's property records |
 | The same file inside the full zip | 82 | The same names |
 | The same file inside the UPLOAD copy of the full zip | 82 | The same names |
 | Everything else in `submissions/` | 0 | |
@@ -105,4 +105,4 @@ Not tracked (in `submissions/`):
 
 Tracked:
 
-@files c5ac32b HEAD
+@files c5ac32b 130dca1

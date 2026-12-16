@@ -3,17 +3,23 @@
 from __future__ import annotations
 
 import json
+import sys
 import time
 from pathlib import Path
 
-from playwright.sync_api import Page
+from playwright.sync_api import Browser, BrowserContext, Page
 
 ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "app") not in sys.path:
+    sys.path.insert(0, str(ROOT / "app"))
+import labels as L  # noqa: E402,F401  (the app's own words, so the tests follow any wording change)
+
+INTRO_COOKIE = "pp_seen_intro"
 SHOTS = ROOT / "reports" / "figures" / "test_runs" / "e2e"  # not tracked: each run saves them again
 TABLES = ROOT / "reports" / "tables"
 SIZES = [(1280, 720), (1366, 768), (1440, 900), (1920, 1080), (2560, 1440)]
 PANELS = [".st-key-pp_header", ".st-key-pp_filters", ".st-key-pp_map", ".st-key-pp_panel", ".st-key-lab_left",
-          ".st-key-lab_mid", ".st-key-lab_right", ".st-key-about_box", ".st-key-pp_footer"]
+          ".st-key-lab_mid", ".st-key-lab_right", ".st-key-how_box", ".st-key-pp_footer"]
 # Streamlit probes /<page>/_stcore/... before /_stcore/... when a page is opened by its own URL. Harmless.
 KNOWN_NOISE = ("/_stcore/health", "/_stcore/host-config")
 
@@ -55,7 +61,7 @@ FIT_JS = """(sels) => {
 
 def check_fit(page: Page) -> dict:
     """No page scroll in either direction; every panel inside the window; no two panels overlap; nothing
-    cut off at the bottom of the Explore side panel (its tables and card scroll inside themselves)."""
+    cut off at the bottom of the Map page's side panel (its tables and card scroll inside themselves)."""
     f = page.evaluate(FIT_JS, PANELS)
     if f["tab"]:
         assert f["tab"][1] <= f["tab"][0] + 1, f"side panel content cut off: {f['tab']}"
@@ -74,7 +80,16 @@ def check_fit(page: Page) -> dict:
     return f
 
 
-def traces(page: Page, chart: str = "explore_map") -> list[dict]:
+def context(browser: Browser, url: str, w: int, h: int, first_visit: bool = False, **kw) -> BrowserContext:
+    """A browser context at one size. Unless first_visit, the Start here guide counts as seen (its cookie is set),
+    so it does not cover the page."""
+    ctx = browser.new_context(viewport={"width": w, "height": h}, **kw)
+    if not first_visit:
+        ctx.add_cookies([{"name": INTRO_COOKIE, "value": "1", "url": url}])
+    return ctx
+
+
+def traces(page: Page, chart: str = "area_map") -> list[dict]:
     return page.evaluate(f"""() => {{ const gd = document.querySelector('.st-key-{chart} .js-plotly-plot');
       return gd.data.map(t => ({{name: t.name, locations: t.locations ? Array.from(t.locations) : null}})); }}""")
 
@@ -104,7 +119,7 @@ def wait_for(page: Page, fn, timeout: float = 30) -> float:
     raise TimeoutError("condition not met")
 
 
-def project(page: Page, lonlat: tuple[float, float], chart: str = "explore_map") -> tuple[float, float]:
+def project(page: Page, lonlat: tuple[float, float], chart: str = "area_map") -> tuple[float, float]:
     """Screen pixel of a lon/lat point on a map chart."""
     x, y = page.evaluate(f"""(ll) => {{ const gd = document.querySelector('.st-key-{chart} .js-plotly-plot');
       const m = gd._fullLayout.map._subplot.map; const r = m.getCanvas().getBoundingClientRect();
@@ -113,7 +128,7 @@ def project(page: Page, lonlat: tuple[float, float], chart: str = "explore_map")
 
 
 def centroid(hex_id: str) -> tuple[float, float]:
-    """Label point of a hexagon from the app's own map file (largest part, vertex mean)."""
+    """Label point of an area from the app's own map file (largest part, vertex mean)."""
     feats = json.loads((ROOT / "data" / "app" / "hexagons_4326.geojson").read_text(encoding="utf-8"))["features"]
     g = next(f for f in feats if f["properties"]["hex_id"] == hex_id)["geometry"]
     polys = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
@@ -121,5 +136,5 @@ def centroid(hex_id: str) -> tuple[float, float]:
     return sum(p[0] for p in ring) / len(ring), sum(p[1] for p in ring) / len(ring)
 
 
-def centroid_click(page: Page, hex_id: str, chart: str = "explore_map") -> None:
+def centroid_click(page: Page, hex_id: str, chart: str = "area_map") -> None:
     page.mouse.click(*project(page, centroid(hex_id), chart))

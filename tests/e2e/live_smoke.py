@@ -4,17 +4,18 @@ Run:  .venv/bin/python -I tests/e2e/live_smoke.py [--url URL] [--wait SECONDS]
 Not collected by pytest (the file name does not start with test_). Needs internet access.
 
 With --wait it tries once a minute until the redesigned app is served (after a push, Streamlit Cloud
-takes a few minutes to redeploy). It keeps no page open between tries (see wait_for_new). Then, at each size, it opens Explore, Rules lab and About
-through the top bar and checks: the page loads, the key numbers match the official lists, no page
-scroll, every panel inside the window, and no console errors from the app. At 1366x768 it also turns the
-street map off and checks that the plain map loads its label font from the app itself (status 200).
+takes a few minutes to redeploy). It keeps no page open between tries (see wait_for_new). Then, at each size,
+it opens Map, What if? and How it works through the top bar and checks: the page loads, the key numbers match
+the main lists, the legend shows the five priority names, no page scroll, every panel inside the window, and
+no console errors from the app. The Start here guide counts as seen (its cookie is set), and is closed if it
+opens anyway. At 1366x768 it also sets the background map to Plain and checks that the plain map loads its
+label font from the app itself (status 200).
 Screenshots go to reports/figures/test_runs/live/ (not tracked), results to reports/tables/step8_live.json.
 """
 
 from __future__ import annotations
 
 import argparse
-import ast
 import json
 import re
 import sys
@@ -27,49 +28,52 @@ if str(ROOT) not in sys.path:
 
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-from tests.e2e.helpers import KNOWN_NOISE, TABLES, check_fit, metric, settle  # noqa: E402
+from tests.e2e.helpers import INTRO_COOKIE, KNOWN_NOISE, TABLES, L, check_fit, metric, settle  # noqa: E402
 
 URL = "https://protect-or-plant.streamlit.app"
 SHOTS = ROOT / "reports" / "figures" / "test_runs" / "live"  # not tracked: each run saves them again
 SIZES = [(1366, 768), (1920, 1080)]
 PLATFORM = ("/api/v1/", "/api/v2/")  # Streamlit Cloud's own calls on the app's host
-EXPECTED = {"Hexagons screened": "553", "Protect hexagons shown": "35", "Plant hexagons shown": "66"}
-# The map layers in the local code. The live app counts as updated only when it shows the same ones.
-LAYERS = ast.literal_eval(re.search(r"^LAYERS = (\[.*\])$", (ROOT / "app" / "dash_common.py")
-                                    .read_text(encoding="utf-8"), re.M).group(1))
-NEW_MARK = ".st-key-street_map"  # the newest control (Step 10): the live app must show it too
-# The newest words (Step 11): the Protect B legend text in the local code. The live app must show the same.
-NEW_TEXT = re.search(r'\("protect", "B"\): \(C\["protect_light"\], "Protect B", "([^"]+)"\)',
-                     (ROOT / "app" / "dash_common.py").read_text(encoding="utf-8")).group(1)
+EXPECTED = {L.M_PLANT: "66", L.M_PROTECT: "35"}
+# The legend in the local code (app/labels.py). The live app counts as updated only when it shows the same.
+LEGEND = [f"{p.name} ({n})" for p, n in zip(L.PRIORITY.values(), [47, 16, 3, 15, 20])]
+NEW_MARK = ".st-key-basemap"  # the newest control (Step 16): the live app must show it too
+NEW_TEXT = L.HEADER[L.PAGE_MAP][0]  # the newest words (Step 16): the Map page title
 
 
 def map_style(frame) -> str:
     """"street" for the CARTO street map, "plain" for the app's own offline style."""
-    return frame.evaluate("""() => { const s = document.querySelector('.st-key-explore_map .js-plotly-plot')
+    return frame.evaluate("""() => { const s = document.querySelector('.st-key-area_map .js-plotly-plot')
       .layout.map.style; return typeof s === 'string' ? 'street' : s.name; }""")
 
 
 def plain_map_check(page, frame) -> dict:
-    """Turn the street map off: the map must switch to the plain style and fetch its glyphs from the app."""
+    """Set the background map to Plain: the map must switch to the plain style and fetch its glyphs from the app."""
     glyphs: list[tuple[int, str]] = []
     page.on("response", lambda r: glyphs.append((r.status, r.url)) if "/app/static/glyphs/" in r.url else None)
     assert map_style(frame) == "street", map_style(frame)
-    switch = frame.locator(".st-key-street_map [data-testid='stCheckbox'] label").first
-    switch.click()
+    frame.locator(".st-key-basemap").get_by_role("radio", name=L.BASEMAP_PLAIN, exact=True).click()
     settle(frame, timeout=120)
     deadline = time.time() + 20
     while time.time() < deadline and not glyphs:
         time.sleep(0.5)
     style = map_style(frame)
     res = {"style": style, "glyphs": sorted({f"{s} {u.split('//', 1)[-1]}" for s, u in glyphs})}
-    switch.click()  # back to the street map
+    frame.locator(".st-key-basemap").get_by_role("radio", name=L.BASEMAP_STREETS, exact=True).click()
     settle(frame, timeout=120)
     assert style == "plain" and glyphs and {s for s, _ in glyphs} == {200}, res
     return res
 
 
-def live_layers(frame) -> list[str]:
-    return [t.strip() for t in frame.locator(".st-key-layer").get_by_role("radio").all_inner_texts()]
+def live_legend(frame) -> list[str]:
+    return [t.strip() for t in frame.locator(".st-key-f_pri").get_by_role("radio").all_inner_texts()]
+
+
+def close_guide(frame) -> None:
+    """Close the Start here guide if it opened (it should not: its cookie is set)."""
+    if frame.get_by_role("dialog").count():
+        frame.get_by_role("button", name=L.INTRO_GO).click()
+        settle(frame, timeout=120)
 
 
 def app_frame(page):
@@ -97,12 +101,13 @@ def look(page, url: str) -> str:
         try:
             if f.locator(".st-key-pp_header").count():
                 settle(f, timeout=120)
-                if live_layers(f) != LAYERS:
-                    return f"old (layers: {', '.join(live_layers(f))})"
+                close_guide(f)
+                title = " ".join(f.locator(".st-key-pp_header").inner_text().split())
+                if NEW_TEXT not in title:
+                    return "old (page title)"
                 if not f.locator(NEW_MARK).count():
-                    return "old (no street map switch)"
-                legend = " ".join(f.locator(".pp-legend").first.inner_text().split())
-                return "new" if NEW_TEXT in legend else "old (legend wording)"
+                    return "old (no background map switch)"
+                return "new" if live_legend(f) == LEGEND else f"old (legend: {live_legend(f)})"
             if f.locator('[data-testid="stException"]').count():
                 return "error: " + " ".join(f.locator('[data-testid="stException"]').first.inner_text().split())[:300]
             if f.locator('[data-testid="stApp"]').count() and f.locator('[data-testid="stSidebar"]').count():
@@ -119,7 +124,7 @@ def wait_for_new(browser, url: str, wait: float) -> float:
     old version in place after a push."""
     start = time.time()
     while True:
-        ctx = browser.new_context(viewport={"width": 1366, "height": 768})
+        ctx = new_context(browser, url, 1366, 768)
         try:
             state = look(ctx.new_page(), url)
         finally:
@@ -130,6 +135,14 @@ def wait_for_new(browser, url: str, wait: float) -> float:
         if time.time() - start > wait:
             raise TimeoutError(f"redesigned app not served after {wait:.0f} s (last seen: {state})")
         time.sleep(60)
+
+
+def new_context(browser, url: str, w: int, h: int):
+    """A browser context in which the Start here guide counts as seen (the app's cookie on the app's host)."""
+    ctx = browser.new_context(viewport={"width": w, "height": h})
+    host = url.split("//", 1)[-1].split("/", 1)[0]
+    ctx.add_cookies([{"name": INTRO_COOKIE, "value": "1", "domain": host, "path": "/"}])
+    return ctx
 
 
 def outer_scroll(page) -> list[int]:
@@ -151,7 +164,7 @@ def main() -> int:
             out["redeploy_wait_s"] = round(wait_for_new(browser, args.url, args.wait))
         for w, h in SIZES:
             tag = f"{w}x{h}"
-            ctx = browser.new_context(viewport={"width": w, "height": h})
+            ctx = new_context(browser, args.url, w, h)
             page = ctx.new_page()
             errors: list[str] = []
             page.on("console", lambda m: errors.append((m.location.get("url", ""), m.text))
@@ -165,17 +178,17 @@ def main() -> int:
                 res["load_s"] = round(time.time() - t0, 1)
                 res["numbers"] = {k: metric(frame, k) for k in EXPECTED}
                 assert res["numbers"] == EXPECTED, res["numbers"]
-                res["layers"] = live_layers(frame)
-                assert res["layers"] == LAYERS, res["layers"]
+                res["legend"] = live_legend(frame)
+                assert res["legend"] == LEGEND, res["legend"]
                 if (w, h) == SIZES[0]:
                     res["plain_map"] = plain_map_check(page, frame)
-                for name in ["Explore", "Rules lab", "About"]:
-                    if name != "Explore":
+                for name in [L.PAGE_MAP, L.PAGE_WHATIF, L.PAGE_HOW]:
+                    if name != L.PAGE_MAP:
                         frame.get_by_test_id("stTopNavLink").filter(has_text=name).click()
                         settle(frame, timeout=120)
                     fit = check_fit(frame)
                     assert outer_scroll(page) == [0, 0], f"wrapper page scrolls: {outer_scroll(page)}"
-                    slug = name.lower().split()[0]
+                    slug = re.sub(r"[^a-z]+", "_", name.lower()).strip("_")
                     page.screenshot(path=SHOTS / f"{slug}_{tag}.png")
                     res["pages"][name] = {"fits": True, "panels": len(fit["boxes"])}
                 # The app's own errors come from its host. The platform's calls (its status widget, and its
@@ -195,7 +208,7 @@ def main() -> int:
             print(tag, res.get("result"), res.get("load_s"), list(res["pages"]))
             ctx.close()
         browser.close()
-    out["expected_layers"] = LAYERS
+    out["expected_legend"] = LEGEND
     TABLES.mkdir(parents=True, exist_ok=True)
     (TABLES / "step8_live.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     return 0 if ok else 1

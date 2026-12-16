@@ -1,49 +1,65 @@
 {
- "explore_1366x768": {
+ "map_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "explore_1920x1080": {
+ "map_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  },
- "explore_selected_1366x768": {
+ "map_first_visit_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "explore_selected_1920x1080": {
+ "map_first_visit_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  },
- "explore_dialog_1366x768": {
+ "map_details_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "explore_dialog_1920x1080": {
+ "map_details_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  },
- "rules_1366x768": {
+ "map_legend_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "rules_1920x1080": {
+ "map_legend_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  },
- "about_1366x768": {
+ "what_if_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "about_1920x1080": {
+ "what_if_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  },
- "about_issues_1366x768": {
+ "what_if_changed_1366x768": {
   "engine": "4.14.1",
   "violations": []
  },
- "about_issues_1920x1080": {
+ "what_if_changed_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "how_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "how_1920x1080": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "how_glossary_1366x768": {
+  "engine": "4.14.1",
+  "violations": []
+ },
+ "how_glossary_1920x1080": {
   "engine": "4.14.1",
   "violations": []
  }

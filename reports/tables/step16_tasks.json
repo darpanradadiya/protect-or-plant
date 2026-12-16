@@ -1,0 +1,64 @@
+{
+ "size": "1366x768",
+ "tasks": {
+  "1. Top-priority places to plant trees in Dorchester": {
+   "clicks": 2,
+   "typed_entries": 1,
+   "click_limit": 4,
+   "steps": [
+    "click Choose a neighborhood",
+    "type 'Dorchester'",
+    "click legend: Plant trees: top priority"
+   ],
+   "answer_on_screen": "Plant trees (3) tab lists the 3 Dorchester areas; the map shows only them",
+   "seconds": 5.4,
+   "passed": true
+  },
+  "2. Why one area is flagged": {
+   "clicks": 1,
+   "typed_entries": 0,
+   "click_limit": 2,
+   "steps": [
+    "click a red area on the map (X-13)"
+   ],
+   "answer_on_screen": "Area details: South Boston X-13, This area was hotter than 9 in 10 Boston areas in July 2019.",
+   "seconds": 2.3,
+   "passed": true
+  },
+  "3. Where Boston lost trees from 2019 to 2024": {
+   "clicks": 2,
+   "typed_entries": 0,
+   "click_limit": 3,
+   "steps": [
+    "click Color the map by",
+    "click option: Trees gained or lost (2019 to 2024)"
+   ],
+   "answer_on_screen": "Map colored brown (lost) to green (gained), with a plain legend",
+   "seconds": 3.2,
+   "passed": true
+  },
+  "4. What 'Save trees: watch' means": {
+   "clicks": 1,
+   "typed_entries": 0,
+   "click_limit": 2,
+   "steps": [
+    "click legend: Save trees: watch"
+   ],
+   "answer_on_screen": "Under the legend: Save trees: watch: Lost trees recently, from 2019 to 2024.",
+   "seconds": 2.1,
+   "passed": true
+  },
+  "5. A stricter heat rule: which areas would leave": {
+   "clicks": 2,
+   "typed_entries": 0,
+   "click_limit": 3,
+   "steps": [
+    "click What if? in the top bar",
+    "click the heat slider, to the right"
+   ],
+   "answer_on_screen": "Hot means hotter than 88 out of 100 Boston areas. Would leave the list: 19 areas, each with a reason",
+   "seconds": 4.2,
+   "passed": true
+  }
+ }
+}

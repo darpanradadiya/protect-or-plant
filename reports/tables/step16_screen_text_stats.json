@@ -1,0 +1,207 @@
+{
+ "method": "Reading level and jargon counts of the text a visitor sees on screen (Step 16).\n\nReads the page text that tests/e2e/screen_audit.py saved for the old app (before) and the new app (after),\nand scores both the same way, so the two can be compared fairly.\n\nMethod, the same for both:\n- Each page's text is the main area's innerText, once per tab. Lines that repeat across tabs count once per page.\n- \"All text\" is every unique line. \"Prose\" is the lines with 6 or more words (sentences, not button names).\n- Grade is the Flesch-Kincaid grade from src/readability.py.\n- Jargon counts use the same term list as tests/test_labels.py, matched as whole words, case ignored.\n  The new glossary is the one place allowed to use the old words, so its lines are counted apart.\n- The old reasons (the reason column of data/processed/hex_scored.csv, one sentence each, shown in the old lists)\n  are scored too. tests/test_labels.py scores the new reasons.",
+ "old_reasons": {
+  "words": 1624,
+  "sentences": 101,
+  "syllables": 2448,
+  "words_per_sentence": 16.08,
+  "syllables_per_word": 1.507,
+  "grade": 8.5,
+  "n": 101,
+  "mean_words": 22.3
+ },
+ "before": {
+  "explore": {
+   "all": {
+    "words": 522,
+    "sentences": 141,
+    "syllables": 737,
+    "words_per_sentence": 3.7,
+    "syllables_per_word": 1.412,
+    "grade": 2.5
+   },
+   "prose": {
+    "words": 379,
+    "sentences": 71,
+    "syllables": 512,
+    "words_per_sentence": 5.34,
+    "syllables_per_word": 1.351,
+    "grade": 2.4
+   },
+   "lines": 115
+  },
+  "rules": {
+   "all": {
+    "words": 195,
+    "sentences": 41,
+    "syllables": 269,
+    "words_per_sentence": 4.76,
+    "syllables_per_word": 1.379,
+    "grade": 2.5
+   },
+   "prose": {
+    "words": 138,
+    "sentences": 17,
+    "syllables": 179,
+    "words_per_sentence": 8.12,
+    "syllables_per_word": 1.297,
+    "grade": 2.9
+   },
+   "lines": 48
+  },
+  "about": {
+   "all": {
+    "words": 1274,
+    "sentences": 172,
+    "syllables": 1827,
+    "words_per_sentence": 7.41,
+    "syllables_per_word": 1.434,
+    "grade": 4.2
+   },
+   "prose": {
+    "words": 1210,
+    "sentences": 144,
+    "syllables": 1721,
+    "words_per_sentence": 8.4,
+    "syllables_per_word": 1.422,
+    "grade": 4.5
+   },
+   "lines": 103
+  },
+  "all_pages": {
+   "all": {
+    "words": 1991,
+    "sentences": 354,
+    "syllables": 2833,
+    "words_per_sentence": 5.62,
+    "syllables_per_word": 1.423,
+    "grade": 3.4
+   },
+   "prose": {
+    "words": 1727,
+    "sentences": 232,
+    "syllables": 2412,
+    "words_per_sentence": 7.44,
+    "syllables_per_word": 1.397,
+    "grade": 3.8
+   },
+   "lines": 266
+  },
+  "jargon": {
+   "hexagon": 50,
+   "tier": 14,
+   "percentile": 1,
+   "rank": 1,
+   "Protect A": 1,
+   "Protect B": 1,
+   "Plant 1": 2,
+   "Plant 2": 1,
+   "Plant 3": 1,
+   "analysis set": 0,
+   "screened": 10,
+   "official": 6,
+   "lens": 2,
+   "LISA": 0,
+   "Moran": 0
+  },
+  "jargon_total": 90
+ },
+ "after": {
+  "map": {
+   "all": {
+    "words": 462,
+    "sentences": 100,
+    "syllables": 631,
+    "words_per_sentence": 4.62,
+    "syllables_per_word": 1.366,
+    "grade": 2.3
+   },
+   "prose": {
+    "words": 369,
+    "sentences": 56,
+    "syllables": 492,
+    "words_per_sentence": 6.59,
+    "syllables_per_word": 1.333,
+    "grade": 2.7
+   },
+   "lines": 72
+  },
+  "whatif": {
+   "all": {
+    "words": 235,
+    "sentences": 59,
+    "syllables": 302,
+    "words_per_sentence": 3.98,
+    "syllables_per_word": 1.285,
+    "grade": 1.1
+   },
+   "prose": {
+    "words": 158,
+    "sentences": 29,
+    "syllables": 200,
+    "words_per_sentence": 5.45,
+    "syllables_per_word": 1.266,
+    "grade": 1.5
+   },
+   "lines": 53
+  },
+  "howitworks": {
+   "all": {
+    "words": 1031,
+    "sentences": 155,
+    "syllables": 1441,
+    "words_per_sentence": 6.65,
+    "syllables_per_word": 1.398,
+    "grade": 3.5
+   },
+   "prose": {
+    "words": 978,
+    "sentences": 133,
+    "syllables": 1365,
+    "words_per_sentence": 7.35,
+    "syllables_per_word": 1.396,
+    "grade": 3.7
+   },
+   "lines": 86
+  },
+  "all_pages": {
+   "all": {
+    "words": 1728,
+    "sentences": 314,
+    "syllables": 2374,
+    "words_per_sentence": 5.5,
+    "syllables_per_word": 1.374,
+    "grade": 2.8
+   },
+   "prose": {
+    "words": 1505,
+    "sentences": 218,
+    "syllables": 2057,
+    "words_per_sentence": 6.9,
+    "syllables_per_word": 1.367,
+    "grade": 3.2
+   },
+   "lines": 211
+  },
+  "jargon": {
+   "hexagon": 0,
+   "tier": 0,
+   "percentile": 0,
+   "rank": 0,
+   "Protect A": 0,
+   "Protect B": 0,
+   "Plant 1": 0,
+   "Plant 2": 0,
+   "Plant 3": 0,
+   "analysis set": 0,
+   "screened": 0,
+   "official": 0,
+   "lens": 0,
+   "LISA": 0,
+   "Moran": 0
+  },
+  "jargon_total": 0,
+  "glossary_lines": 17,
+  "jargon_in_glossary": 6
+ }
+}

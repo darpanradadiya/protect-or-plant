@@ -1,12 +1,13 @@
 {
- "tab_stops": 137,
+ "tab_stops": 157,
  "controls_reached": [
   "",
-  "explore_map",
-  "f_list",
+  "area_map",
+  "basemap",
+  "f_clear",
   "f_nb",
-  "f_reset",
-  "f_tiers",
+  "f_pri",
+  "f_show",
   "help_btn",
   "layer",
   "panel_tab",
@@ -15,7 +16,7 @@
   "plant_table",
   "pp_footer",
   "pp_metrics",
-  "street_map",
+  "pp_numbers",
   "zone"
  ],
  "missing": [],

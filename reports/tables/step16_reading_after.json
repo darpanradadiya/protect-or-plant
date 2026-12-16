@@ -1,0 +1,70 @@
+{
+ "target_grade": 8.0,
+ "after": {
+  "all_labels": {
+   "words": 2537,
+   "sentences": 481,
+   "syllables": 3483,
+   "words_per_sentence": 5.27,
+   "syllables_per_word": 1.373,
+   "grade": 2.7
+  },
+  "labels_prose": {
+   "words": 2099,
+   "sentences": 307,
+   "syllables": 2854,
+   "words_per_sentence": 6.84,
+   "syllables_per_word": 1.36,
+   "grade": 3.1
+  },
+  "reasons": {
+   "words": 4314,
+   "sentences": 560,
+   "syllables": 5893,
+   "words_per_sentence": 7.7,
+   "syllables_per_word": 1.366,
+   "grade": 3.5
+  },
+  "n_strings": 339,
+  "n_prose": 168,
+  "n_reasons": 101
+ },
+ "screen_before": {
+  "all": {
+   "words": 1991,
+   "sentences": 354,
+   "syllables": 2833,
+   "words_per_sentence": 5.62,
+   "syllables_per_word": 1.423,
+   "grade": 3.4
+  },
+  "prose": {
+   "words": 1727,
+   "sentences": 232,
+   "syllables": 2412,
+   "words_per_sentence": 7.44,
+   "syllables_per_word": 1.397,
+   "grade": 3.8
+  },
+  "lines": 266
+ },
+ "screen_after": {
+  "all": {
+   "words": 1728,
+   "sentences": 314,
+   "syllables": 2374,
+   "words_per_sentence": 5.5,
+   "syllables_per_word": 1.374,
+   "grade": 2.8
+  },
+  "prose": {
+   "words": 1505,
+   "sentences": 218,
+   "syllables": 2057,
+   "words_per_sentence": 6.9,
+   "syllables_per_word": 1.367,
+   "grade": 3.2
+  },
+  "lines": 211
+ }
+}

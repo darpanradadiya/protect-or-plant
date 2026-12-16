@@ -31,31 +31,33 @@ Streamlit prints a local address (usually http://localhost:8501). Open it in a b
 
 - `data/processed/hex_scored.csv` and `data/processed/hex_master.csv` (hexagon values)
 - `data/app/*.geojson` (hexagon, neighborhood and priority zone outlines in EPSG:4326)
-- `data/DATA_LOG.csv` and `reports/findings_log.md` (shown on the About page)
+- `data/DATA_LOG.csv` (download dates on the How it works page)
 
-The maps use the free CARTO street map. No API key or token is needed. The **Street map** switch above the map turns it off. With no internet the app finds that the street map cannot load, turns the switch off and shows a plain map. The plain map draws the same hexagons and tier labels with no streets or place names. Its label font is served by the app itself from `app/static` (built by `src/build_glyphs.py`). Set `POP_BASEMAP=plain` or `POP_BASEMAP=street` to skip the internet check.
+The maps use the free CARTO street map. No API key or token is needed. The **Background map** control above the map switches between Streets and Plain. With no internet the app finds that the street map cannot load, picks Plain and turns Streets off. The plain map draws the same areas and neighborhood names with no streets. Its label font is served by the app itself from `app/static` (built by `src/build_glyphs.py`). Set `POP_BASEMAP=plain` or `POP_BASEMAP=street` to skip the internet check.
 
 To run only the dashboard, the short list in `app/requirements.txt` is enough.
 
 ### Pages
 
+The app is written for a first-time visitor with no background in trees, heat or data. On screen a hexagon is an "area", and the tiers are five plain priority groups. Every visible word lives in `app/labels.py`. `docs/naming_guide.md` lists the old and new names.
+
 The app has three pages in the top bar. Each one fits the window with no page scroll on screens from 1280x720 to 2560x1440. Long lists scroll inside their own panel. Below 1024 px wide the layout stacks and the page scrolls down.
 
-1. **Explore.** Four key numbers, one filter bar (neighborhood, list, tier, Reset), a large map with six layers (Lists, Tree cover, Tree cover change, Heat, Satellite heat, Low income) and a side panel with three tabs: Plant list, Protect list and Selected hexagon. Click a hexagon on the map to open its card. Click a list row to outline it on the map and read its full reason. Each list downloads as a CSV file. The equity lens re-sorts the plant list by low income share. It never changes who is listed.
-2. **Rules lab.** Sliders for the cutoffs and the heat measure switch, a map of kept, added and dropped hexagons, and tables of the changes. The lists are rebuilt with the same code as the official lists. The official lists never change here.
-3. **About.** How it works, the rules, sources and data dates, data issues and limits, one tab each.
+1. **Map.** It asks: where should Boston plant new trees, and where should it save the trees it has? Up front: Show (Both, Plant trees, Save trees), Choose a neighborhood, Clear filters and three key numbers. A smaller row above the map holds Color the map by (six layers), Background map and the city's tree priority zones. The map key lists the five priority groups with counts: Plant trees: top priority, likely and check on site, and Save trees: top priority and watch. Click a name to show only that group. The side panel has three tabs: Plant trees, Save trees and Area details. Click an area on the map or a list row to read why it was picked, in full sentences, and what to do next. Each list downloads as a CSV file. Sorting by the share of residents with low income never changes who is listed.
+2. **What if?** Four sliders, one per rule, each with a live plain sentence. A map and two lists show which areas would join or leave. The lists are rebuilt with the same code as the main lists. The main lists never change here.
+3. **How it works.** What an area is, the data and its dates, the two rules, the satellite check and the limits, one tab each, plus a glossary that links the plain names to the report's terms.
 
-The **How to use** button opens a three-step guide. Filters stay set when you move between pages.
+**Start here** opens a three-step guide on the first visit and from its button. Filters stay set when you move between pages.
 
 ### Tests
 
-Fast app tests (Streamlit AppTest, about 10 seconds). Every page loads, and every filter, layer, tab, toggle, slider, download, the dialog and Reset are used with their results checked:
+Fast app tests (Streamlit AppTest, about 15 seconds). Every page loads, and every filter, layer, tab, toggle, slider, download, the guide and Clear filters are used with their results checked. `tests/test_labels.py` fails if any internal term (hexagon, tier, percentile and others) shows outside the glossary, or if the text reads above grade 8 on the Flesch-Kincaid scale:
 
 ```bash
-.venv/bin/python -m pytest tests/test_app.py
+.venv/bin/python -m pytest tests/test_app.py tests/test_labels.py
 ```
 
-Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click opens the Selected hexagon tab, a row click outlines the map, and the console has no errors. An offline test blocks every outside request and checks that the plain map, its tier labels and all three pages still work. They also run axe-core accessibility checks, a keyboard test and a speed test. Screenshots go to `reports/figures/test_runs/e2e` and results to `reports/tables/step8_*.json`. Git does not track `reports/figures/test_runs`, since each run saves the screenshots again. Copy a screenshot that the report or a review PDF needs into a tracked folder first. Install the browser once first:
+Browser tests (Playwright, a few minutes). They start the app on a local port and check, at 1280x720, 1366x768, 1440x900, 1920x1080 and 2560x1440, that no page scrolls, panels stay inside the window, every control works, a map click or a row click opens Area details, and the console has no errors. An offline test blocks every outside request and checks that the plain map and all three pages still work. They also run axe-core accessibility checks (WCAG 2.2 AA), a keyboard test, a speed test and five first-visit tasks with click limits (`tests/e2e/test_tasks.py`). Screenshots go to `reports/figures/test_runs/e2e` and results to `reports/tables/step8_*.json`. Git does not track `reports/figures/test_runs`, since each run saves the screenshots again. Copy a screenshot that the report or a review PDF needs into a tracked folder first. Install the browser once first:
 
 ```bash
 .venv/bin/python -m playwright install chromium
@@ -65,7 +67,7 @@ Browser tests (Playwright, a few minutes). They start the app on a local port an
 .venv/bin/python -m pytest tests/e2e
 ```
 
-Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. It also turns the street map off once and checks the plain map. Screenshots go to `reports/figures/test_runs/live`:
+Live check after a push (needs internet). It waits up to 15 minutes for Streamlit Cloud to redeploy, then opens all three pages at 1366x768 and 1920x1080. It also switches the background map to Plain once and back. Screenshots go to `reports/figures/test_runs/live`:
 
 ```bash
 .venv/bin/python -I tests/e2e/live_smoke.py --wait 900

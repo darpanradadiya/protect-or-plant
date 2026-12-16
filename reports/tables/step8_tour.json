@@ -1,50 +1,50 @@
 {
  "1280x720": {
-  "states_checked": 23,
+  "states_checked": 29,
   "states": {
-   "explore": {
+   "map": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Lists": {
+   "layer Recommendations": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Tree cover": {
+   "layer Tree cover today (2024)": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Tree cover change": {
+   "layer Trees gained or lost (2019 to 2024)": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Heat": {
+   "layer Street heat (July 2019)": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Satellite heat": {
+   "layer Ground heat from satellite (2024 and 2025)": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "layer Low income": {
+   "layer Residents with low income": {
     "doc": [
      1280,
      720
@@ -58,35 +58,70 @@
     ],
     "panels": 5
    },
-   "street map off": {
+   "plain map": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "tab Protect list": {
+   "legend Plant trees: top priority": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "tab Selected hexagon": {
+   "legend Plant trees: likely": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "tab Plant list": {
+   "legend Plant trees: check on site": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "equity lens": {
+   "legend Save trees: top priority": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "legend Save trees: watch": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Save trees": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Area details": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "tab Plant trees": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "low income sort": {
     "doc": [
      1280,
      720
@@ -100,63 +135,70 @@
     ],
     "panels": 5
    },
-   "selected hexagon": {
+   "area details": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "rules lab": {
+   "row click": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "rules lab changed": {
+   "what if": {
     "doc": [
      1280,
      720
     ],
     "panels": 5
    },
-   "about": {
+   "what if changed": {
+    "doc": [
+     1280,
+     720
+    ],
+    "panels": 5
+   },
+   "how it works": {
     "doc": [
      1280,
      720
     ],
     "panels": 3
    },
-   "about Rules": {
+   "how 2. The data": {
     "doc": [
      1280,
      720
     ],
     "panels": 3
    },
-   "about Sources and dates": {
+   "how 3. The two rules": {
     "doc": [
      1280,
      720
     ],
     "panels": 3
    },
-   "about Data issues": {
+   "how 4. The satellite check": {
     "doc": [
      1280,
      720
     ],
     "panels": 3
    },
-   "about Limits": {
+   "how 5. Limits": {
     "doc": [
      1280,
      720
     ],
     "panels": 3
    },
-   "about How it works": {
+   "how Glossary": {
     "doc": [
      1280,
      720
@@ -165,69 +207,70 @@
    }
   },
   "actions": [
-   "6 map layers",
-   "zone toggle",
-   "street map switch",
+   "6 map colorings",
+   "priority zone toggle",
+   "background map switch",
+   "5 legend items",
    "3 panel tabs",
-   "equity lens",
-   "How to use dialog",
-   "neighborhood, list, 5 tier pills, Reset",
+   "low income sort",
+   "Start here guide",
+   "neighborhood, Show, Clear filters",
    "map click",
-   "row click and Full card",
+   "row click",
    "2 CSV downloads",
    "Source code link",
-   "Rules lab slider, heat measure, list switch, Reset",
-   "5 About tabs",
+   "What if? slider, heat measure, list switch, reset",
+   "6 How it works tabs",
    "3 nav items, state kept"
   ],
   "console_errors": []
  },
  "1366x768": {
-  "states_checked": 23,
+  "states_checked": 29,
   "states": {
-   "explore": {
+   "map": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Lists": {
+   "layer Recommendations": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Tree cover": {
+   "layer Tree cover today (2024)": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Tree cover change": {
+   "layer Trees gained or lost (2019 to 2024)": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Heat": {
+   "layer Street heat (July 2019)": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Satellite heat": {
+   "layer Ground heat from satellite (2024 and 2025)": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "layer Low income": {
+   "layer Residents with low income": {
     "doc": [
      1366,
      768
@@ -241,35 +284,70 @@
     ],
     "panels": 5
    },
-   "street map off": {
+   "plain map": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "tab Protect list": {
+   "legend Plant trees: top priority": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "tab Selected hexagon": {
+   "legend Plant trees: likely": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "tab Plant list": {
+   "legend Plant trees: check on site": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "equity lens": {
+   "legend Save trees: top priority": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "legend Save trees: watch": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Save trees": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Area details": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "tab Plant trees": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "low income sort": {
     "doc": [
      1366,
      768
@@ -283,63 +361,70 @@
     ],
     "panels": 5
    },
-   "selected hexagon": {
+   "area details": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "rules lab": {
+   "row click": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "rules lab changed": {
+   "what if": {
     "doc": [
      1366,
      768
     ],
     "panels": 5
    },
-   "about": {
+   "what if changed": {
+    "doc": [
+     1366,
+     768
+    ],
+    "panels": 5
+   },
+   "how it works": {
     "doc": [
      1366,
      768
     ],
     "panels": 3
    },
-   "about Rules": {
+   "how 2. The data": {
     "doc": [
      1366,
      768
     ],
     "panels": 3
    },
-   "about Sources and dates": {
+   "how 3. The two rules": {
     "doc": [
      1366,
      768
     ],
     "panels": 3
    },
-   "about Data issues": {
+   "how 4. The satellite check": {
     "doc": [
      1366,
      768
     ],
     "panels": 3
    },
-   "about Limits": {
+   "how 5. Limits": {
     "doc": [
      1366,
      768
     ],
     "panels": 3
    },
-   "about How it works": {
+   "how Glossary": {
     "doc": [
      1366,
      768
@@ -348,69 +433,70 @@
    }
   },
   "actions": [
-   "6 map layers",
-   "zone toggle",
-   "street map switch",
+   "6 map colorings",
+   "priority zone toggle",
+   "background map switch",
+   "5 legend items",
    "3 panel tabs",
-   "equity lens",
-   "How to use dialog",
-   "neighborhood, list, 5 tier pills, Reset",
+   "low income sort",
+   "Start here guide",
+   "neighborhood, Show, Clear filters",
    "map click",
-   "row click and Full card",
+   "row click",
    "2 CSV downloads",
    "Source code link",
-   "Rules lab slider, heat measure, list switch, Reset",
-   "5 About tabs",
+   "What if? slider, heat measure, list switch, reset",
+   "6 How it works tabs",
    "3 nav items, state kept"
   ],
   "console_errors": []
  },
  "1440x900": {
-  "states_checked": 23,
+  "states_checked": 29,
   "states": {
-   "explore": {
+   "map": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Lists": {
+   "layer Recommendations": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Tree cover": {
+   "layer Tree cover today (2024)": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Tree cover change": {
+   "layer Trees gained or lost (2019 to 2024)": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Heat": {
+   "layer Street heat (July 2019)": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Satellite heat": {
+   "layer Ground heat from satellite (2024 and 2025)": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "layer Low income": {
+   "layer Residents with low income": {
     "doc": [
      1440,
      900
@@ -424,35 +510,70 @@
     ],
     "panels": 5
    },
-   "street map off": {
+   "plain map": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "tab Protect list": {
+   "legend Plant trees: top priority": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "tab Selected hexagon": {
+   "legend Plant trees: likely": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "tab Plant list": {
+   "legend Plant trees: check on site": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "equity lens": {
+   "legend Save trees: top priority": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "legend Save trees: watch": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Save trees": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Area details": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "tab Plant trees": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "low income sort": {
     "doc": [
      1440,
      900
@@ -466,63 +587,70 @@
     ],
     "panels": 5
    },
-   "selected hexagon": {
+   "area details": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "rules lab": {
+   "row click": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "rules lab changed": {
+   "what if": {
     "doc": [
      1440,
      900
     ],
     "panels": 5
    },
-   "about": {
+   "what if changed": {
+    "doc": [
+     1440,
+     900
+    ],
+    "panels": 5
+   },
+   "how it works": {
     "doc": [
      1440,
      900
     ],
     "panels": 3
    },
-   "about Rules": {
+   "how 2. The data": {
     "doc": [
      1440,
      900
     ],
     "panels": 3
    },
-   "about Sources and dates": {
+   "how 3. The two rules": {
     "doc": [
      1440,
      900
     ],
     "panels": 3
    },
-   "about Data issues": {
+   "how 4. The satellite check": {
     "doc": [
      1440,
      900
     ],
     "panels": 3
    },
-   "about Limits": {
+   "how 5. Limits": {
     "doc": [
      1440,
      900
     ],
     "panels": 3
    },
-   "about How it works": {
+   "how Glossary": {
     "doc": [
      1440,
      900
@@ -531,69 +659,70 @@
    }
   },
   "actions": [
-   "6 map layers",
-   "zone toggle",
-   "street map switch",
+   "6 map colorings",
+   "priority zone toggle",
+   "background map switch",
+   "5 legend items",
    "3 panel tabs",
-   "equity lens",
-   "How to use dialog",
-   "neighborhood, list, 5 tier pills, Reset",
+   "low income sort",
+   "Start here guide",
+   "neighborhood, Show, Clear filters",
    "map click",
-   "row click and Full card",
+   "row click",
    "2 CSV downloads",
    "Source code link",
-   "Rules lab slider, heat measure, list switch, Reset",
-   "5 About tabs",
+   "What if? slider, heat measure, list switch, reset",
+   "6 How it works tabs",
    "3 nav items, state kept"
   ],
   "console_errors": []
  },
  "1920x1080": {
-  "states_checked": 23,
+  "states_checked": 29,
   "states": {
-   "explore": {
+   "map": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Lists": {
+   "layer Recommendations": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Tree cover": {
+   "layer Tree cover today (2024)": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Tree cover change": {
+   "layer Trees gained or lost (2019 to 2024)": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Heat": {
+   "layer Street heat (July 2019)": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Satellite heat": {
+   "layer Ground heat from satellite (2024 and 2025)": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "layer Low income": {
+   "layer Residents with low income": {
     "doc": [
      1920,
      1080
@@ -607,35 +736,70 @@
     ],
     "panels": 5
    },
-   "street map off": {
+   "plain map": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "tab Protect list": {
+   "legend Plant trees: top priority": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "tab Selected hexagon": {
+   "legend Plant trees: likely": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "tab Plant list": {
+   "legend Plant trees: check on site": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "equity lens": {
+   "legend Save trees: top priority": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "legend Save trees: watch": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Save trees": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Area details": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "tab Plant trees": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "low income sort": {
     "doc": [
      1920,
      1080
@@ -649,63 +813,70 @@
     ],
     "panels": 5
    },
-   "selected hexagon": {
+   "area details": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "rules lab": {
+   "row click": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "rules lab changed": {
+   "what if": {
     "doc": [
      1920,
      1080
     ],
     "panels": 5
    },
-   "about": {
+   "what if changed": {
+    "doc": [
+     1920,
+     1080
+    ],
+    "panels": 5
+   },
+   "how it works": {
     "doc": [
      1920,
      1080
     ],
     "panels": 3
    },
-   "about Rules": {
+   "how 2. The data": {
     "doc": [
      1920,
      1080
     ],
     "panels": 3
    },
-   "about Sources and dates": {
+   "how 3. The two rules": {
     "doc": [
      1920,
      1080
     ],
     "panels": 3
    },
-   "about Data issues": {
+   "how 4. The satellite check": {
     "doc": [
      1920,
      1080
     ],
     "panels": 3
    },
-   "about Limits": {
+   "how 5. Limits": {
     "doc": [
      1920,
      1080
     ],
     "panels": 3
    },
-   "about How it works": {
+   "how Glossary": {
     "doc": [
      1920,
      1080
@@ -714,69 +885,70 @@
    }
   },
   "actions": [
-   "6 map layers",
-   "zone toggle",
-   "street map switch",
+   "6 map colorings",
+   "priority zone toggle",
+   "background map switch",
+   "5 legend items",
    "3 panel tabs",
-   "equity lens",
-   "How to use dialog",
-   "neighborhood, list, 5 tier pills, Reset",
+   "low income sort",
+   "Start here guide",
+   "neighborhood, Show, Clear filters",
    "map click",
-   "row click and Full card",
+   "row click",
    "2 CSV downloads",
    "Source code link",
-   "Rules lab slider, heat measure, list switch, Reset",
-   "5 About tabs",
+   "What if? slider, heat measure, list switch, reset",
+   "6 How it works tabs",
    "3 nav items, state kept"
   ],
   "console_errors": []
  },
  "2560x1440": {
-  "states_checked": 23,
+  "states_checked": 29,
   "states": {
-   "explore": {
+   "map": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Lists": {
+   "layer Recommendations": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Tree cover": {
+   "layer Tree cover today (2024)": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Tree cover change": {
+   "layer Trees gained or lost (2019 to 2024)": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Heat": {
+   "layer Street heat (July 2019)": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Satellite heat": {
+   "layer Ground heat from satellite (2024 and 2025)": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "layer Low income": {
+   "layer Residents with low income": {
     "doc": [
      2560,
      1440
@@ -790,35 +962,70 @@
     ],
     "panels": 5
    },
-   "street map off": {
+   "plain map": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "tab Protect list": {
+   "legend Plant trees: top priority": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "tab Selected hexagon": {
+   "legend Plant trees: likely": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "tab Plant list": {
+   "legend Plant trees: check on site": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "equity lens": {
+   "legend Save trees: top priority": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "legend Save trees: watch": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Save trees": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Area details": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "tab Plant trees": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "low income sort": {
     "doc": [
      2560,
      1440
@@ -832,63 +1039,70 @@
     ],
     "panels": 5
    },
-   "selected hexagon": {
+   "area details": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "rules lab": {
+   "row click": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "rules lab changed": {
+   "what if": {
     "doc": [
      2560,
      1440
     ],
     "panels": 5
    },
-   "about": {
+   "what if changed": {
+    "doc": [
+     2560,
+     1440
+    ],
+    "panels": 5
+   },
+   "how it works": {
     "doc": [
      2560,
      1440
     ],
     "panels": 3
    },
-   "about Rules": {
+   "how 2. The data": {
     "doc": [
      2560,
      1440
     ],
     "panels": 3
    },
-   "about Sources and dates": {
+   "how 3. The two rules": {
     "doc": [
      2560,
      1440
     ],
     "panels": 3
    },
-   "about Data issues": {
+   "how 4. The satellite check": {
     "doc": [
      2560,
      1440
     ],
     "panels": 3
    },
-   "about Limits": {
+   "how 5. Limits": {
     "doc": [
      2560,
      1440
     ],
     "panels": 3
    },
-   "about How it works": {
+   "how Glossary": {
     "doc": [
      2560,
      1440
@@ -897,19 +1111,20 @@
    }
   },
   "actions": [
-   "6 map layers",
-   "zone toggle",
-   "street map switch",
+   "6 map colorings",
+   "priority zone toggle",
+   "background map switch",
+   "5 legend items",
    "3 panel tabs",
-   "equity lens",
-   "How to use dialog",
-   "neighborhood, list, 5 tier pills, Reset",
+   "low income sort",
+   "Start here guide",
+   "neighborhood, Show, Clear filters",
    "map click",
-   "row click and Full card",
+   "row click",
    "2 CSV downloads",
    "Source code link",
-   "Rules lab slider, heat measure, list switch, Reset",
-   "5 About tabs",
+   "What if? slider, heat measure, list switch, reset",
+   "6 How it works tabs",
    "3 nav items, state kept"
   ],
   "console_errors": []

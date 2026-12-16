@@ -2,7 +2,7 @@
 
 Run:
     .venv/bin/python -I src/build_handouts.py 14.2   # final presentation folder (deck, script, Q&A, README)
-    .venv/bin/python -I src/build_handouts.py 15.2   # reflection and peer evaluations (Word and PDF) from markdown
+    .venv/bin/python -I src/build_handouts.py 15.2   # the reflection (Word and PDF) from markdown
     .venv/bin/python -I src/build_handouts.py upload # fill each folder's UPLOAD subfolder, write the checklist
 
 The converter reads a small markdown subset: # headings, paragraphs, | tables |, - bullets, **bold** and `code`.
@@ -428,11 +428,8 @@ def build_152() -> None:
             body=11.5, title="Individual Reflection", author="Darpan Radadiya")
     to_pdf(blocks, DIR_152 / "Darpan_Radadiya_Individual_Reflection.pdf", footer="Darpan Radadiya | ALY6980",
            body=11.5, title="Individual Reflection", author="Darpan Radadiya")
-    peers = parse((DIR_152 / "Darpan_Radadiya_Peer_Evaluations.md").read_text())
-    new_page = lambda h: h in ("Jierong Zhang", "Kuan-Yu Chen")  # one survey per page
-    for out, fn in [(".docx", to_docx), (".pdf", to_pdf)]:
-        fn(peers, DIR_152 / f"Darpan_Radadiya_Peer_Evaluations{out}", footer="Darpan Radadiya | ALY6980",
-           body=11.5, break_before=new_page, title="Peer Evaluations", author="Darpan Radadiya")
+    # The peer evaluations fill the course's own template (template/ in the 15.2 folder) with
+    # working/fill_peer_template.py, so this script no longer builds them.
     for f in sorted(DIR_152.iterdir()):
         if f.is_file() and f.name != ".DS_Store":
             print(f"{f.relative_to(ROOT)}: {f.stat().st_size / 1e3:.0f} KB")
@@ -458,7 +455,7 @@ TODO = {
     "14.3": "Agree who uploads. If Canvas rejects the full zip for size, upload the NoRawData zip instead. It sits "
             "one folder above UPLOAD.",
     "15.1": "Upload the PDF.",
-    "15.2": "Upload both PDFs. If Canvas has its own peer survey form, enter the same ratings there.",
+    "15.2": "Upload both PDFs together. The evaluations template asks to go with the reflection.",
 }
 
 
@@ -533,7 +530,7 @@ Each file says whether it changed since the last upload. Files to upload again: 
 - 14.2: the speaker script and the Q&A prep. They help the presenters.
 - 14.3: the NoRawData zip (a backup) and the two unzipped folders (for checking).
 - 15.1: the LaTeX working folder and the Word copy.
-- 15.2: the markdown sources and the Word copies.
+- 15.2: the reflection markdown, the Word copies, the blank template and the old standard evaluations.
 
 Refresh after any rebuild: `.venv/bin/python -I src/build_handouts.py upload`. After uploading, delete `submissions/UPLOADED_BEFORE.json`.
 """

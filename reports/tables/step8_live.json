@@ -1,35 +1,33 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-10 17:27",
+ "checked": "2026-12-16 16:09",
  "sizes": {
   "1366x768": {
    "pages": {
-    "Explore": {
+    "Map": {
      "fits": true,
      "panels": 5
     },
-    "Rules lab": {
+    "What if?": {
      "fits": true,
      "panels": 5
     },
-    "About": {
+    "How it works": {
      "fits": true,
      "panels": 3
     }
    },
-   "load_s": 7.7,
+   "load_s": 9.6,
    "numbers": {
-    "Hexagons screened": "553",
-    "Protect hexagons shown": "35",
-    "Plant hexagons shown": "66"
+    "Areas to plant trees": "66",
+    "Areas to save trees": "35"
    },
-   "layers": [
-    "Lists",
-    "Tree cover",
-    "Tree cover change",
-    "Heat",
-    "Satellite heat",
-    "Low income"
+   "legend": [
+    "Plant trees: top priority (47)",
+    "Plant trees: likely (16)",
+    "Plant trees: check on site (3)",
+    "Save trees: top priority (15)",
+    "Save trees: watch (20)"
    ],
    "plain_map": {
     "style": "plain",
@@ -38,50 +36,47 @@
     ]
    },
    "console_errors_app": [],
-   "console_errors_other": 3,
+   "console_errors_other": 4,
    "result": "pass"
   },
   "1920x1080": {
    "pages": {
-    "Explore": {
+    "Map": {
      "fits": true,
      "panels": 5
     },
-    "Rules lab": {
+    "What if?": {
      "fits": true,
      "panels": 5
     },
-    "About": {
+    "How it works": {
      "fits": true,
      "panels": 3
     }
    },
-   "load_s": 8.4,
+   "load_s": 9.5,
    "numbers": {
-    "Hexagons screened": "553",
-    "Protect hexagons shown": "35",
-    "Plant hexagons shown": "66"
+    "Areas to plant trees": "66",
+    "Areas to save trees": "35"
    },
-   "layers": [
-    "Lists",
-    "Tree cover",
-    "Tree cover change",
-    "Heat",
-    "Satellite heat",
-    "Low income"
+   "legend": [
+    "Plant trees: top priority (47)",
+    "Plant trees: likely (16)",
+    "Plant trees: check on site (3)",
+    "Save trees: top priority (15)",
+    "Save trees: watch (20)"
    ],
    "console_errors_app": [],
-   "console_errors_other": 2,
+   "console_errors_other": 4,
    "result": "pass"
   }
  },
- "redeploy_wait_s": 9,
- "expected_layers": [
-  "Lists",
-  "Tree cover",
-  "Tree cover change",
-  "Heat",
-  "Satellite heat",
-  "Low income"
+ "redeploy_wait_s": 10,
+ "expected_legend": [
+  "Plant trees: top priority (47)",
+  "Plant trees: likely (16)",
+  "Plant trees: check on site (3)",
+  "Save trees: top priority (15)",
+  "Save trees: watch (20)"
  ]
 }

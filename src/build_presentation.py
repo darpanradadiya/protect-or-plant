@@ -69,8 +69,6 @@ PARTS = [("The question", "Why heat and tree cover matter, and who will use the 
          ("Results", "Two short lists, checked from space and tested for stability", "Two lists, checked and tested"),
          ("Demo and advice", "The live dashboard, the limits and where to start", "Live dashboard and advice")]
 PART_SECONDS = 300
-TIER_A = "lost at least 1 point in both periods"
-TIER_B = "lost at least 1 point from 2019 to 2024, but not also from 2014 to 2019"
 
 
 # ---------------------------------------------------------------- low level helpers
@@ -175,6 +173,15 @@ def callout(slide, x, y, w, number: str, label: str, color=INK, size=44, h=1.45)
     """A big number with a plain label under it."""
     return text(slide, "Callout", x, y, w, h,
                 [[(number, {"bold": True, "size": size, "color": color})], [(label, {"size": BODY})]], space=2)
+
+
+EXPLAIN = 18  # pt: the plain reading line on a results slide (how to read the chart, then what it means)
+
+
+def explain(slide, x, y, w, h, paras, size=EXPLAIN, space=0):
+    """One short plain line under or beside a chart. check_presentation.py allows 18 pt here, and 45 words
+    on a slide that has one."""
+    return text(slide, "Explain", x, y, w, h, paras if isinstance(paras, list) else [paras], size=size, space=space)
 
 
 def card(slide, x, y, w, h, heading, body, color=INK, size=24):
@@ -427,13 +434,13 @@ A long list would not help a small crew. So the answer must be a short list, wit
     # 6. Audiences
     s = d.slide("Each audience finds its answer on one dashboard page", part=1, seconds=40,
                 source="Personas: Roux Institute (n.d.), Analytical LEAP framework.", notes="""
-We planned for five audiences, using the Analytical LEAP framework. Each one finds its answer on one dashboard page. Senior leaders read the key numbers and the map on Explore. Urban forestry planners use both lists, the hexagon cards and the CSV downloads. Planners are the main users, because they plan the site visits. The city data team uses the About page for sources, dates and data issues. Analysts use the Rules lab, the code and the tests. City staff get a plain card for any hexagon.""")
+We planned for five audiences, using the Analytical LEAP framework. Each one finds its answer on one dashboard page. Senior leaders read the key numbers and the map on the Map page. Urban forestry planners use both lists, the area details and the CSV downloads. Planners are the main users, because they plan the site visits. The city data team uses How it works for sources, dates and data issues. Analysts use the What if? page, the code and the tests. City staff get plain area details for any hexagon.""")
     table(s, X0, 1.85, X1 - X0, [4.2, X1 - X0 - 4.2], None,
-          [["Senior leaders", "Explore: key numbers, map"],
-           ["Planners", "Explore: lists, cards, CSV files"],
-           ["Data team", "About: sources, data issues"],
-           ["Analysts", "Rules lab, code, tests"],
-           ["City staff", "Selected hexagon card"]], size=24, row_h=0.8)
+          [["Senior leaders", "Map: key numbers, map"],
+           ["Planners", "Map: lists, area details, CSV files"],
+           ["Data team", "How it works: sources, data issues"],
+           ["Analysts", "What if?, code, tests"],
+           ["City staff", "Area details for any hexagon"]], size=24, row_h=0.8)
 
     # 7. Data
     s = d.slide("553 of 682 hexagons had data good enough to screen", part=1, seconds=50,
@@ -496,30 +503,40 @@ Step 1 cleans and joins the data, and keeps 553 hexagons. Step 2 ranks air tempe
     # 11. Canopy and heat maps
     s = d.slide("Tree cover and heat mirror each other across Boston", part=2, seconds=50,
                 source=f"Data: {canopy}; {heatwatch}.", notes="""
-On the left is tree cover in 2024. Darker green means more cover. The southwest is leafy, and the harbor edge and downtown are bare. Median cover is 24.7 percent across the 553 hexagons.
-On the right is our final heat rank from July 2019. Darker red means hotter. A value of 80 means hotter than 80 percent of hexagons. The pattern is almost the reverse of tree cover. The hottest places sit near the harbor and downtown. The coolest are in the leafy southwest. So where trees are thin, heat tends to be high. This is what the two lists build on.""")
+This slide shows two maps of the 553 screened hexagons. On the left is tree cover in 2024. Darker green means more cover. Median cover is 24.7 percent. On the right is our heat rank from July 2019. Darker red means hotter. A value of 80 means hotter than 80 percent of hexagons.
+What does it mean? The two maps are close to mirror images. The leafy southwest is cool. The bare harbor edge and downtown are hot.
+Why does it matter? Where trees are thin, heat tends to be high. So new trees can go where they cool the most people. Both lists build on this pattern.""")
     for x, head, fig in [(X0, "Tree cover, 2024", "slide_canopy_map.png"),
                          (6.88, "Heat rank, July 2019", "slide_heat_map.png")]:
         text(s, "Caption", x, 1.6, 5.85, 0.5, [head], size=22, bold=True, align=PP_ALIGN.CENTER)
-        picture(s, FIG / fig, x, 2.1, 5.85, Y1 - 2.1)
+        picture(s, FIG / fig, x, 2.1, 5.85, 3.75)
+    explain(s, X0, 5.95, X1 - X0, 0.5,
+            "Darker green: more trees. Darker red: hotter. Where trees are thin, heat runs high.",
+            )
 
     # 12. Clusters
     s = d.slide("Heat clusters around the harbor", part=2, seconds=50,
                 source=f"Data: {heatwatch}. Methods: Anselin (1995); Benjamini and Hochberg (1995).", notes="""
-Heat is not scattered at random. It clusters. Moran's I measures how alike neighbors are. A value near 1 means neighbors are very alike. For our heat rank it is 0.917, which is very strong.
-Local Moran's I then finds the clusters, following Anselin (1995). Red hexagons are hot spots, which are hot places with hot neighbors. They run along the harbor, through South Boston, East Boston and Charlestown. Blue cool spots fill the southwest. We applied a false discovery rate correction, and 120 hot spots remain. The correction removes likely chance hits. And 62 of the 66 plant hexagons sit inside a hot spot.""")
+This map shows where heat clusters. Moran's I measures how alike neighbors are. A value near 1 means neighbors are very alike. Ours is 0.917, which is very strong. Local Moran's I then finds the clusters, following Anselin (1995). Red hexagons are hot spots, which are hot places with hot neighbors. Blue cool spots fill the southwest. After a false discovery rate correction, 120 hot spots remain.
+What does it mean? Heat forms one belt along the harbor, not scattered spots. And 62 of the 66 plant hexagons sit inside a hot spot.
+Why does it matter? Site visits can be grouped by area, which saves crew time.""")
     picture(s, FIG / "slide_lisa.png", X0, Y0, 6.9, Y1 - Y0, align="left")
     callout(s, 7.9, 1.85, 4.8, "0.917", "Moran's I. Near 1 means neighbors are very alike.", h=1.7)
     callout(s, 7.9, 3.75, 4.8, "62 of 66", "plant hexagons sit in a hot spot", h=1.7)
+    explain(s, 7.9, 5.55, 4.8, 0.92, "Red: hot places with hot neighbors. Heat forms one harbor belt, not scattered spots.")
 
     # 13. Income
     s = d.slide("Lower income areas have less shade and more heat", part=2, seconds=60,
                 source=f"Data: Boston Maps (2017); U.S. Census Bureau (n.d.); {canopy}; {heatwatch}.", notes="""
-Next, we looked at income. We split the 482 hexagons with residents into five equal groups, Q1 to Q5. Q1 has the smallest low income share, and Q5 the largest. Median cover falls from 34.6 percent in Q1 to 21.2 percent in Q5. The median heat rank rises from 0.24 to 0.66. So lower income areas have less shade and more heat. But the groups overlap a lot, so this is a tendency, not a rule.
-Here is the key point for later. Q5 runs hotter than average. But most of it sits below the plant cutoff of 0.80. Only 12 of its 97 hexagons make the plant list. Keep this in mind for the results.
+This chart splits the 482 hexagons with residents into five equal income groups. Each bar is one group. Q1 has the smallest low income share, and Q5 the largest. Median tree cover falls from 34.6 percent in Q1 to 21.2 percent in Q5. Median heat rank rises from 0.24 to 0.66. The dashed line is the plant cutoff of 0.80.
+What does it mean? Lower income areas have less shade and more heat. But the groups overlap a lot, so this is a tendency, not a rule.
+Why does it matter? Q5 runs hot, but most of it sits below the cutoff. Only 12 of its 97 hexagons make the plant list. Keep this in mind for the results.
 [Transition]
 Next, Part 3 shows the two lists and how well they hold up.""")
-    picture(s, FIG / "slide_income.png", X0, Y0, X1 - X0, 4.05)
+    picture(s, FIG / "slide_income.png", X0, Y0, X1 - X0, 3.55)
+    explain(s, X0, 5.25, X1 - X0, 0.5,
+            "Each bar is one income group, from Q1 (fewest low income residents) to Q5 (most).",
+            )
     text(s, "Body", X0, 5.8, X1 - X0, 0.7,
          ["Q5, the highest low income group: heat rank 0.66, but only 12 of 97 on the plant list."], size=22)
 
@@ -530,8 +547,9 @@ Part 3 is the results. We show two short lists and check them from space. Then w
     # 15. Rules
     s = d.slide("Two plain rules decide each list", part=3, seconds=60,
                 source="Source: project rules file, src/rules.py. Cutoffs are percentiles of the 553 hexagons.", notes="""
-Here are the rules in plain words. All cutoffs live in one rules file. The protect list wants leafy places that are losing trees. Leafy means 2019 cover in the top third, 31.5 percent or more. Losing means a drop of at least 1 point by 2024. Smaller changes count as noise. Tier A also lost at least 1 point from 2014 to 2019. So Tier A comes first. Tier B lost at least 1 point from 2019 to 2024. But Tier B did not also lose 1 point from 2014 to 2019.
-The plant list wants hot places with few trees. Hot means hotter than 80 percent of hexagons. Few trees means 2024 cover in the barest fifth, 13 percent or less. Then the satellite check sets the plant tiers. Income and priority zones never enter a rule.""")
+This slide shows the two rules in plain words. All cutoffs live in one rules file. The protect list wants leafy places that are losing trees. Leafy means 2019 cover in the top third, 31.5 percent or more. Losing means a drop of at least 1 point by 2024. Smaller changes count as noise. Tier A also lost at least 1 point from 2014 to 2019. It comes first. Tier B lost trees only in the recent period.
+The plant list wants hot places with few trees. Hot means hotter than 80 percent of hexagons. Few trees means 2024 cover of 13 percent or less. The satellite check then sets the plant tiers.
+Why does it matter? Each flag has a reason a planner can repeat in one sentence. Income and priority zones never enter a rule.""")
     for i, (head, body, color) in enumerate([
             ("Protect", "Leafy in 2019, and lost 1 point or more by 2024", GREEN),
             ("Plant", "Hotter than 80% of hexagons, with 13% cover or less", RED),
@@ -544,28 +562,33 @@ The plant list wants hot places with few trees. Hot means hotter than 80 percent
         text(s, "Card text", 3.6, y, X1 - 3.8, 1.38, [body], size=26, anchor=MSO_ANCHOR.MIDDLE)
 
     # 16. Lists map
-    s = d.slide("Protect 35 places in the leafy south, plant 66 by the harbor", part=3, seconds=50,
+    s = d.slide("Protect 35 places in the leafy south, plant 66 by the harbor", part=3, seconds=55,
                 source=f"Data: {canopy}; {heatwatch}.", notes="""
-Here are both lists on one map. Green shows the protect list, with 35 hexagons. Dark green is Tier A, which lost at least 1 point in both periods. Light green is Tier B, with no such loss from 2014 to 2019. Hyde Park has 17, Mattapan 8 and West Roxbury 5. The top one is P-28 in Hyde Park. It lost 3.0 points of cover by 2024, about 1.9 acres.
-Red and orange show the plant list, with 66 hexagons. South Boston and the South Boston Waterfront have 12 each. Charlestown has 9 and East Boston has 8. The top one is X-13 in South Boston. It is hotter than 99 percent of hexagons, with 2.9 percent cover.""")
+This map shows both lists. Green is the protect list, with 35 hexagons. Dark green is Tier A, which lost trees in both periods. Light green is Tier B, which lost trees only from 2019 to 2024. Hyde Park has 17, Mattapan 8 and West Roxbury 5. Red and orange are the 66 plant hexagons, shaded by satellite tier. South Boston and its Waterfront have 12 each. Charlestown has 9 and East Boston 8.
+What does it mean? The two jobs sit in different parts of the city. Saving trees is a job for the leafy south. Planting is a job for the harbor.
+Why does it matter? The city can plan the two jobs as separate field routes.""")
     picture(s, FIG / "slide_lists_map.png", X0, Y0, 6.6, Y1 - Y0, align="left")
     x, w = 7.65, X1 - 7.65
-    rect(s, "List bar", x, 1.8, 0.07, 2.85, fill=GREEN)
-    text(s, "List key", x + 0.3, 1.7, w - 0.3, 3.05, [
+    rect(s, "List bar", x, 1.8, 0.07, 1.75, fill=GREEN)
+    text(s, "List key", x + 0.3, 1.7, w - 0.3, 1.95, [
         [("35 protect", {"bold": True, "size": 40, "color": GREEN})],
-        [("A: ", {"bold": True}), (TIER_A, {})],
-        [("B: ", {"bold": True}), (TIER_B, {})]], size=20, space=8)
-    rect(s, "List bar", x, 4.95, 0.07, 1.4, fill=RED)
-    text(s, "List key", x + 0.3, 4.85, w - 0.3, 1.6, [
+        [("A: ", {"bold": True}), ("lost trees in both periods", {})],
+        [("B: ", {"bold": True}), ("lost trees 2019 to 2024 only", {})]], size=20, space=8)
+    rect(s, "List bar", x, 3.95, 0.07, 2.4, fill=RED)
+    text(s, "List key", x + 0.3, 3.85, w - 0.3, 2.6, [
         [("66 plant", {"bold": True, "size": 40, "color": RED})],
-        [("Tiers from the satellite check", {})]], size=20, space=8)
+        [("1: ", {"bold": True}), ("still hot in 2024 and 2025 satellite images", {})],
+        [("2: ", {"bold": True}), ("mixed, or on the shore", {})],
+        [("3: ", {"bold": True}), ("not confirmed", {})]], size=20, space=8)
 
     # 17. Satellite check
     s = d.slide("47 of 66 plant hexagons are still hot from space", part=3, seconds=60,
                 source="Data: Earth Resources Observation and Science Center (2020), read through "
                        "Microsoft Open Source et al. (2022).", notes="""
-The heat data is from 2019. So are these places still hot? We used Landsat surface heat from six clear summer scenes in 2024 and 2025. We ranked it the same way as the 2019 heat. Of the 111 hexagons hot in 2019, 78 still look hot from space.
-On the plant list, 47 are still hot. They form Tier 1. Another 16 are mixed, or sit on the shore. There the satellite blurs water and land. They form Tier 2. Only 3 are not confirmed: AA-10, Y-9 and Y-10. All three are dense blocks near downtown. Our hypothesis is street level versus rooftop. Heat Watch measured air from a car, and Landsat sees roofs. A field visit could test that.""")
+The heat data is from 2019. So are these places still hot? We ranked Landsat surface heat from six clear summer scenes in 2024 and 2025. Still hot means hotter than 6 in 10 hexagons from space.
+Of the 66 plant hexagons, 47 are still hot. They form Tier 1. Another 16 are mixed, or sit on the shore. There, pixels blur water and land. They form Tier 2. Only 3 are not confirmed: AA-10, Y-9 and Y-10. All three are dense blocks near downtown. Our hypothesis is street level versus rooftop.
+What does it mean? The list is not a one-day accident. Of 111 hexagons hot in 2019, 78 are still hot.
+Why does it matter? The city can start with Tier 1 with more confidence.""")
     gap = 0.4
     cw = (X1 - X0 - 2 * gap) / 3
     for i, (num, tier, label) in enumerate([("47", "Tier 1", "Still hot from space"),
@@ -579,31 +602,37 @@ On the plant list, 47 are still hot. They form Tier 1. Another 16 are mixed, or 
              space=0)
         text(s, "Card text", x + 0.35, y + 1.75, cw - 0.6, 1.45,
              [[(tier, {"bold": True, "color": RED})], [(label, {})]], size=22, space=4)
-    text(s, "Body", X0, 5.45, X1 - X0, 0.6, ["Of 111 hexagons hot in 2019, 78 are still hot."], size=24, color=MUTED)
+    text(s, "Body", X0, 5.3, X1 - X0, 0.55, ["Of 111 hexagons hot in 2019, 78 are still hot."], size=24, color=MUTED)
+    explain(s, X0, 5.95, X1 - X0, 0.5,
+            "Still hot: hotter than 6 in 10 hexagons from space.")
 
     # 18. Sensitivity
-    s = d.slide("The plant list holds up; the protect list is less stable", part=3, seconds=55,
+    s = d.slide("The plant list holds up; the protect list is less stable", part=3, seconds=50,
                 source="Source: project sensitivity test, 10 scenarios, one rule changed at a time.", notes="""
-Do the lists hold up? We changed one rule at a time, in 10 scenarios. Each bar on the chart is one scenario. An overlap of 1 means the same list as the official one.
-The plant list is steady. Its overlap stays between 0.75 and 0.88. In all, 52 of 66 plant hexagons are core. Core means kept in at least 5 of 6 plant scenarios. For protect, core means at least 3 of 4 scenarios.
-The protect list is less stable, and we want to say that plainly. Its overlap runs from 0.54 to 0.81. A stricter loss cutoff of 1.5 points drops 16 hexagons. Many leafy places lost close to 1 point. Still, 28 of 35 protect hexagons are core.""")
+Do the lists hold up? We changed one rule at a time, in 10 scenarios. Each bar is one scenario. Overlap is the share of places both lists hold. So 1 means the same list, and a shorter bar means more places moved.
+The plant bars stay between 0.75 and 0.88. Of 66 plant hexagons, 52 are core, in at least 5 of 6 scenarios. The protect bars run from 0.54 to 0.81. A loss cutoff of 1.5 points drops 16 hexagons. Still, 28 of 35 protect hexagons are core.
+What does it mean? The plant list is steady, and the protect list less so.
+Why does it matter? Core places are the safest first visits.""")
     picture(s, FIG / "slide_sensitivity.png", X0, Y0, 7.4, Y1 - Y0, align="left")
-    callout(s, 8.5, 1.8, 4.2, "52 of 66", "plant hexagons are core", color=RED, h=1.5)
-    callout(s, 8.5, 3.4, 4.2, "28 of 35", "protect hexagons are core", color=GREEN, h=1.5)
-    text(s, "Body", 8.5, 5.1, 4.2, 1.35, ["Core: kept in at least 5 of 6 plant or 3 of 4 protect scenarios."],
+    callout(s, 8.5, 1.75, 4.2, "52 of 66", "plant hexagons are core", color=RED, h=1.25)
+    callout(s, 8.5, 3.05, 4.2, "28 of 35", "protect hexagons are core", color=GREEN, h=1.25)
+    text(s, "Body", 8.5, 4.35, 4.2, 1.1, ["Core: kept in at least 5 of 6 plant or 3 of 4 protect scenarios."],
          size=20, color=MUTED)
+    explain(s, 8.5, 5.5, 4.2, 0.95, "Overlap: the share of places both lists hold. Shorter bars moved more places.")
 
     # 19. Priority zones and equity
     s = d.slide("The tool agrees with priority zones and adds 40 new places", part=3, seconds=65,
                 source="Data: City of Boston Department of Innovation and Technology (2025); Boston Maps (2017). "
                        "Context: Hoffman et al. (2020).", notes="""
-The Urban Forest Plan marks priority zones for trees. We never used them in a rule. We compared the lists with them afterward. In all, 39 percent of plant hexagons sit in a zone. That compares with 18 percent of all hexagons. So the tool agrees with the city's own priorities. It also finds 40 plant hexagons outside the zones. Those are new places to look.
-Now the equity finding. Hoffman et al. (2020) showed that housing history shaped where heat falls. In Boston, lower income hexagons do run hotter than average. Take Q5, the highest low income group. Only 12 of its 97 hexagons make the list. So a strict heat cutoff can skip hot, lower income places. That is why equity stays as context, with an equity lens in the app. Read the plant list next to the priority zones.
+This chart compares the plant list with city priority layers. Each pair of bars is one layer. Red is the plant list, and gray is all screened hexagons. We never used these layers in a rule. In all, 39 percent of plant hexagons sit in a priority zone. That compares with 18 percent of all hexagons. So the tool agrees with the city's own priorities. It also finds 40 plant hexagons outside the zones. Those are new places to look.
+Hoffman et al. (2020) showed that housing history shaped where heat falls. In Boston's highest low income group, only 12 of 97 hexagons make it. So a strict heat cutoff can skip hot, lower income places.
+Why does it matter? Read the plant list next to the priority zones. The app can also sort it by low income share.
 [Transition]
 Next, in Part 4, we show the live dashboard and our advice.""")
     picture(s, FIG / "slide_priority.png", X0, Y0, 6.4, 4.0, align="left")
     callout(s, 7.4, 1.65, 5.3, "39% vs 18%", "in a priority zone: plant list vs all", color=RED, h=1.5)
     callout(s, 7.4, 3.2, 5.3, "40", "new places outside the zones", h=1.5)
+    explain(s, 7.4, 4.75, 5.3, 0.92, "Each pair of bars is one city layer. Red: plant list. Gray: all screened hexagons.")
     rect(s, "Card background", X0, 5.75, X1 - X0, 0.7)
     text(s, "Body", X0 + 0.25, 5.75, X1 - X0 - 0.5, 0.7,
          ["**Equity:** a strict heat cutoff can skip hot, lower income places."],
@@ -615,7 +644,7 @@ Part 4 is the demo and our advice. We show the live dashboard, then the limits a
 
     # 21. Live demo (notes filled in below, once the backup slide numbers are known)
     demo = d.slide("Live demo: where to look first, and why", part=4, seconds=180, notes="DEMO")
-    picture(demo, FIG / "demo_1_explore.png", X0, Y0, 8.7, Y1 - Y0, align="left", name="Screenshot")
+    picture(demo, FIG / "demo_1_map.png", X0, Y0, 8.7, Y1 - Y0, align="left", name="Screenshot")
     picture(demo, qr_app, 9.85, 1.75, 2.6, 2.6, name="QR code")
     text(demo, "Body", 9.4, 4.5, 3.4, 1.4, ["protect-or-plant", ".streamlit.app"], size=20, align=PP_ALIGN.CENTER,
          space=0)  # split at the dot, not at the hyphen
@@ -668,7 +697,11 @@ Thank you for listening. The live app and the code are both public. The QR codes
     s = d.slide("Most plant hexagons are still hot in the satellite data", kind="backup",
                 source="Data: Earth Resources Observation and Science Center (2020); Museum of Science, Boston (2019).",
                 notes="Backup. Each dot is a plant hexagon: 2019 heat rank against the satellite rank.")
-    picture(s, FIG / "slide_satellite.png", X0, Y0, X1 - X0, Y1 - Y0)
+    picture(s, FIG / "slide_satellite.png", X0, Y0, 6.4, Y1 - Y0, align="left")
+    explain(s, 7.2, 1.9, X1 - 7.2, 4.4,
+            ["Across: heat rank, July 2019. Up: satellite rank, 2024 and 2025.",
+             "Shaded: hot enough for the plant list.",
+             "Dots above the top dashed line are still hot. Most plant hexagons are."], size=20, space=14)
     s = d.slide("Key data issues and how we handled them", kind="backup",
                 source="Source: project findings log, 59 issues.", notes="Backup. Six of the 59 findings log issues.")
     table(s, X0, 1.7, X1 - X0, [3.0, 5.4, X1 - X0 - 8.4], ["Issue", "Evidence", "How we handled it"],
@@ -695,15 +728,15 @@ Backup. Moran's I is one number for the whole map. Near 1 means neighbors are ve
           "Heat rank: **0.917**. Tree cover change 2019 to 2024: **0.27**",
           "**Local Moran's I:** finds hot spots and cool spots",
           "A false discovery rate correction drops likely chance hits"], size=24, bullet="dot", space=16)
-    shots = [("Explore opens on both lists and the plant list", "demo_1_explore.png"),
-             ("The Heat layer shows the hottest places by the harbor", "demo_2_heat.png"),
-             ("The tree cover change layer shows where trees were lost", "demo_3_change.png"),
-             ("With Street map off, the plain map works with no internet", "demo_4_plain_map.png"),
-             ("A list row click outlines the hexagon and shows its reason", "demo_5_x13_row.png"),
-             ("The Protect list tab ranks Tier A first", "demo_6_protect_tab.png"),
-             ("The Selected hexagon card shows each rule with a yes or no", "demo_7_p28_card.png"),
-             ("Raising the hot cutoff to 85 percent drops 13 plant hexagons", "demo_8_rules_85.png"),
-             ("About explains the rules, sources, data issues and limits", "demo_9_about.png")]
+    shots = [("Map page: the question, the key and both lists", "demo_1_map.png"),
+             ("Start here explains the map in three short steps", "demo_2_start_here.png"),
+             ("Task 1: Dorchester has three Tier 1 plant hexagons", "demo_3_dorchester.png"),
+             ("Task 2: area details explain why X-13 is on the plant list", "demo_4_x13_details.png"),
+             ("Task 3: brown hexagons lost trees from 2019 to 2024", "demo_5_tree_change.png"),
+             ("Task 4: the key explains Save trees: watch (Tier B)", "demo_6_save_watch.png"),
+             ("Task 5: a stricter heat rule drops 13 hexagons", "demo_7_whatif_85.png"),
+             ("The plain background map works with no internet", "demo_8_plain_map.png"),
+             ("How it works: five plain steps and a glossary", "demo_9_how_it_works.png")]
     first_shot = len(d.prs.slides) + 1
     for head, fig in shots:
         s = d.slide(head, kind="backup", notes="Backup screenshot of the live app, in demo order.")
@@ -728,38 +761,35 @@ Backup. Moran's I is one number for the whole map. Near 1 means neighbors are ve
 
 
 DEMO = """
-[Before the talk: open the live app 10 minutes early, at full screen.]
+[Before the talk: open the live app 10 minutes early, at full screen. Close the Start here guide.]
 Here is the live dashboard.
 [Switch to the browser tab with the app. (3 s)]
-Step 1, Explore. The top line says what the page is for: find places to check first. Above the map are four numbers. 553 hexagons are screened. 35 are on the protect list and 66 on the plant list. About 89,021 people live in the listed hexagons.
-[Point at the four numbers. (3 s)]
-Step 2, layers.
-[Click Heat in the map layer bar. (3 s)]
-The harbor lights up in dark red.
-[Click Tree cover change. (3 s)]
-Brown lost cover, and green gained. This is the protect list's key input.
-[Click Lists to go back. (2 s)]
-Step 3, the Street map switch, above the map.
-[Turn Street map off. (4 s)]
-The street tiles go away, but the hexagons and labels stay. This plain map is what the app shows with no internet.
-[Turn Street map back on. (3 s)]
-Step 4, the plant list. The Plant list tab is open.
-[Click the first row, X-13. (4 s)]
-The map outlines X-13 in South Boston. Its full reason shows under the table. It is hotter than 9 in 10 hexagons, with only 3 percent tree cover. It is also still hot in the satellite data.
-Step 5, a protect hexagon.
-[Click P-28 on the map, in Hyde Park near the bottom. (5 s)]
-The Selected hexagon tab opens. Each rule has a line with a yes or a no. Leafy in 2019: yes, with 34.3 percent cover. Losing trees: yes, down 3.0 points. It also lost at least 1 point from 2014 to 2019. So it is Tier A. Both plant rules say no. Anyone can see why it is listed.
-Step 6, the Rules lab.
-[Click Rules lab in the top bar. (3 s)]
-[Move the hot cutoff slider to 85 percent. (5 s)]
-The plant list drops from 66 to 53. The 13 dropped hexagons show in white with a dark edge. None are added.
-[Press Reset to the official cutoffs. (3 s)]
-The official lists never change here.
-Step 7, About.
-[Click About in the top bar. (3 s)]
-About holds the rules, the sources, the data issues and the limits. So a planner can see where to look first, and why.
+The app is written for a first-time visitor. So it calls each hexagon an area. Each tier also has a plain name. Plant Tier 1 is "Plant trees: top priority." Tier 2 is "likely," and Tier 3 is "check on site." Protect Tier A is "Save trees: top priority." Tier B is "Save trees: watch." The key on the left lists all five, with counts. Now, five tasks a new visitor might try.
+[Point at the key. (2 s)]
+Task 1: where should Dorchester plant first?
+[Click Choose a neighborhood and type Dorchester. (5 s)]
+[Click Plant trees: top priority in the key. (3 s)]
+The map fades the rest of Boston. Three top priority areas remain. The Plant trees tab lists them, and the list downloads as a CSV file.
+Task 2: why is one area flagged?
+[Click Clear filters. (3 s)]
+[Click X-13 on the map, in South Boston. (4 s)]
+Area details opens. X-13 was hotter than 9 in 10 Boston areas in July 2019. Only 3 percent of its ground has trees. Satellite images from 2024 and 2025 show it is still hot. Below that is what to do next.
+Task 3: where did Boston lose trees?
+[Choose Trees gained or lost in Color the map by. (5 s)]
+Brown areas lost trees from 2019 to 2024, and green areas gained. The losses in the leafy south feed the Save trees list.
+[Choose Recommendations again. (3 s)]
+Task 4: what does Save trees: watch mean?
+[Click Save trees: watch in the key. (3 s)]
+The meaning shows under the key: lost trees recently, from 2019 to 2024. The map shows only those 20 areas.
+[Click it again to show every group. (2 s)]
+Task 5: what if the heat rule were stricter?
+[Click What if? in the top bar. (3 s)]
+[Press the right arrow on the heat slider five times, to 85. (5 s)]
+Now hot means hotter than 85 out of 100 Boston areas. The plant list drops from 66 to 53. The right side lists the 13 areas that would leave, each with a reason. The main lists never change here.
+[Click Back to the main rules. (3 s)]
+Each task took two clicks or fewer. That is what a first-time visitor needs.
 [If the app is slow: wait no more than 20 seconds. Say that free apps can be slow to wake.]
-[Then switch to the backup screenshots on slides {first} to {last}. They show the same steps in order.]
+[Then switch to the backup screenshots on slides {first} to {last}. They follow the demo, with the guide second.]
 """
 
 
@@ -787,8 +817,8 @@ def write_script(d: Deck) -> None:
     first_backup = next(m["n"] for m in d.meta if m["kind"] == "divider")
     lines = ["# Protect or Plant: speaker script", "",
              "**Open the live app 10 minutes before the talk:** " + APP_URL + ". Free Streamlit apps sleep when "
-             "nobody uses them. Waking one can take a minute. Leave it open on Explore, at full screen, in its "
-             "own browser tab.", "",
+             "nobody uses them. Waking one can take a minute. Close the Start here guide. Leave it open on the Map "
+             "page, at full screen, in its own tab.", "",
              f"{GROUP}. ALY6980 Capstone, sponsor Prof. Roy Wada, December 2026.", "",
              f"Planned time: {clock(total)} in four parts of {clock(PART_SECONDS)}, on {len(main)} main slides. "
              f"Any group member can present any part. The live demo takes {clock(demo['seconds'])} on slide "

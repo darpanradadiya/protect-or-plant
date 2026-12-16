@@ -11,7 +11,7 @@ Layout of ProjectGroup2_Protect_or_Plant_Final_Deliverable/:
     Protect_or_Plant_Final_Presentation.pdf  presentation/protect_or_plant_presentation.pdf (the 14.2 deck)
     Project_Plan_and_Timeline.pdf      package/ (built by src/make_pdf_report.py from package/specs/)
     Rubric_Map.pdf
-    docs/                              data log, findings log, data dictionary, field map, review PDFs
+    docs/                              data log, findings log, data dictionary, field map, naming guide, review PDFs
     code/                              the project at the current commit (git archive), plus the data that git
                                        does not track: data/interim, data/processed and the raw files read
 
@@ -74,8 +74,10 @@ RAW_FILES = [
     "boston/urban_forest_plan_datadictionary.xlsx",
 ]
 RAW_GLOBS = ["landsat/*.tif"]
-DOCS = ["data/DATA_LOG.csv", "reports/findings_log.md", "reports/hex_master_dictionary.md", "reports/field_map.md"]
-REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10", "step11", "step12"]  # no Step 7 review PDF exists
+DOCS = ["data/DATA_LOG.csv", "reports/findings_log.md", "reports/hex_master_dictionary.md", "reports/field_map.md",
+        "docs/naming_guide.md"]
+REVIEW_PDFS = ["steps1to4", "step5", "step6", "step8", "step9", "step10", "step11", "step12", "step13",
+               "step16"]  # group steps: no Step 7 review PDF exists, Steps 14 and 15 cover individual work, Step 17 comes after
 NAME_LIGHT = NAME + "_NoRawData"
 # HOW_TO_RUN.md lines that change in the light package: (full package text, light package text).
 LIGHT_HOW = [

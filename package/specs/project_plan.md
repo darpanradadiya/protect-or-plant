@@ -10,7 +10,7 @@ Our business question: where should Boston protect the tree canopy it has, and w
 - **Protect list.** Leafy hexagons that recently lost tree cover. Result: 35 hexagons in two tiers.
 - **Plant list.** Hot hexagons with little tree cover. Result: 66 hexagons in three tiers.
 - **Satellite check.** Are plant hexagons still hot in 2024 and 2025? Result: 47 of 66 are.
-- **Dashboard.** A public app for planners, no code needed: https://protect-or-plant.streamlit.app.
+- **Dashboard.** A public app for residents and planners, no code needed: https://protect-or-plant.streamlit.app.
 - **Report and presentation.** A LaTeX report and a sponsor presentation built from the same outputs.
 
 This is a screening tool, not a prediction model. Every flagged hexagon has a reason a planner can read in one sentence. We screen 553 of Boston's 682 hexagons. The rest are tiny, water, airport, Harbor Islands or missing heat data.
@@ -33,7 +33,11 @@ We worked one step at a time. Most steps ended with a commit and a review PDF of
 | 10 | Group names, proofread, offline map, launchers | Sponsor package | 2026-12-08 | 04c3da3, e51dc46, 4bf38e1 |
 | 11 | Final 20-minute deck, handouts, package refresh | Deck, script, Q&A | 2026-12-08 | 03cf9b7, b9b17c0, a835685, 63ab374 |
 | 12 | Team roles, light backup zip | This plan, both zips | 2026-12-08 | 38e7e13, 4a8a85b, 8c1aa05 |
-| 13 | Rules file, final hand-in files | `PROJECT_RULES.md`, upload folders | 2026-12-09 | This step |
+| 13 | Rules file, final hand-in files | `PROJECT_RULES.md`, upload folders | 2026-12-09 | d6a870d, 2ac65f6, 221b29e |
+| 14 | Individual proposals (not group work) | None | 2026-12-10 | 6164f32 |
+| 15 | Report source fix, package rebuild | Both zips | 2026-12-10 | 1f2826d, 130dca1 |
+| 16 | Dashboard rebuilt for first-time visitors | Live app, naming guide | 2026-12-16 | e432833 |
+| 17 | Slide reading lines, new demo, package refresh | Deck, script, Q&A, both zips | 2026-12-16 | This step |
 
 Dates and commits come from git, which starts on 7 December 2026. So they show when each step was committed, not the whole semester. Earlier work, such as our project proposal, is not in git.
 
@@ -57,6 +61,7 @@ Each decision below was raised in a step review with options and evidence. The c
 | 8 | Dashboard layout | Three pages, each fits one screen | Redesign goals: no page scroll and no repeated content |
 | 9 | Slide colors | Same as the report and dashboard | One visual language across all three products |
 | 10 | Offline use | Plain map mode and one-click launchers | The sponsor package must run without internet after setup |
+| 16 | Dashboard audience | A first-time Boston resident first, then planners | Plain names took internal terms on screen from 90 to 0 |
 
 # 4. Team roles
 
@@ -71,7 +76,7 @@ We split the project into four equal parts, one for each member.
 
 # 5. How we kept the work checkable
 
-- Every number in the report is checked against the outputs by `src/check_report.py` (115 claims, 0 mismatches).
-- The dashboard has 36 app tests and 23 browser tests. They cover five screen sizes, accessibility, keyboard use, speed and offline use. A smoke test checks the live app after every push.
-- All cutoffs live in one file, `src/rules.py`. The dashboard's Rules lab uses the same code as the official lists.
+- Every number in the report is checked against the outputs by `src/check_report.py` (115 claims). All matched when we submitted the report. Since then only the dashboard test counts have grown.
+- The dashboard has 44 app tests, 13 wording tests and 32 browser tests. They cover five screen sizes, accessibility, keyboard use, speed, offline use and five first-visit tasks. A smoke test checks the live app after every push.
+- All cutoffs live in one file, `src/rules.py`. The dashboard's What if? page uses the same code as the official lists.
 - The findings log records 59 data issues, each with evidence and how we handled it.

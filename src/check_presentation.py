@@ -5,6 +5,7 @@ Run after build_presentation.py:  .venv/bin/python -I src/check_presentation.py
 Checks:
 1. No em dashes anywhere. En dashes only in the APA references (page ranges). No spaced hyphens as dashes.
 2. Main slides: at most 35 words outside the title (list numbers not counted), body text 20 pt or more, Arial only,
+   except on a results slide with a plain reading line (a shape named Explain, 18 pt or more): at most 45 words,
    a takeaway title (4 to 15 words, no topic labels) on every content slide, a slide number on every slide but the
    title slide, and a source line on every slide that shows data.
 3. Structure: a title slide with Project Group 2, the four names in order, the course, the sponsor, the date and a
@@ -50,6 +51,8 @@ QA = ROOT / "presentation" / "qa_prep.md"
 TAB = ROOT / "reports" / "tables"
 WPM = bp.WPM
 MAX_WORDS = 35
+MAX_WORDS_EXPLAINED = 45      # a results slide with a plain reading line (shape "Explain")
+EXPLAIN_PT = 18
 TOL = 0.15                     # each slide's estimate within 15 percent of its target
 SMALL_OK = {"Source", "Slide number", "QR caption", "Footer"}
 NOT_BODY = {"Title", "Source", "Slide number", "QR caption", "Footer"}
@@ -209,8 +212,6 @@ CLAIMS = [
     (16, "Protect list size", "35"), (16, "Plant list size", "66"), (16, "Protect: Hyde Park", "17"),
     (16, "Protect: Mattapan", "8"), (16, "Protect: West Roxbury", "5"), (16, "Plant: South Boston", "12"),
     (16, "Plant: South Boston Waterfront", "12"), (16, "Plant: Charlestown", "9"), (16, "Plant: East Boston", "8"),
-    (16, "P-28 loss (points)", "3.0"), (16, "P-28 loss (acres)", "1.9"), (16, "X-13 hotter than (%)", "99"),
-    (16, "X-13 cover 2024 (%)", "2.9"),
     (17, "Hexagons hot in 2019", "111"), (17, "Hot in 2019 and still hot", "78"), (17, "Plant Tier 1", "47"),
     (17, "Plant Tier 2", "16"), (17, "Plant Tier 3", "3"),
     (18, "Scenarios", "10"), (18, "Plant overlap, lowest", "0.75"), (18, "Plant overlap, highest", "0.88"),
@@ -218,8 +219,7 @@ CLAIMS = [
     (18, "Loss cutoff 1.5: dropped", "16"), (18, "Protect core", "28"),
     (19, "Plant in priority zone (%)", "39"), (19, "All hexagons in priority zone (%)", "18"),
     (19, "Plant outside the zone", "40"), (19, "Group 5 on the plant list", "12"), (19, "Hexagons in group 5", "97"),
-    (21, "Hexagons in the analysis", "553"), (21, "Residents in listed hexagons", "89,021"),
-    (21, "Plant list at a hot cutoff of 0.85", "53"), (21, "Dropped at a hot cutoff of 0.85", "13"),
+    (21, "Plant list size", "66"), (21, "Protect Tier B", "20"), (21, "Plant list at a hot cutoff of 0.85", "53"), (21, "Dropped at a hot cutoff of 0.85", "13"),
     (21, "Live demo rehearsal, plant list at 85", "53"),
     (23, "Plant Tier 1", "47"), (23, "Protect Tier A", "15"), (23, "Plant in priority zone", "26"),
 ]
@@ -316,7 +316,7 @@ def main() -> None:
                 if r.font.name != bp.FONT:
                     fail(f"slide {n}: font {r.font.name} in {sh.name}")
                 size = r.font.size.pt if r.font.size else 18
-                low = 12 if sh.name in SMALL_OK else (bp.BODY if main else 14)
+                low = 12 if sh.name in SMALL_OK else (EXPLAIN_PT if sh.name == "Explain" else (bp.BODY if main else 14))
                 if size < low:
                     fail(f"slide {n}: {size:g} pt text in {sh.name} ({r.text[:30]!r})")
         # slide number
@@ -326,9 +326,12 @@ def main() -> None:
         source = next((t for sh, t, _ in texts if sh.name == "Source"), "")
         info["source"] = source
         content = kind == "main" and not titles[i].startswith(("Live demo", "Thank you"))
+        explained = any(sh.name == "Explain" for sh in s.shapes)
+        info["explain_line"] = explained
         if main:
-            if body_words > MAX_WORDS:
-                fail(f"slide {n}: {body_words} words outside the title (at most {MAX_WORDS})")
+            cap = MAX_WORDS_EXPLAINED if explained else MAX_WORDS
+            if body_words > cap:
+                fail(f"slide {n}: {body_words} words outside the title (at most {cap})")
             tw = len(cr.words(titles[i]))
             if (content or kind == "agenda") and not (4 <= tw <= 15):
                 fail(f"slide {n}: title has {tw} words")

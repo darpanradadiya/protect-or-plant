@@ -1,24 +1,60 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-08 20:29",
+ "checked": "2026-12-16 16:48",
  "size": "1366x768",
  "steps": {
-  "1_explore": "four numbers: {'Hexagons screened': '553', 'Protect hexagons shown': '35', 'Plant hexagons shown': '66', 'People in shown hexagons': '89,021'}",
-  "2_heat": "layer Heat",
-  "3_change": "layer Tree cover change",
-  "4_plain_map": "Street map off: plain map",
-  "4b_street_on": "Street map back on",
-  "5_x13_row": "X-13 row: outlined on the map, full reason under the list",
-  "6_protect_tab": "Protect list tab",
-  "7_p28_card": "P-28 card: Protect A: lost at least 1 point in both periods. 34% tree cover in 2019, lost 3.0 points (1.9 acres) by 2024, and also lost cover from 2014 to 2019. Core, kept",
-  "8_rules_85": "hot cutoff 85: plant list 53 hexagons",
-  "8b_reset": "Reset: plant list back to 66",
-  "9_about": "About page"
+  "1_map": "three numbers {'Areas to plant trees': '66', 'Areas to save trees': '35', 'People living in these areas': '89,021'}; key ['Plant trees: top priority (47)', 'Plant trees: likely (16)', 'Plant trees: check on site (3)', 'Save trees: top priority (15)', 'Save trees: watch (20)']",
+  "2_start_here": "Start here guide, step 1 of 3",
+  "3_dorchester": "Dorchester, Plant trees: top priority: Plant trees (3)",
+  "4_x13_details": "X-13 Area details: South Boston X-13 Plant trees: top priority WHY This area was hotter than 9 in 10 Boston areas in July 2019. Only 3% of its ground is covered by trees. Satellit",
+  "5_tree_change": "Color the map by: Trees gained or lost (2019 to 2024)",
+  "6_save_watch": "Save trees: watch: Lost trees recently, from 2019 to 2024.",
+  "7_whatif_85": "heat rule 85: plant list 53 areas; Hot means hotter than 85 out of 100 Boston areas.",
+  "7b_reset": "Back to the main rules: plant list back to 66",
+  "8_plain_map": "Background map: Plain",
+  "9_how_it_works": "How it works page"
  },
- "load_s": 8.8,
+ "clicks": {
+  "1_dorchester": 2,
+  "2_x13": 2,
+  "3_trees": 2,
+  "4_watch": 1,
+  "5_whatif": 1
+ },
+ "load_s": 10.6,
+ "map": {
+  "numbers": {
+   "Areas to plant trees": "66",
+   "Areas to save trees": "35",
+   "People living in these areas": "89,021"
+  },
+  "key": [
+   "Plant trees: top priority (47)",
+   "Plant trees: likely (16)",
+   "Plant trees: check on site (3)",
+   "Save trees: top priority (15)",
+   "Save trees: watch (20)"
+  ]
+ },
+ "task1": {
+  "tab": "Plant trees (3)",
+  "panel": "Hot in July 2019: hotter than 80 out of 100 Boston areas. Few trees: the barest 20% of areas, with 13.0% tree cover or less. Most urgent first. Sort by share of residents with low income 3 of 66 shown. Click a row to see why it was picked. download Download this list (opens in Excel)"
+ },
+ "task2": {
+  "card": "South Boston X-13 Plant trees: top priority WHY This area was hotter than 9 in 10 Boston areas in July 2019. Only 3% of its ground is covered by trees. Satellite images from 2024 and 2025 show it is still hot. It is also one of the hottest areas at 3 pm. About 197 people live here. WHAT TO DO NEXT Walk the area to find spots for new trees, such as streets, school yards and parking lots. KEY FACTS Fact Value Tree cover, 2019 and 2024 2.4% in 2019, 2.9% in 2024 Change, 2019 to 2024 +0.5 points Street heat, July 2019 Hotter than 9 in 10 Boston areas Air temperature at 6 am, 3 pm and 7 pm 78\u00b0F, 93\u00b0F, 87\u00b0F Ground heat from satellite, 2024 and 2025 Hotter than 9 in 10 Boston areas People living here About 197 people live here Residents with low income 44% Paved or built ground, 2024 96% In a city tree priority zone No Land in this area 60 acres How steady Stays on the list in 6 of 6 tests with"
+ },
+ "task3": {
+  "legend": "Priority groups Plant trees: top priority (47) Plant trees: likely (16) Plant trees: check on site (3) Save trees: top priority (15) Save trees: watch (20) Click a name to show only that group. Change in tree cover from 2019 to 2024. Brown lost trees, green gained trees Lost 4 points or more Gained "
+ },
+ "task4": {
+  "meaning": "Lost trees recently, from 2019 to 2024.",
+  "tab": "Area details"
+ },
  "rules_85": {
   "plant_hexagons": "53",
-  "panel": "Show changes for Plant list Protect list Kept on the plant list (53) Added (0) Dropped, white with a dark edge (13) Not screened \u00a9 OpenStreetMap contributors \u00a9 CARTO"
+  "live": "Hot means hotter than 85 out of 100 Boston areas.",
+  "leave": "Would leave the list: 13 areas",
+  "panel": "WOULD JOIN THE LIST: 0 AREAS None. Move a slider to see changes. WOULD LEAVE THE LIST: 13 AREAS Brighton J-10 It no longer counts as hot. It was hotter than 8 in 10 Boston areas, but the rule now needs hotter than 85 out of 100. Charlestown V-4 It no longer counts as hot. It was hotter than 8 in 10 Boston areas, but the rule now needs hotter than 85 out of 100. Charlestown X-4 It no longer counts "
  },
  "result": "pass"
 }

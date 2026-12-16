@@ -8,9 +8,15 @@ Run:
 The converter reads a small markdown subset: # headings, paragraphs, | tables |, - bullets, **bold** and `code`.
 A line in [square brackets] is a stage direction: it prints in gray italics. "Target time:" lines print small.
 Word files use python-docx and PDF files use reportlab, both in Arial. submissions/ is gitignored.
+
+The checklist marks each upload file as changed or unchanged since the last upload. The first run saves what the
+UPLOAD folders held then in submissions/UPLOADED_BEFORE.json. Delete that file after uploading the new files, so
+the next run compares with them.
 """
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import shutil
 import sys
@@ -460,8 +466,36 @@ def _size(n: int) -> str:
     return f"{n / 1e6:.1f} MB" if n >= 1e6 else f"{n / 1e3:.0f} KB"
 
 
+BASELINE = SUB / "UPLOADED_BEFORE.json"
+
+
+def _fingerprint(path: Path) -> str:
+    """A hash of the file's content. A PDF's build date and file ID are left out, so a rebuilt PDF with the
+    same content counts as unchanged."""
+    data = path.read_bytes()
+    if path.suffix.lower() == ".pdf":
+        data = re.sub(rb"/(CreationDate|ModDate) \(D:[^)]*\)|/ID\s*\[[^\]]*\]", b"", data)
+    return hashlib.sha256(data).hexdigest()
+
+
+def _baseline() -> dict:
+    """What the UPLOAD folders held at the last upload: saved on the first run, then kept."""
+    if BASELINE.exists():
+        return json.loads(BASELINE.read_text(encoding="utf-8"))
+    base = {"saved": date.today().isoformat(), "files": {}}
+    for folder, _, _, _ in UPLOADS.values():
+        for f in sorted((SUB / folder / "UPLOAD").glob("*")):
+            if f.is_file() and f.name != ".DS_Store":
+                base["files"][f"{folder}/{f.name}"] = {"sha256": _fingerprint(f), "date": date.fromtimestamp(
+                    f.stat().st_mtime).isoformat()}
+    BASELINE.write_text(json.dumps(base, indent=1), encoding="utf-8")
+    return base
+
+
 def build_upload() -> None:
+    base = _baseline()
     rows = [["Assignment", "Upload these files", "Who uploads", "Still to do"]]
+    changed = 0
     for key, (folder, title, kind, files) in UPLOADS.items():
         up = SUB / folder / "UPLOAD"
         if up.exists():
@@ -471,8 +505,16 @@ def build_upload() -> None:
         for src, name in files:
             dst = up / (name or Path(src).name)
             shutil.copy2(SUB / folder / src, dst)
-            listed.append(f"{dst.name} ({_size(dst.stat().st_size)})")
-            print(f"{dst.relative_to(ROOT)}: {_size(dst.stat().st_size)}")
+            old = base["files"].get(f"{folder}/{dst.name}")
+            if old is None:
+                state = "new: upload it"
+            elif old["sha256"] == _fingerprint(dst):
+                state = f"unchanged since {old['date']}"
+            else:
+                state = f"CHANGED since {old['date']}: upload again"
+            changed += not state.startswith("unchanged")
+            listed.append(f"{dst.name} ({_size(dst.stat().st_size)}, {state})")
+            print(f"{dst.relative_to(ROOT)}: {_size(dst.stat().st_size)}, {state}")
         who = "One group member (group work)" if kind == "Group" else "Darpan Radadiya (individual work)"
         rows.append([f"{key} {title}", "<br/>".join(listed), who, TODO[key]])
     table = "\n".join("| " + " | ".join(r) + " |" for r in [rows[0], ["---"] * 4] + rows[1:])
@@ -482,16 +524,18 @@ ALY6980 Capstone, Fall 2026. Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jie
 
 Each assignment folder has an UPLOAD subfolder. It holds exactly the files to upload, nothing else.
 
+Each file says whether it changed since the last upload. Files to upload again: {changed}.
+
 {table}
 
 ## Not for upload
 
 - 14.2: the speaker script and the Q&A prep. They help the presenters.
 - 14.3: the NoRawData zip (a backup) and the two unzipped folders (for checking).
-- 15.1: the LaTeX working folder.
+- 15.1: the LaTeX working folder and the Word copy.
 - 15.2: the markdown sources and the Word copies.
 
-Refresh the UPLOAD folders and this checklist after any rebuild: `.venv/bin/python -I src/build_handouts.py upload`.
+Refresh after any rebuild: `.venv/bin/python -I src/build_handouts.py upload`. After uploading, delete `submissions/UPLOADED_BEFORE.json`.
 """
     (SUB / "SUBMISSION_CHECKLIST.md").write_text(md, encoding="utf-8")
     to_pdf(parse(md), SUB / "SUBMISSION_CHECKLIST.pdf", footer="Protect or Plant | Submission checklist",

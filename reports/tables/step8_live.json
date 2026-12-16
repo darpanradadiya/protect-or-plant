@@ -1,6 +1,6 @@
 {
  "url": "https://protect-or-plant.streamlit.app",
- "checked": "2026-12-16 16:09",
+ "checked": "2026-12-16 16:11",
  "sizes": {
   "1366x768": {
    "pages": {
@@ -17,7 +17,7 @@
      "panels": 3
     }
    },
-   "load_s": 9.6,
+   "load_s": 9.4,
    "numbers": {
     "Areas to plant trees": "66",
     "Areas to save trees": "35"
@@ -36,7 +36,7 @@
     ]
    },
    "console_errors_app": [],
-   "console_errors_other": 4,
+   "console_errors_other": 3,
    "result": "pass"
   },
   "1920x1080": {
@@ -54,7 +54,7 @@
      "panels": 3
     }
    },
-   "load_s": 9.5,
+   "load_s": 9.9,
    "numbers": {
     "Areas to plant trees": "66",
     "Areas to save trees": "35"
@@ -67,7 +67,7 @@
     "Save trees: watch (20)"
    ],
    "console_errors_app": [],
-   "console_errors_other": 4,
+   "console_errors_other": 3,
    "result": "pass"
   }
  },

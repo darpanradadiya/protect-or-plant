@@ -1,4 +1,5 @@
-"""Render every slide of the presentation to a PNG with macOS Quick Look, to check the layout by eye.
+"""Render every slide of the presenter deck to a PNG with macOS Quick Look, to check the layout by eye.
+The presenter deck holds the 24 main slides and the reference slides. The full deck with backup slides is not rendered.
 
 Run:  .venv/bin/python -I src/render_slides.py   (macOS only; qlmanage needs normal user permissions)
       Add --no-render to rebuild only the thumbnails and the PDF from the renders already on disk.
@@ -92,9 +93,7 @@ def grid(ims: list[Image.Image], path: Path, cols: int = 2, w: int = 900, gap: i
 
 
 def thumbs(paths: list[Path], per: int = 6) -> list[Path]:
-    THUMBS.mkdir(parents=True, exist_ok=True)
-    for old in THUMBS.glob("slides_*.png"):
-        old.unlink()
+    THUMBS.mkdir(parents=True, exist_ok=True)  # older sheets stay: earlier review specs use them (Step 18)
     out = []
     for i in range(0, len(paths), per):
         part = paths[i:i + per]

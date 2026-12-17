@@ -13,8 +13,12 @@ for about 130 words a minute. Lines in [square brackets] are actions, not speech
 for example "(3 s)". check_presentation.py checks the numbers, words, sentence length, timing, citations and layout.
 
 Writes:
-- presentation/protect_or_plant_presentation.pptx   24 main slides, a Backup divider, then backup slides
-- presentation/speaker_script.md                     the notes by part, with target times and a running clock
+- presentation/protect_or_plant_presentation.pptx              the presenter deck: 24 main slides, then the two
+                                                               reference slides (Step 18)
+- presentation/protect_or_plant_presentation_with_backup.pptx  the full deck: 24 main slides, a Backup divider,
+                                                               then every backup slide
+- presentation/speaker_script.md                     the presenter deck's notes by part, with target times and a
+                                                     running clock
 - presentation/figures/qr_app.png, qr_code.png       QR codes for the live app and the repository
 """
 
@@ -45,7 +49,8 @@ from src.common import PROCESSED  # noqa: E402
 
 OUT = ROOT / "presentation"
 FIG = OUT / "figures"
-DECK = OUT / "protect_or_plant_presentation.pptx"
+DECK = OUT / "protect_or_plant_presentation.pptx"                    # presenter deck: main and reference slides
+DECK_FULL = OUT / "protect_or_plant_presentation_with_backup.pptx"    # full deck with every backup slide
 SCRIPT = OUT / "speaker_script.md"
 TEX = ROOT / "report" / "protect_or_plant_report.tex"
 APP_URL = "https://protect-or-plant.streamlit.app"
@@ -373,7 +378,8 @@ def top10_tables():
 
 
 # ---------------------------------------------------------------- the deck
-def build() -> Deck:
+def build(presenter: bool = True) -> Deck:
+    """presenter: the 24 main slides and the reference slides. Otherwise the full deck with every backup slide."""
     d = Deck()
     qr_app, qr_code = qr_png(APP_URL, "qr_app.png"), qr_png(REPO_URL, "qr_code.png")
     canopy = "City of Boston Parks and Recreation (2026b)"
@@ -642,7 +648,7 @@ Next, in Part 4, we show the live dashboard and our advice.""")
     d.slide(PARTS[3][0], kind="part", part=4, seconds=10, notes="""
 Part 4 is the demo and our advice. We show the live dashboard, then the limits and where to start.""")
 
-    # 21. Live demo (notes filled in below, once the backup slide numbers are known)
+    # 21. Live demo (notes filled in below: the fallback line differs between the two decks)
     demo = d.slide("Live demo: where to look first, and why", part=4, seconds=180, notes="DEMO")
     picture(demo, FIG / "demo_1_map.png", X0, Y0, 8.7, Y1 - Y0, align="left", name="Screenshot")
     picture(demo, qr_app, 9.85, 1.75, 2.6, 2.6, name="QR code")
@@ -682,7 +688,13 @@ Thank you for listening. The live app and the code are both public. The QR codes
         text(s, "Body", x - 0.8, 4.95, 5.8, 1.4, [[(head, {"bold": True})]] + url, size=22, align=PP_ALIGN.CENTER,
              space=4)
 
-    # ------------------------------------------------------------ backup
+    refs = report_references()
+    demo_meta = next(m for m in d.meta if m["slide"] is demo)
+    if presenter:  # no backup slides: the reference slides follow the talk
+        demo_meta["notes"] = DEMO.format(fallback=FALLBACK_PRESENTER).strip()
+        return references(d, refs, "APA 7 references for the slides. Use them for questions about sources.")
+
+    # ------------------------------------------------------------ backup (full deck only)
     d.slide("Backup", kind="divider", notes="Backup slides. Use them only to answer questions.")
     plant, prot, p_rows, q_rows = top10_tables()
     s = d.slide("All ten top plant hexagons are Tier 1 and core", kind="backup", source=f"Data: {canopy}; {heatwatch}.",
@@ -743,16 +755,18 @@ Backup. Moran's I is one number for the whole map. Near 1 means neighbors are ve
         picture(s, FIG / fig, X0, 1.6, X1 - X0, 4.85, name="Screenshot")
     last_shot = len(d.prs.slides)
 
-    # References: exact APA entries from the report, for every source the deck cites. Slides of at most 8.
-    refs = report_references()
-    demo_meta = next(m for m in d.meta if m["slide"] is demo)
-    demo_meta["notes"] = DEMO.format(first=first_shot, last=last_shot).strip()
+    demo_meta["notes"] = DEMO.format(fallback=FALLBACK_FULL.format(first=first_shot, last=last_shot)).strip()
+    return references(d, refs, "Backup. APA 7 references for the slides.")
+
+
+def references(d: Deck, refs: dict, note: str) -> Deck:
+    """Reference slides: exact APA entries from the report, for every source the deck cites. Slides of at most 8."""
     texts = [m["source"] for m in d.meta] + [m["notes"] for m in d.meta]
     keys = sorted(cited_keys(texts, refs), key=lambda k: k[0].lower())
     n_ref = math.ceil(len(keys) / 8)
     per = math.ceil(len(keys) / n_ref)
     for part, i in enumerate(range(0, len(keys), per), start=1):
-        s = d.slide(f"References ({part} of {n_ref})", kind="backup", notes="Backup. APA 7 references for the slides.")
+        s = d.slide(f"References ({part} of {n_ref})", kind="backup", notes=note)
         text(s, "References", X0, 1.65, X1 - X0, 4.85, [refs[k] for k in keys[i:i + per]], size=14, bullet="hang",
              indent=0.45, space=7)
     d.refs_used = keys
@@ -788,9 +802,11 @@ Task 5: what if the heat rule were stricter?
 Now hot means hotter than 85 out of 100 Boston areas. The plant list drops from 66 to 53. The right side lists the 13 areas that would leave, each with a reason. The main lists never change here.
 [Click Back to the main rules. (3 s)]
 Each task took two clicks or fewer. That is what a first-time visitor needs.
-[If the app is slow: wait no more than 20 seconds. Say that free apps can be slow to wake.]
-[Then switch to the backup screenshots on slides {first} to {last}. They follow the demo, with the guide second.]
+{fallback}
 """
+FALLBACK_PRESENTER = "[If the app is slow, talk through the screenshot on the demo slide.]"
+FALLBACK_FULL = """[If the app is slow: wait no more than 20 seconds. Say that free apps can be slow to wake.]
+[Then switch to the backup screenshots on slides {first} to {last}. They follow the demo, with the guide second.]"""
 
 
 def write_notes(d: Deck) -> None:
@@ -814,7 +830,10 @@ def write_script(d: Deck) -> None:
     main = [m for m in d.meta if m["start"] is not None]
     total = sum(m["seconds"] for m in main)
     demo = next(m for m in main if m["title"].startswith("Live demo"))
-    first_backup = next(m["n"] for m in d.meta if m["kind"] == "divider")
+    divider = next((m["n"] for m in d.meta if m["kind"] == "divider"), None)
+    ref_n = [m["n"] for m in d.meta if m["title"].startswith("References")]
+    after = (f"Backup slides start at slide {divider}." if divider else
+             f"Slides {ref_n[0]} and {ref_n[-1]} list the references.")
     lines = ["# Protect or Plant: speaker script", "",
              "**Open the live app 10 minutes before the talk:** " + APP_URL + ". Free Streamlit apps sleep when "
              "nobody uses them. Waking one can take a minute. Close the Start here guide. Leave it open on the Map "
@@ -822,7 +841,7 @@ def write_script(d: Deck) -> None:
              f"{GROUP}. ALY6980 Capstone, sponsor Prof. Roy Wada, December 2026.", "",
              f"Planned time: {clock(total)} in four parts of {clock(PART_SECONDS)}, on {len(main)} main slides. "
              f"Any group member can present any part. The live demo takes {clock(demo['seconds'])} on slide "
-             f"{demo['n']}. Backup slides start at slide {first_backup}.", "",
+             f"{demo['n']}. {after}", "",
              f"How to read it: the notes are written for about {WPM} words a minute. Lines in [square brackets] are "
              "actions, not speech. A demo action ends with its time, for example (3 s). Each part ends with a "
              "transition sentence into the next part.", "",
@@ -855,21 +874,26 @@ def write_script(d: Deck) -> None:
     SCRIPT.write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
 
 
-def main() -> None:
-    d = build()
-    OUT.mkdir(parents=True, exist_ok=True)
+def save(d: Deck, path: Path) -> None:
     cp = d.prs.core_properties  # replace the python-pptx template's file properties
     group = "Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen"
     cp.title, cp.subject = "Protect or Plant", "ALY6980 final presentation to the sponsor"
     cp.author = cp.last_modified_by = group
     cp.comments = cp.keywords = cp.category = ""
-    d.prs.save(DECK)
-    write_script(d)
+    d.prs.save(path)
     main_n = sum(m["start"] is not None for m in d.meta)
     total = sum(m["seconds"] for m in d.meta if m["start"] is not None)
-    print(f"{DECK.relative_to(ROOT)}: {len(d.prs.slides)} slides ({main_n} main), planned {clock(total)}")
-    print(f"references used: {len(d.refs_used)}")
+    print(f"{path.relative_to(ROOT)}: {len(d.prs.slides)} slides ({main_n} main), planned {clock(total)}, "
+          f"references used: {len(d.refs_used)}")
+
+
+def main() -> None:
+    OUT.mkdir(parents=True, exist_ok=True)
+    d = build(presenter=True)
+    save(d, DECK)
+    write_script(d)  # the script follows the presenter deck's slide numbers
     print(SCRIPT.relative_to(ROOT))
+    save(build(presenter=False), DECK_FULL)
 
 
 if __name__ == "__main__":

@@ -368,17 +368,19 @@ Project Group 2: Darpan Radadiya, Hyun Jin Kim, Jierong Zhang, Kuan-Yu Chen.
 
 | File | What it is |
 |---|---|
-| ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx | The deck, with speaker notes. Present from this file, so the notes show in presenter view. |
-| ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf | The same deck as a PDF, a backup if PowerPoint fails. It has no notes. |
+| ProjectGroup2_Protect_or_Plant_Presentation.pptx | The presenter deck, with speaker notes: {n_main} main slides, then {n_ref} reference slides. Present from this file, so the notes show in presenter view. |
+| ProjectGroup2_Protect_or_Plant_Presentation.pdf | The same deck as a PDF, a backup if PowerPoint fails. It has no notes. |
+| ProjectGroup2_Protect_or_Plant_Presentation_WithBackup.pptx | The full deck, with notes: the same {n_main} main slides, a Backup divider and {n_backup} backup slides. Open it only to answer a question. It is not uploaded. |
 | ProjectGroup2_Speaker_Script.docx | The full script in four parts of about 5 minutes, with a start time for every slide. |
 | ProjectGroup2_Speaker_Script.pdf | The same script as a PDF. |
 | ProjectGroup2_QA_Prep.pdf | Twelve likely questions with short answers. |
 
 The talk runs 20 minutes in four parts: The question, Data and method, Results, and Demo and advice.
-There are {n_main} main slides and {n_backup} backup slides. The live demo takes 3 minutes on slide 21.
-Any group member can present any part.
+The live demo takes 3 minutes on slide 21. If the app is slow, talk through the screenshot on the demo slide.
+Any group member can present any part. The script follows the presenter deck's slide numbers.
 
-The UPLOAD subfolder holds exactly what gets uploaded: the deck and its PDF. The script and Q&A stay here.
+The UPLOAD subfolder holds exactly what gets uploaded: the presenter deck and its PDF. The full deck, the script
+and the Q&A stay here.
 
 The recording (MP4) comes later. It will be added to this folder after we record the talk.
 
@@ -393,16 +395,18 @@ def build_142() -> None:
     WORKING.mkdir(parents=True, exist_ok=True)
     for f in DIR_142.glob("theme_samples.*"):  # Theme A was picked on 2026-12-08: keep the samples out of the way
         shutil.move(str(f), WORKING / f.name)
-    keep = {"ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx",
-            "ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf", "ProjectGroup2_Speaker_Script.docx",
+    keep = {"ProjectGroup2_Protect_or_Plant_Presentation.pptx", "ProjectGroup2_Protect_or_Plant_Presentation.pdf",
+            "ProjectGroup2_Protect_or_Plant_Presentation_WithBackup.pptx", "ProjectGroup2_Speaker_Script.docx",
             "ProjectGroup2_Speaker_Script.pdf", "ProjectGroup2_QA_Prep.pdf", "README.md"}
     for f in DIR_142.iterdir():
         if f.name not in keep and f.name not in (".DS_Store", "UPLOAD"):  # build_upload owns UPLOAD
             shutil.move(str(f), WORKING / f.name)
-    shutil.copy2(PRES / "protect_or_plant_presentation.pptx",
-                 DIR_142 / "ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx")
-    shutil.copy2(PRES / "protect_or_plant_presentation.pdf",
-                 DIR_142 / "ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf")
+    # Step 18: the presenter deck (main and reference slides) is the one to upload and present from.
+    # The full deck with every backup slide stays beside it for questions.
+    shutil.copy2(PRES / "protect_or_plant_presentation.pptx", DIR_142 / "ProjectGroup2_Protect_or_Plant_Presentation.pptx")
+    shutil.copy2(PRES / "protect_or_plant_presentation.pdf", DIR_142 / "ProjectGroup2_Protect_or_Plant_Presentation.pdf")
+    shutil.copy2(PRES / "protect_or_plant_presentation_with_backup.pptx",
+                 DIR_142 / "ProjectGroup2_Protect_or_Plant_Presentation_WithBackup.pptx")
     script = parse((PRES / "speaker_script.md").read_text(), drop=DEV_DROP)
     to_docx(script, DIR_142 / "ProjectGroup2_Speaker_Script.docx", break_before=is_part,
             title="Protect or Plant: speaker script")
@@ -410,11 +414,14 @@ def build_142() -> None:
            title="Protect or Plant: speaker script", author="Project Group 2")
     qa = parse((PRES / "qa_prep.md").read_text(), drop=DEV_DROP)
     to_pdf(qa, DIR_142 / "ProjectGroup2_QA_Prep.pdf", title="Protect or Plant: Q&A prep", author="Project Group 2")
-    slides = Presentation(str(PRES / "protect_or_plant_presentation.pptx")).slides
-    n_all = len(slides)
-    backup_at = next(i for i, s in enumerate(slides) if any(sh.name == "Part label" and "AFTER" in sh.text_frame.text
-                                                            for sh in s.shapes if sh.has_text_frame))
-    (DIR_142 / "README.md").write_text(README_142.format(n_main=backup_at, n_backup=n_all - backup_at - 1,
+    def titles(name: str) -> list[str]:
+        return [next((sh.text_frame.text for sh in s.shapes if sh.name == "Title" and sh.has_text_frame), "")
+                for s in Presentation(str(PRES / name)).slides]
+
+    short, full = titles("protect_or_plant_presentation.pptx"), titles("protect_or_plant_presentation_with_backup.pptx")
+    n_main = next(i for i, t in enumerate(short) if t.startswith("References"))
+    (DIR_142 / "README.md").write_text(README_142.format(n_main=n_main, n_ref=len(short) - n_main,
+                                                         n_backup=len(full) - full.index("Backup") - 1,
                                                          today=date.today().isoformat()))
     for f in sorted(DIR_142.iterdir()):
         if f.name != ".DS_Store":
@@ -438,8 +445,8 @@ def build_152() -> None:
 # ---------------------------------------------------------------- upload folders and checklist
 UPLOADS = {  # assignment: (folder, title, group or individual, [(source in folder, name in UPLOAD or None)])
     "14.2": ("14.2_Final_Presentation_to_Sponsor", "Final Presentation to Sponsor", "Group", [
-        ("ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx", None),
-        ("ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf", None)]),
+        ("ProjectGroup2_Protect_or_Plant_Presentation.pptx", None),
+        ("ProjectGroup2_Protect_or_Plant_Presentation.pdf", None)]),
     "14.3": ("14.3_Final_Sponsor_Deliverable", "Final Sponsor Deliverable", "Group", [
         ("ProjectGroup2_Protect_or_Plant_Final_Deliverable.zip", None),
         ("ProjectGroup2_Protect_or_Plant_Final_Deliverable/Protect_or_Plant_Final_Report.pdf",
@@ -464,6 +471,10 @@ def _size(n: int) -> str:
 
 
 BASELINE = SUB / "UPLOADED_BEFORE.json"
+REPLACES = {  # an upload file renamed since the last upload: compare it with the file it replaces (Step 18)
+    "ProjectGroup2_Protect_or_Plant_Presentation.pptx": "ProjectGroup2_Protect_or_Plant_Final_Presentation.pptx",
+    "ProjectGroup2_Protect_or_Plant_Presentation.pdf": "ProjectGroup2_Protect_or_Plant_Final_Presentation.pdf",
+}
 
 
 def _fingerprint(path: Path) -> str:
@@ -503,12 +514,17 @@ def build_upload() -> None:
             dst = up / (name or Path(src).name)
             shutil.copy2(SUB / folder / src, dst)
             old = base["files"].get(f"{folder}/{dst.name}")
+            was = REPLACES.get(dst.name) if old is None else None
+            if was:
+                old = base["files"].get(f"{folder}/{was}")
             if old is None:
                 state = "new: upload it"
             elif old["sha256"] == _fingerprint(dst):
                 state = f"unchanged since {old['date']}"
             else:
                 state = f"CHANGED since {old['date']}: upload again"
+            if was and old is not None:
+                state += f", in place of {was}"
             changed += not state.startswith("unchanged")
             listed.append(f"{dst.name} ({_size(dst.stat().st_size)}, {state})")
             print(f"{dst.relative_to(ROOT)}: {_size(dst.stat().st_size)}, {state}")
@@ -527,7 +543,7 @@ Each file says whether it changed since the last upload. Files to upload again: 
 
 ## Not for upload
 
-- 14.2: the speaker script and the Q&A prep. They help the presenters.
+- 14.2: the full deck with backup slides, the speaker script and the Q&A prep. They help the presenters.
 - 14.3: the NoRawData zip (a backup) and the two unzipped folders (for checking).
 - 15.1: the LaTeX working folder and the Word copy.
 - 15.2: the reflection markdown, the Word copies, the blank template and the old standard evaluations.

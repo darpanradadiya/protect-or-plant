@@ -1,7 +1,10 @@
 {
- "slides": 42,
+ "deck": "protect_or_plant_presentation.pptx",
+ "slides": 26,
  "main_slides": 24,
- "backup_slides": 17,
+ "divider": false,
+ "backup_slides": 2,
+ "reference_slides": 2,
  "per_slide": [
   {
    "slide": 1,
@@ -197,134 +200,6 @@
   },
   {
    "slide": 25,
-   "kind": "divider",
-   "title": "Backup",
-   "body_words": 10,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 26,
-   "kind": "backup",
-   "title": "All ten top plant hexagons are Tier 1 and core",
-   "body_words": 80,
-   "source": "Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019).",
-   "explain_line": false
-  },
-  {
-   "slide": 27,
-   "kind": "backup",
-   "title": "All ten top protect hexagons are Tier A",
-   "body_words": 75,
-   "source": "Data: City of Boston Parks and Recreation (2026b).",
-   "explain_line": false
-  },
-  {
-   "slide": 28,
-   "kind": "backup",
-   "title": "Most plant hexagons are still hot in the satellite data",
-   "body_words": 31,
-   "source": "Data: Earth Resources Observation and Science Center (2020); Museum of Science, Boston (2019).",
-   "explain_line": true
-  },
-  {
-   "slide": 29,
-   "kind": "backup",
-   "title": "Key data issues and how we handled them",
-   "body_words": 88,
-   "source": "Source: project findings log, 59 issues.",
-   "explain_line": false
-  },
-  {
-   "slide": 30,
-   "kind": "backup",
-   "title": "Every rank is a share of the 553 screened hexagons",
-   "body_words": 42,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 31,
-   "kind": "backup",
-   "title": "Moran's I asks whether neighbors are alike",
-   "body_words": 46,
-   "source": "Methods: Anselin (1995); Benjamini and Hochberg (1995).",
-   "explain_line": false
-  },
-  {
-   "slide": 32,
-   "kind": "backup",
-   "title": "Map page: the question, the key and both lists",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 33,
-   "kind": "backup",
-   "title": "Start here explains the map in three short steps",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 34,
-   "kind": "backup",
-   "title": "Task 1: Dorchester has three Tier 1 plant hexagons",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 35,
-   "kind": "backup",
-   "title": "Task 2: area details explain why X-13 is on the plant list",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 36,
-   "kind": "backup",
-   "title": "Task 3: brown hexagons lost trees from 2019 to 2024",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 37,
-   "kind": "backup",
-   "title": "Task 4: the key explains Save trees: watch (Tier B)",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 38,
-   "kind": "backup",
-   "title": "Task 5: a stricter heat rule drops 13 hexagons",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 39,
-   "kind": "backup",
-   "title": "The plain background map works with no internet",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 40,
-   "kind": "backup",
-   "title": "How it works: five plain steps and a glossary",
-   "body_words": 0,
-   "source": "",
-   "explain_line": false
-  },
-  {
-   "slide": 41,
    "kind": "backup",
    "title": "References (1 of 2)",
    "body_words": 143,
@@ -332,7 +207,7 @@
    "explain_line": false
   },
   {
-   "slide": 42,
+   "slide": 26,
    "kind": "backup",
    "title": "References (2 of 2)",
    "body_words": 142,

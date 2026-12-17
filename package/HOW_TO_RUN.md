@@ -13,7 +13,7 @@ A screening tool for Boston tree canopy and heat at the hexagon level.
 | Item | What it is |
 |---|---|
 | `Protect_or_Plant_Final_Report.pdf` | The final report. |
-| `Protect_or_Plant_Final_Presentation.pdf` | The final presentation slides (20 minutes, 24 main slides and backup slides). |
+| `Protect_or_Plant_Final_Presentation.pdf` | The final presentation slides (20 minutes, 24 main slides and two reference slides). |
 | `Run_Dashboard_Mac.command` | Starts the dashboard on a Mac. |
 | `Run_Dashboard_Windows.bat` | Starts the dashboard on Windows. |
 | `Project_Plan_and_Timeline.pdf` | Goals, step plan, dates, key decisions and team roles. |

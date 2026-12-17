@@ -137,7 +137,7 @@ Then check the text, references and numbers:
 
 ## Presentation
 
-The final presentation is `presentation/protect_or_plant_presentation.pptx`. It runs 20 minutes in four parts of about 5 minutes: The question, Data and method, Results, and Demo and advice. It has 24 main slides, with an agenda and a divider before each part, a 3-minute live demo on slide 21, and 17 backup slides. Any group member can present any part. Speaker notes are in the deck and in `presentation/speaker_script.md`, written for about 130 words a minute, with demo actions timed in brackets. Likely questions and answers are in `presentation/qa_prep.md`. `presentation/protect_or_plant_presentation.pdf` is the same deck as a PDF, without notes.
+The final presentation is `presentation/protect_or_plant_presentation.pptx`, the presenter deck. It runs 20 minutes in four parts of about 5 minutes: The question, Data and method, Results, and Demo and advice. It has 24 main slides, with an agenda and a divider before each part and a 3-minute live demo on slide 21, then two reference slides. `presentation/protect_or_plant_presentation_with_backup.pptx` is the full deck: the same 24 main slides, a Backup divider and 17 backup slides, for questions. Any group member can present any part. Speaker notes are in the deck and in `presentation/speaker_script.md`, written for about 130 words a minute, with demo actions timed in brackets. Likely questions and answers are in `presentation/qa_prep.md`. `presentation/protect_or_plant_presentation.pdf` is the same deck as a PDF, without notes.
 
 Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild in this order:
 
@@ -161,9 +161,9 @@ Do not edit the deck by hand. Change `src/build_presentation.py`, then rebuild i
 .venv/bin/python -I src/render_slides.py
 ```
 
-`demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `check_presentation.py` checks words, font sizes, timing by slide and by part, the agenda and dividers, numbers, citations and layout. `render_slides.py` draws every slide with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
+`demo_shots.py` rehearses the demo on the live app and saves a screenshot of each step. `build_presentation.py` writes both decks and the script, which follows the presenter deck. `check_presentation.py` checks the presenter deck (add `--with-backup` for the full deck): words, font sizes, timing by slide and by part, the agenda and dividers, numbers, citations and layout. `render_slides.py` draws every slide of the presenter deck with macOS Quick Look, to check by eye, and writes the PDF. It runs on a Mac only. Open the deck in PowerPoint or Keynote once before you present, since Quick Look is not PowerPoint.
 
-`src/build_handouts.py 14.2` fills the presentation hand-in folder in `submissions/` (not tracked): the deck, its PDF, the speaker script as Word and PDF, the Q&A as PDF, and a README.
+`src/build_handouts.py 14.2` fills the presentation hand-in folder in `submissions/` (not tracked): the presenter deck, its PDF, the full deck with backup slides, the speaker script as Word and PDF, the Q&A as PDF, and a README.
 
 ## Sponsor package
 

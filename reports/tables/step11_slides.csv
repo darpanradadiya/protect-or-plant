@@ -23,21 +23,5 @@ slide,kind,title,body_words,source,explain_line
 22,main,Six limits shape how planners should read the lists,32,Block scale: Ziter et al. (2019).,False
 23,main,Start site visits where the flags are strongest,34,"Source: project lists, satellite check and priority zone comparison.",False
 24,main,Thank you. Questions?,6,,False
-25,divider,Backup,10,,False
-26,backup,All ten top plant hexagons are Tier 1 and core,80,"Data: City of Boston Parks and Recreation (2026b); Museum of Science, Boston (2019).",False
-27,backup,All ten top protect hexagons are Tier A,75,Data: City of Boston Parks and Recreation (2026b).,False
-28,backup,Most plant hexagons are still hot in the satellite data,31,"Data: Earth Resources Observation and Science Center (2020); Museum of Science, Boston (2019).",True
-29,backup,Key data issues and how we handled them,88,"Source: project findings log, 59 issues.",False
-30,backup,Every rank is a share of the 553 screened hexagons,42,,False
-31,backup,Moran's I asks whether neighbors are alike,46,Methods: Anselin (1995); Benjamini and Hochberg (1995).,False
-32,backup,"Map page: the question, the key and both lists",0,,False
-33,backup,Start here explains the map in three short steps,0,,False
-34,backup,Task 1: Dorchester has three Tier 1 plant hexagons,0,,False
-35,backup,Task 2: area details explain why X-13 is on the plant list,0,,False
-36,backup,Task 3: brown hexagons lost trees from 2019 to 2024,0,,False
-37,backup,Task 4: the key explains Save trees: watch (Tier B),0,,False
-38,backup,Task 5: a stricter heat rule drops 13 hexagons,0,,False
-39,backup,The plain background map works with no internet,0,,False
-40,backup,How it works: five plain steps and a glossary,0,,False
-41,backup,References (1 of 2),143,,False
-42,backup,References (2 of 2),142,,False
+25,backup,References (1 of 2),143,,False
+26,backup,References (2 of 2),142,,False

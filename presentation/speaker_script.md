@@ -4,7 +4,7 @@
 
 Project Group 2. ALY6980 Capstone, sponsor Prof. Roy Wada, December 2026.
 
-Planned time: 20:00 in four parts of 5:00, on 24 main slides. Any group member can present any part. The live demo takes 3:00 on slide 21. Backup slides start at slide 25.
+Planned time: 20:00 in four parts of 5:00, on 24 main slides. Any group member can present any part. The live demo takes 3:00 on slide 21. Slides 25 and 26 list the references.
 
 How to read it: the notes are written for about 130 words a minute. Lines in [square brackets] are actions, not speech. A demo action ends with its time, for example (3 s). Each part ends with a transition sentence into the next part.
 
@@ -303,9 +303,7 @@ Now hot means hotter than 85 out of 100 Boston areas. The plant list drops from 
 
 Each task took two clicks or fewer. That is what a first-time visitor needs.
 
-[If the app is slow: wait no more than 20 seconds. Say that free apps can be slow to wake.]
-
-[Then switch to the backup screenshots on slides 32 to 40. They follow the demo, with the guide second.]
+[If the app is slow, talk through the screenshot on the demo slide.]
 
 ### Slide 22: Six limits shape how planners should read the lists
 

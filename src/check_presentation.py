@@ -1,6 +1,7 @@
 """Checks for the final presentation, the speaker script and the Q&A notes, in the style of check_report.py.
 
 Run after build_presentation.py:  .venv/bin/python -I src/check_presentation.py
+The default is the presenter deck (main and reference slides). Add --with-backup to check the full deck instead.
 
 Checks:
 1. No em dashes anywhere. En dashes only in the APA references (page ranges). No spaced hyphens as dashes.
@@ -10,7 +11,9 @@ Checks:
    title slide, and a source line on every slide that shows data.
 3. Structure: a title slide with Project Group 2, the four names in order, the course, the sponsor, the date and a
    QR code; an agenda slide that shows the four parts; a divider before each part ("Part 2 of 4"); the parts in
-   order. No presenter names on the dividers, in the notes or in the script.
+   order. No presenter names on the dividers, in the notes or in the script. The presenter deck has no Backup
+   divider: only reference slides follow the main slides, and no note or script line points to a backup slide or
+   to a slide number the deck does not have.
 4. Voice: "we", never "I", "my" or "me", in the slides, notes, script and Q&A.
 5. Notes on every main slide, starting with the target time and the running clock. Every sentence in the notes,
    the script and the Q&A has 14 words or fewer. The last slide of parts 1 to 3 ends with a transition.
@@ -23,7 +26,8 @@ Checks:
 9. Layout: every shape inside the slide, no text box overlapping a figure or another text box, text that fits its
    box (estimated with Arial metrics), nothing in the source line or footer band, and figures at 150 dpi or more.
 
-Writes reports/tables/step11_presentation_checks.json, step11_timing.csv and step11_slides.csv.
+Writes reports/tables/step11_presentation_checks.json, step11_timing.csv and step11_slides.csv (the full deck:
+the same names ending in _with_backup).
 """
 
 from __future__ import annotations
@@ -111,11 +115,11 @@ def notes_of(slide) -> str:
     return slide.notes_slide.notes_text_frame.text if slide.has_notes_slide else ""
 
 
-def kind_of(i: int, slide, title: str, backup_at: int) -> str:
+def kind_of(i: int, slide, title: str, n_main: int, divider: bool) -> str:
     names = {sh.name for sh in slide.shapes}
-    if i == backup_at:
+    if i == n_main and divider:
         return "divider"
-    if i > backup_at:
+    if i >= n_main:
         return "backup"
     if i == 0:
         return "title"
@@ -250,17 +254,24 @@ def clock_s(m: re.Match, k: int = 1) -> int:
 
 # ---------------------------------------------------------------- main
 def main() -> None:
-    prs = Presentation(DECK)
+    full = "--with-backup" in sys.argv[1:]
+    deck, tag = (bp.DECK_FULL, "_with_backup") if full else (DECK, "")
+    prs = Presentation(deck)
     slides = list(prs.slides)
     W, H = emu_in(prs.slide_width), emu_in(prs.slide_height)
     titles = [next((t for sh, t, _ in shape_texts(s) if sh.name == "Title"), "") for s in slides]
-    backup_at = next(i for i, t in enumerate(titles) if t == "Backup")
-    n_main = backup_at
-    kinds = [kind_of(i, s, titles[i], backup_at) for i, s in enumerate(slides)]
     refs_at = [i for i, t in enumerate(titles) if t.startswith("References")]
-    res: dict = {"slides": len(slides), "main_slides": n_main, "backup_slides": len(slides) - n_main - 1,
+    divider = "Backup" in titles
+    n_main = titles.index("Backup") if divider else refs_at[0]  # main slides end at the divider or the references
+    kinds = [kind_of(i, s, titles[i], n_main, divider) for i, s in enumerate(slides)]
+    res: dict = {"deck": deck.name, "slides": len(slides), "main_slides": n_main, "divider": divider,
+                 "backup_slides": len(slides) - n_main - divider, "reference_slides": len(refs_at),
                  "per_slide": [], "failures": []}
     fail = res["failures"].append
+    if full and not divider:
+        fail("the full deck has no Backup divider")
+    if not full and (divider or any(i not in refs_at for i in range(n_main, len(slides)))):
+        fail("the presenter deck holds backup slides other than the references")
 
     claims = {c["claim"]: c["output"] for c in cr.claims()}
     claims.update(deck_values())
@@ -463,6 +474,18 @@ def main() -> None:
     if n_main != 24:
         fail(f"{n_main} main slides, not 24")
 
+    # 3b slide pointers: every "slide N" or "slides N to M" in the notes and the script names a slide of this deck,
+    # and with no backup slides nothing points to one
+    pointers = [(f"slide {i + 1} notes", notes_of(s)) for i, s in enumerate(slides)] + [("speaker_script.md", script)]
+    for where, t in pointers:
+        t = re.sub(r"(?m)^#+ Slide \d+:.*$|^\|.*$", "", t)  # script headings and timing tables come from the deck
+        for m in re.finditer(r"\bslides? (\d+)(?:(?: to | and |-)(\d+))?", t, flags=re.I):
+            for v in filter(None, m.groups()):
+                if not 1 <= int(v) <= len(slides):
+                    fail(f"{where}: points to slide {v}, but the deck has {len(slides)} slides")
+        if not divider and re.search(r"\bbackup\b", t, flags=re.I):
+            fail(f"{where}: mentions backup slides, but the presenter deck has none")
+
     # 5 script and Q&A
     for name, t in [("speaker_script.md", script), ("qa_prep.md", qa)]:
         if not t:
@@ -533,12 +556,12 @@ def main() -> None:
     if cited != listed:
         fail(f"reference slides do not match the citations: {res['citations']}")
 
-    pd.DataFrame(timing).to_csv(TAB / "step11_timing.csv", index=False)
-    pd.DataFrame(res["per_slide"]).to_csv(TAB / "step11_slides.csv", index=False)
+    pd.DataFrame(timing).to_csv(TAB / f"step11_timing{tag}.csv", index=False)
+    pd.DataFrame(res["per_slide"]).to_csv(TAB / f"step11_slides{tag}.csv", index=False)
     res["passed"] = not res["failures"]
-    (TAB / "step11_presentation_checks.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
+    (TAB / f"step11_presentation_checks{tag}.json").write_text(json.dumps(res, indent=1), encoding="utf-8")
     tm = res["timing"]
-    print(f"{len(slides)} slides ({n_main} main). Planned {tm['total_target']}: {tm['spoken_words']} spoken words at "
+    print(f"{deck.name}: {len(slides)} slides ({n_main} main, {res['backup_slides']} after them). Planned {tm['total_target']}: {tm['spoken_words']} spoken words at "
           f"{WPM} a minute plus {tm['action_s']} s of demo actions = {bp.clock(tm['estimated_s'])}.")
     for p in res["parts"]:
         print(f"  part {p['part']} {p['name']}: slides {p['slides']}, starts {p['starts']}, "
